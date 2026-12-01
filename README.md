@@ -1,52 +1,99 @@
 # Open-Space
 
-**Open-Space looks again at public data from telescopes and spacecraft to find what was missed.**
+**Public observations. Testable questions. Evidence you can inspect.**
 
-[Visit the Open Space Observatory](https://dovvnloading.github.io/Open-Space/) to explore the research archive. [Launch a research flight](https://dovvnloading.github.io/Open-Space/#universe) to visit an investigation and inspect its source images and measurements.
+Open-Space is an open research project that uses public telescope, spacecraft and Earth-observation data to investigate overlooked signals, test proposed discoveries and find errors in the records scientists rely on. It combines a growing research archive, reusable analysis tools and AI research agents directed by **Matthew Wesney**.
 
-Every night, observatories and space missions record far more than anyone has time to study. Open-Space downloads those public measurements, searches them with open code, and checks every lead against controls designed to catch false alarms. Each result comes with its data receipts, the scripts to replay it, and a plain statement of what it does *not* prove, so anyone can check our work.
+The work now spans stellar and extragalactic astronomy, planets and moons, solar and space physics, and Earth's atmosphere and surface. Its outputs include measured phenomena, candidate objects and associations, forecasts, catalog corrections, and searches that end with a bounded negative or inconclusive result. Each investigation's claim, evidence and remaining uncertainty belong together.
 
-Between 13 and 15 November 2026 the project merged 95 contributions. The catalog below has 247 entries: 107 new measurements, 46 candidate discoveries, 20 forecasts of specific events, 25 corrections to published catalogs and papers, and 49 carefully recorded null or inconclusive checks. Entries below that carry none of these five labels (feasibility pilots, and analyses blocked because their data could not be retrieved) are listed for the record and are not counted.
+**[Explore the Open Space Observatory](https://dovvnloading.github.io/Open-Space/)** · **[Browse all results](#all-results-by-topic)** · **[Run the offline example](#run-a-real-observation)** · **[Read the latest scientific follow-up](docs/followup-2026-11-23/README.md)**
 
-**Contents:** [Highlights](#highlights) · [Upcoming events](#upcoming-events-you-can-watch-for) · [How to read the results](#how-to-read-the-results) · [All results](#all-results-by-topic) · [How the results were made](#how-these-results-were-made) · [For researchers and developers](#for-researchers-and-developers) · [Credits and citation](#credits-and-citation)
+The Observatory provides a visual route into the archive and its evidence. Its [research flights](https://dovvnloading.github.io/Open-Space/#universe) connect investigations to source images and measurements; illustrative scenes and measured data have separate roles.
+
+**Contents:** [Project](#what-the-project-contains) · [Evidence labels](#how-to-read-the-results) · [Highlights](#highlights) · [Lessons from follow-up](#what-follow-up-has-changed) · [Forecasts](#upcoming-events-you-can-watch-for) · [Methods and verification](#how-these-results-were-made) · [Run and contribute](#for-researchers-and-developers) · [Full catalog](#all-results-by-topic) · [Citation](#credits-and-citation)
+
+## What the project contains
+
+| Part | What you can inspect or use |
+| --- | --- |
+| **Research archive** | [Investigation folders](results/) with scientific reports, measurements, source receipts, analysis scripts, controls and follow-up records. The depth of deposited evidence and remaining work are specific to each study. |
+| **Research tools** | [Python workers](open_space/), resumable [spectroscopic campaigns](docs/CAMPAIGNS.md), [optical and infrared surveys](docs/DISCOVERY.md), experiment ledgers and optional analyst/reviewer models. |
+| **Evidence checks** | A [Python verifier](docs/VERIFICATION.md) for repository consistency and declared calculations, plus an initial [Lean 4 layer](formal/README.md) for selected mathematical statements. |
+| **Ways to explore and extend it** | The public [Observatory](https://dovvnloading.github.io/Open-Space/), [worked investigations](docs/FIRST_INVESTIGATION.md), [contribution guide](CONTRIBUTING.md) and [research-note drafts](papers/rnaas/README.md). |
+
+## How to read the results
+
+**Catalog snapshot: 1 December 2026.** The catalog below has 249 entries: 107 measurements, 46 candidates, 20 predictions, 27 corrections, and 49 null results.
+
+These counts describe labeled research statements. One investigation can support more than one statement, and several statements can concern the same object. Pilots, acquisition failures and unfinished plans without a label remain accessible but are excluded from these totals. A result's report is the authority for its sample, controls, dependencies and limitations.
+
+| Label | What it means here |
+| --- | --- |
+| **Measured** | A documented measurement or reproducible pattern in the examined data. Its physical cause, novelty or broader applicability may remain open. |
+| **Candidate** | A proposed object, association or interpretation with supporting evidence and unresolved validation. Read the specific remaining tests. |
+| **Prediction** | A calculated event or observational test under stated assumptions. Some predictions concern past events that archival data can check. |
+| **Correction** | A documented discrepancy in a catalog, paper or data product, with a correction or a precisely bounded account of the error. Acceptance into the external source is a separate step. |
+| **Null result** | The searched-for claim did not pass the stated checks within the examined sample and sensitivity. Real signals, unresolved cases or incomplete coverage can remain. |
+
+The archive includes original measurements and reanalyses of known phenomena. Literature searches record what was checked; they do not guarantee priority. These repository investigations have not been journal peer reviewed. Internal review and new observations provide different forms of scrutiny. The [remarkable-findings log](docs/REMARKABLE_FINDINGS.md) applies a more selective standard than inclusion in this catalog.
 
 ## Highlights
 
-**A catalog clock that was 69 seconds off.** A published catalog of magnetar bursts seen by NASA's NICER X-ray telescope lists times 69.184 seconds too early. That is exactly the gap between two time standards astronomers use (TT and UTC). Shifting the times recovers a stronger signal in 843 of 944 catalog windows. The same check showed that two famous "microsecond" bursts are only weakly tied to the magnetars they were credited to. [Details](results/nicer-magnetar-microbursts/README.md)
+These examples show the range of contributions and the limits that matter when interpreting them. The linked reports contain the underlying methods and evidence.
 
-**A gamma-ray burst hiding in a solar-flare list.** Solar Orbiter's catalog lists entry 2112111310 as a small solar flare. Its hard X-ray pulse is GRB 211211A, a well-known cosmic explosion that arrived at the spacecraft exactly when the geometry predicts. [Details](results/grb-211211a-solar-orbiter/README.md)
+### Measurements and corrections
 
-**A lightning gamma-ray flash seen from two sides.** On 20 March 2016 NASA's Fermi and Italy's AGILE satellites recorded the same burst of gamma rays from a thunderstorm over Borneo, viewing it from directions 93° apart. [Details](results/fermi-agile-borneo-tgf/README.md)
+| Investigation | What the record establishes | Limit to keep with the result |
+| --- | --- | --- |
+| **NICER burst timestamps — Correction** | A **+69.184-second** correction to published absolute time labels increases counts in **843 of 944** comparable burst windows. [Evidence](results/nicer-magnetar-microbursts/README.md) | The published labels are at issue. The physical origin and source associations of the two microsecond flashes remain unresolved. |
+| **MeerKAT image indexing — Correction** | **649 of 693** indexed centers fall outside their own radio images. Corrected file-center coordinates follow from the native FITS headers. [Evidence](results/smgps-image-astrometry/README.md) | The affected product is the image index; the native image coordinate system (WCS) remains usable. |
+| **NGC 1261b stellar-stream velocities — Correction** | All **12** velocity stars in the original atlas branch match Reticulum II members, removing that sample's independent spectroscopic support. [Evidence](results/ngc1261b-reticulum-ii/README.md) | The sky/proper-motion stream remains an open question, and the original Galactic mass fit already excluded this stream family. |
+| **A known gamma-ray burst in a solar-flare catalog — Correction** | Solar Orbiter flare entry 2112111310 contains the hard pulse of **GRB 211211A**, with timing supported by spacecraft geometry. [Evidence](results/grb-211211a-solar-orbiter/README.md) | This is a new catalog attribution of a previously known burst; a weak coincident solar component is still possible. |
+| **CO₂ ice along two sightlines near MN39 — Measured** | Deep infrared absorption in SPHEREx survey data survives a check using **four detector exposures**. [Evidence](results/mn39-ice-absorption/README.md) | The absorber's distance and its association with the nebula's shell are unknown. |
+| **Seasonal flood delay in Mali's Inner Niger Delta — Measured** | At nearly matched upstream water levels, two SWOT comparisons find downstream differences of **4.64 m and 3.55 m**, supported by gauges and another altimeter. [Evidence](results/mission05-swot-rivers/inner-niger/README.md) | The result measures a seasonal response across two flood cycles; a persistent change in discharge is unestablished. |
 
-**A star stream built on the wrong galaxy.** All 12 speed measurements used for the proposed stellar stream NGC 1261b belong to stars of a different galaxy, the dwarf galaxy Reticulum II. The stream's existence is now an open question. [Details](results/ngc1261b-reticulum-ii/README.md)
+### Candidates worth following
 
-**Supernovae that switched on in radio years later.** Archival radio images show new emission at SN 2019njv about 3.5 and 6 years after its peak brightness, and at SN 2019bao after 6.7 years. Earlier images of both positions were much fainter. [Details](results/archival-radio-supernovae/README.md)
+| Lead | Why it is interesting | What would resolve the interpretation |
+| --- | --- | --- |
+| **A star that may escape the Milky Way** | DESI and Gaia imply a Galactic speed near **697 km/s** for Gaia DR3 1717410430709663616. [Evidence](results/dr1-dr19-unbound-stars/README.md) | Another independent velocity epoch is needed to test binary motion. Escape also depends on the adopted Galactic potential. |
+| **A candidate isolated black-hole lens** | OGLE-2026-BLG-0058 has a long microlensing event and small fitted parallax. [Evidence](results/ogle-dark-lenses/README.md) | Astrometry is needed to constrain the angular scale and lens mass. The mass near 11 solar masses is model-dependent; [revised observing forecasts](docs/followup-2026-11-23/ogle.md) favor spring 2027. |
+| **Seven nuclear infrared flares** | A screen of **43,916 nearby galaxies** retained seven strict NEOWISE candidates with no earlier report found in the searched sources. [Evidence](results/neowise-nuclear-flares/README.md) | Spectroscopy, localization and calibrated follow-up must distinguish disruption of a star, an obscured supernova and active-nucleus variability. |
+| **Asteroid observations linked across 19 years** | Positions filed as 2007 VE138 and 2026 VV15 fit one orbit; another proposed linkage spans nine years. [Evidence](results/nea-pair-search/README.md) | Official identification rests with the Minor Planet Center. An added acceleration term loses to gravity alone on the later chronological holdout. |
+| **Late radio sources near two supernovae** | Radio images show late emission near SN 2019njv and SN 2019bao. [Evidence](results/archival-radio-supernovae/README.md) | Host variability remains an alternative for SN 2019njv; SN 2019bao needs another significant radio epoch. |
 
-**An asteroid found again after 19 years (candidate).** Sightings filed as 2007 VE138 and 2026 VV15 fit a single orbit, as do 2017 RB15 and 2026 RG39 across nine years. Official confirmation rests with the Minor Planet Center. [Details](results/nea-pair-search/README.md)
+Bounded negative findings are another substantial part of the archive. The [Chandra transient search](results/chandra_acis_fxt/README.md) retains unresolved triggers, the [Gaia lens search](results/gaia-fpr-quasar-lenses/README.md) reports low known-lens recovery, and the [BAT/MAXI period survey](results/bat-maxi-blind-periods/README.md) traces four apparent new clocks to daily sampling aliases. Their limits determine what can be inferred from the absence of a validated new discovery.
 
-**Signs of frozen carbon dioxide near the nebula MN39.** Brand-new SPHEREx infrared data show deep CO₂-ice absorption along two lines of sight, confirmed in four separate detector exposures. [Details](results/mn39-ice-absorption/README.md)
+## What follow-up has changed
 
-**Two white dwarfs racing back and forth.** Two dead stars change speed by about 250 km/s between observations, a sign that each may have an unseen companion. [Details](results/desi-white-dwarf-velocity-variables/README.md)
+Open-Space preserves failed explanations and revised conclusions alongside promising leads. Several recurring lessons now shape the project:
 
-**A possible seven-month echo in a lensed quasar.** A correlation scan of J0826+7002 peaks at a delay of 210 days in ZTF data and 205 days in earlier Gaia data. The latest held-out ZTF interval slightly favors zero delay over exactly 210 days. [Details and model checks](results/j0826-lens-delay/README.md)
+- **A catalog mismatch can have an ordinary explanation.** The [first spectral investigation](docs/FIRST_INVESTIGATION.md) found a plausible known-calcium explanation for apparently unidentified features. A small reference table defines what a search can recognize.
+- **A known object can pass a new-object screen.** JWST measurements put Perdita outside its nominal mask in 2025; a 2026 source is consistent with the same moon. The [multi-epoch record](results/ice-giant-moon-search/README.md) documents both that failure mode and the limits of the fitted orbit.
+- **Held-out observations can weaken an attractive model.** The [asteroid acceleration fit](results/nea-pair-search/README.md) loses its later time-based comparison. The [J0826 lens-delay follow-up](results/j0826-lens-delay/followup/README.md) leaves the delay model-sensitive and does not favor exactly 210 days in its latest held-out block.
+- **More rows do not establish a validated discovery sample.** The [Euclid control-recovery study](results/euclid-dr1-control-recovery/README.md) improves recovery of matched known quasars from 3/24 to 21/24 after changing eligibility. Those same controls informed the change, so the improvement is not an independent completeness measurement; no new quasar is validated.
+- **A new epoch can make a lead more testable without classifying it.** Newly examined February 2026 JWST mosaics provisionally narrow the GOODS-S 185 brightening interval to **4 February–9 October 2026**. Native-exposure checks for that added epoch remain pending. [Measurements and controls](docs/followup-2026-11-23/transients.md)
 
-**"Planets" that are really eclipsing stars.** The planet candidates TOI-3143.01, KOI-7865.01, KOI-7866.01 and KOI-5275.01 trace to neighbouring stars that eclipse each other. [TOI-3143.01](results/tess-off-target-eclipse-sources/README.md) · [KOI-7865.01 and KOI-7866.01](results/koi-7865-eclipse-source/README.md) · [KOI-5275.01](results/koi-5275-eclipse-contamination/README.md)
-
-**A survey's image index pointed to the wrong sky.** In a published MeerKAT radio survey, 649 of 693 image positions fell outside their own images, apparently because of a sign error. Corrected positions are provided. [Details](results/smgps-image-astrometry/README.md)
-
-**A bright star that swapped its rhythm.** From 1976 to 2000, every second brightness peak of the giant star S Virginis was the brighter one. From 2002 to 2018 the pattern ran the other way. [Details](results/mira-alternating-maxima/README.md)
+The [23 November scientific follow-up](docs/followup-2026-11-23/README.md) brings these active leads together with updated OGLE astrometric forecasts, fresh catalog checks and proposed observations. The [research-note sources](papers/rnaas/README.md) remain drafts for author review.
 
 ## Upcoming events you can watch for
 
-These forecasts give a date and a geometry that anyone can test. Times and conditions are in each linked folder.
+These are testable calculations, with visibility, time conventions and model assumptions in the linked reports. Spacecraft and surface-observer geometries are specific to their vantage points; an occultation prediction alone does not establish detectability.
 
 | When | What should happen | Details |
 | --- | --- | --- |
 | 24 Dec 2026 | During its Venus flyby, Solar Orbiter is predicted to see Venus hide Earth's center for about 139 seconds (22:55 UTC) and Jupiter's center for about 888 seconds (22:57 UTC), with about 19 seconds of simultaneous coverage | [Link](results/solar-orbiter-venus-jovian-occultations/README.md) |
 | 6 Feb 2027 | Venus passes in front of the radio pulsar PSR J1813−2113, as seen from the South Pole and New Zealand | [Link](results/venus-psr-j1813-2113/README.md) |
 | Feb–Jun 2027 | The star magnified by the black-hole candidate OGLE-2026-BLG-0058 should be 2–5% fainter than a simple lensing curve predicts, if its measured parallax is real | [Link](results/ogle-dark-lenses/README.md) |
+| Spring 2027 | Conditional maxima in unblended source-centroid deflection for OGLE-2026-BLG-0058 fall around April–May in the revised models, with broad uncertainty windows; blending affects the measured photocenter | [Astrometric forecast](docs/followup-2026-11-23/ogle.md) |
 | 8, 9 and 11 Oct 2027 | Phobos casts its partial shadow on Mars's other moon, Deimos | [Link](results/deimos-penumbra-2027/README.md) |
 | 25 Nov 2027 | ESA's JUICE spacecraft passes 49,751 km from asteroid (41013) 1999 UH22 | [Link](results/juice-41013/README.md) |
+
+<details>
+<summary>Later follow-up opportunities and longer-range predictions</summary>
+
+| When | What should happen | Details |
+| --- | --- | --- |
 | About Sep 2028 | A new radio image could distinguish motion with WISE J0458+6434 from a source fixed at the low-frequency catalog position | [Link](results/wise-j0458-heldout/README.md) |
 | 4 Jul 2029 | The planet Kepler-47 d crosses both of its suns during their eclipse | [Link](results/kepler-47-triple-eclipse/README.md) |
 | 28 Nov 2030 | Saturn's A ring passes in front of the radio source RFC J0413+1903 for some radio observatories | [Link](results/saturn-rfc-j0413/README.md) |
@@ -61,23 +108,202 @@ These forecasts give a date and a geometry that anyone can test. Times and condi
 | In about 205,000 years | The planetary systems HD 34445 and HD 37124 pass about 10,000 au apart | [Link](results/hd-34445-hd-37124/README.md) |
 | In 2.6–3.5 million years | The star clusters UPK 90 and UPK 93 pass within about 8 parsecs | [Link](results/open-cluster-flybys/README.md) |
 
-## How to read the results
+</details>
 
-Each finding below carries one label.
+## How these results were made
 
-| Label | Meaning |
+Most investigations use AI research agents to work through a written scientific protocol under Matthew Wesney's direction. Deterministic code measures the observations; analyst and reviewer roles propose explanations, challenge them and identify the next discriminating test. Multiple agents or reductions using the same exposures share the same observational evidence.
+
+The research workflow is documented in the [science protocol](docs/SCIENCE.md), [agent instructions](AGENTS.md) and each result's own report:
+
+1. **Define the question and freeze the selection.** Identify the observing unit, archive release, eligibility rules, competing explanation and a test that could reject the claim. Distinguish exploratory choices from tests frozen before examining their results.
+2. **Preserve the evidence.** Keep observation identifiers, source URLs, available input bytes or retrieval receipts, checksums, units, masks, code and the commands used.
+3. **Measure and challenge the signal.** Use suitable controls, alternative reductions, injected signals, held-out epochs or independent observations. Record coverage and failures as well as detections.
+4. **Publish the supported conclusion and the remaining test.** Keep measurement, interpretation, novelty and completion status explicit. Preserve rejected and inconclusive cases so later work can build on them.
+
+### What verification covers
+
+| Layer | What is checked | Scope |
+| --- | --- | --- |
+| **Python evidence verifier** | Links and catalog counts, recorded hashes, numerical traceability and explicitly declared calculations. Documented command replay is available through `--replay`. | Default verification does not rerun every investigation. A consistent record still requires scientific scrutiny. [Guide](docs/VERIFICATION.md) |
+| **Lean 4 mathematical checks** | Selected exact arithmetic and logical statements for NICER timing, Venus-occultation contact intervals, the orbital-scale catalog audit and calibration bookkeeping. | The initial proofs leave source attribution, input selection, observational reliability and physical models outside their scope. [Claim-to-proof map and run instructions](formal/README.md) |
+| **Scientific validation** | Instrument checks, appropriate controls, literature comparison and new observational evidence where available. | Completion and strength vary by investigation. Read the result's explicit limits and follow-up record. [Worked skeptical review](docs/INDEPENDENT_REVIEW.md) |
+
+The formal layer is a recent addition. With its pinned Lean toolchain installed, `bash formal/check.sh` checks the selected proofs, generates certificates from the committed tables and exercises negative controls. It certifies the stated mathematical propositions under their inputs and assumptions.
+
+## For researchers and developers
+
+The core package requires **Python 3.10 or later** and has no third-party runtime dependencies. Work from a checkout so the bundled inputs are available. Public-archive campaigns need network access and their documented optional dependencies; individual research folders can have additional requirements.
+
+### Run a real observation
+
+Clone the repository, then run the bundled SDSS starburst-galaxy observation. Once cloned, the pilot runs offline with the Python standard library and makes no model calls. It prints the complete evidence packet as JSON and stores the result in a local ledger.
+
+```sh
+git clone --depth 1 https://github.com/dovvnloading/Open-Space.git
+cd Open-Space
+python -m open_space pilot
+python -m open_space status
+```
+
+Of 4,624 input pixels, 4,277 pass the quality checks and 3,289 positions have enough clean continuum coverage for the detector. All 12 detected emission features have at least one wavelength match in the bundled table. For a direct check, the survey redshift predicts the bright [O III] line at 5437.29 Å. The measured peak pixel is at 5437.51 Å. [Input and provenance](docs/DATA.md)
+
+### Run the survey workers
+
+The reusable survey driver supports optical light curves, image searches and infrared tracks. The command below continues the published target sequence; the [operator guide](docs/DISCOVERY.md) gives the selection and continuation rules. Archive workers use POSIX filesystem locking.
+
+<details>
+<summary>Install the archive extra and continue the published survey</summary>
+
+The optical survey screened 152 exploratory stars and a separate known-planet control. A coordinate-only image search also scanned fields in the Large Magellanic Cloud. The infrared survey assessed 644 well-sampled tracks in its exploration fields. [Investigation and results](docs/DISCOVERY_RESULTS.md) · [How the workers operate](docs/DISCOVERY.md)
+
+![Five TESS sectors showing a repeating roughly 1.11-day signal toward the Large Magellanic Cloud](docs/figures/ffi-revisit.svg)
+
+To scan images without supplying a star list, use the [coordinate-grid search and follow-up commands](docs/DISCOVERY.md#run-a-blind-image-survey-on-your-compute).
+
+The next unexamined rank in the published TESS target sequence is **152**. Run this from a checkout. The driver advances through new archive observations and resumes from disk after interruption. Configure the optional analyst and critic to use your own inference endpoint when you want model-selected investigations.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[archive]'
+python -m open_space.survey --root runs/next-survey --sectors 1 2 \
+  --start 152 --page-size 32 --pages 1 --workers 4
+```
+
+[Attach models or distribute work across machines](docs/DISCOVERY.md) · [Transit search](docs/TESS.md) · [Pixel localization](docs/PIXELS.md) · [Blind full-frame imaging](docs/FFI.md) · [Stellar catalogs and harmonics](docs/STELLAR_CATALOGS.md) · [Infrared motion](docs/WISE.md)
+
+</details>
+
+### Put agents on a research campaign
+
+Spectroscopic campaigns can run deterministic screening with no provider calls. Model-assisted investigation is optional and uses an endpoint you configure.
+
+<details>
+<summary>Run a bounded campaign and configure optional analyst/reviewer models</summary>
+
+Install the archive reader in a virtual environment and start a bounded campaign. The coordinator selects the next galaxies from the public catalog, freezes their identifiers, retrieves and verifies the spectra, queues the work, executes it and exports evidence. At each completed page it ranks features recurring across distinct galaxies and repeats the comparison in the observer frame to expose possible instrumental patterns. Running the same command continues the campaign from its saved position. Each campaign follows one plate visit.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[archive]'
+python -m open_space.campaign --root runs/first-visit --limit 3 --pages 1
+```
+
+For **model-led investigation**, point the two research roles at a Chat Completions-compatible server. A self-hosted server on your GPUs can supply both roles. Set the model identifier to the name your server actually serves. For a hosted endpoint requiring authentication, supply its bearer credential through `OPEN_SPACE_API_KEY`.
+
+```sh
+export OPEN_SPACE_MODEL_BASE_URL=http://127.0.0.1:8000/v1
+export OPEN_SPACE_ANALYST_MODEL=your-served-model-id
+export OPEN_SPACE_MAX_TOKENS=1600
+python -m open_space.campaign --models --root runs/model-visit --limit 3 --pages 1 --max-calls 6
+```
+
+The analyst proposes testable explanations and chooses which features need a mask inspection, an alternative continuum fit or a new detection pass with stricter exposure flags. Python executes the requested measurements against the source pixels. The reviewer receives those results, challenges the proposed interpretation and records a discriminating next test. Set `OPEN_SPACE_REVIEWER_MODEL` to use a second model. The ledger keeps the validated decisions, exact prompts, model identifiers, usage when supplied, code fingerprint and source hashes. [Campaign operation and unattended execution](docs/CAMPAIGNS.md) · [Models and budgets](docs/MODELS.md)
+
+| Research task | What runs today | Output |
+| --- | --- | --- |
+| Select and ingest | Bounded DR17 catalog query by plate and visit, FITS checks, quality-mask preservation | Frozen target list, source and CSV digests, observation manifests |
+| Screen | Local continuum fits, signed narrow-feature detection, rest-frame and observer-frame line checks | Pixel indices, wavelengths, scores, coverage, candidate matches |
+| Investigate | Analyst, three executable pixel checks and a skeptical reviewer | Hypotheses, measured follow-ups and proposed tests |
+| Compare galaxies | Same-sign features at similar rest wavelengths across distinct targets | Ranked recurring features, observing visits and observer-frame spread |
+| Validate | Synthetic null and injection controls, followed by paired injections into a real coadd | Recovery by sign and amplitude, coverage and confounded-trial counts |
+
+</details>
+
+### What the experiment can establish
+
+The bundled example demonstrates one reproducible observation and its bookkeeping. A wavelength outside a small line table is a screening lead; identifying its carrier requires broader reference checks and appropriate observations. Calibration on one spectrum does not determine survey-wide sensitivity. [Science protocol](docs/SCIENCE.md) · [Injection controls and denominators](docs/CALIBRATION.md) · [Cross-spectrum search](docs/RECURRENCE.md)
+
+### Repository map
+
+| Location | Purpose |
 | --- | --- |
-| **Measured** | A new measurement from public data. Anyone can reproduce it with the scripts in its folder. |
-| **Candidate** | A promising signal that passed our checks but still needs independent confirmation. |
-| **Prediction** | A forecast of a specific event, sometimes a past one that old images can test. |
-| **Correction** | An error found in a published catalog, paper or data product, with the fix. |
-| **Null result** | A careful search that found nothing. We publish these so others do not repeat the work, and to show what was ruled out. |
+| [`results/`](results/) | Scientific records, derived products, replay scripts and study-specific input receipts. |
+| [`docs/`](docs/) | Operating guides, scientific protocols, early campaigns and cross-investigation follow-up. |
+| [`open_space/`](open_space/) | Core measurement, worker, ledger, campaign, survey and verification code. |
+| [`data/`](data/) and [`examples/`](examples/) | Bundled observational inputs and example configurations. |
+| [`formal/`](formal/README.md) | Lean statements, input adapters, generated-certificate checks and negative controls. |
+| [`observatory/`](observatory/) | The public archive explorer and its catalog build tools. |
+| [`papers/`](papers/) | Research-note drafts and supporting publication material. |
+| [`tests/`](tests/) | Software and evidence-verification regression tests. |
 
-A few terms used below: an *eclipsing binary* is a pair of stars that pass in front of each other. A *pulsar* is a spinning neutron star that sends regular radio pulses. A *white dwarf* is the dense core left behind when a star like the Sun dies. An *occultation* happens when one body hides another. A *quasar* is the bright core of a distant galaxy, powered by a black hole. *Microlensing* is the brightening of a star when an unseen object passes in front of it.
+### Methods, pilots and work in progress
+
+These records help explain the tools, calibration limits and unfinished research behind the catalog. Unlabeled entries do not imply completed discoveries or population-level exclusions.
+
+<details>
+<summary>Browse methodological studies, feasibility pilots and unfinished plans</summary>
+
+- **A JWST most-distant-galaxy search is prepared but not yet tested on the telescope pixels.** The [DJA/MAST NIRSpec preflight](results/jwst-dja-nirspec-highz-screen/README.md) records the public spectrum-release inventory and reproducible test scripts; raw downloads, independent redshift fits, 2D and photometric checks remain pending. **No new galaxy and no survey-wide null result are claimed.** *Provisional; excluded from the completed-results count.*
+
+
+The [DR20 AGN pilot methods and calibration checks](results/dr20-clagn-pilot/README.md) document a bounded multi-epoch spectroscopy experiment.
+
+The [cold-neighbour search methods and reproduction evidence](results/cold-neighbours-motion-selected/README.md) document bounded catalogue and image tests.
+
+- [SPHEREx stellar infrared screen and reproduction evidence](results/spherex-waste-heat/README.md)
+- [Euclid DR1 repeat-visit development screen and failure-mode evidence](results/euclid-foundation-eligibility/README.md)
+- [XRISM count-comparison methods and offline replay](results/xrism-ngc7172/README.md), documenting the calibration limits of the observed-count test.
+- [IXPE Mrk 501 conditional repeatability methods and evidence](results/ixpe-mrk501-repeat/README.md).
+- [MMS four-spacecraft planar-screen methods and bounded negative result](results/mms-planar-screen/README.md).
+- [PUNCH two-image angular comparison methods and development evidence](results/punch-front-feasibility/README.md).
+- [NuSTAR clock-version calibration comparison](results/nustar-clock-version-comparison/README.md), using independent sampled and continuous-extrema calculations.
+- [Legacy Surveys DR11 resolved-satellite control recovery and injection tests](results/halo-satellite-dr11/README.md).
+- [GOES-19 group decoding and stereo direction calibration](results/goes19-stereo-screen/README.md).
+- [IMAP magnetic-depletion screen and proton-test protocol](results/imap-mag-swapi-screen/README.md).
+- [SO/PHI-FDT magnetic-proxy persistence screen and evidence](results/solar-phi-fdt-pilot/README.md).
+- [VAST TDE-candidate conditional repeatability and offline replay](results/vast-tde-repeatability/README.md). Its frozen stages document the [initial metadata pilot](results/vast-tde-metadata/README.md), [expanded cohort and development](results/vast-tde-expanded/README.md), and [holdout protocol](results/vast-tde-holdout/README.md).
+
+
+- [Mars Express VMC atmospheric-transient search plan](results/mex-vmc-2025h2-atmospheric-transients/SEARCH_PLAN.md), a prospective plan with no completed discovery claim.
+
+</details>
+
+### Contribute
+
+Run the checks from the repository root. CI exercises the pilot, software tests and synthetic benchmark. The archive extra enables the FITS conversion tests.
+
+```sh
+python -m unittest discover -s tests -v
+python -m open_space benchmark --seeds 12
+python -m open_space.verify --worktree
+```
+
+The last command verifies your uncommitted work as it would be committed. A false checksum, a broken link, a wrong catalog count or a declared number that no longer recomputes fails the test run. [Verification guide](docs/VERIFICATION.md)
+
+Observational work, calibration experiments, data adapters and negative results are welcome. [Contributor guide and first research projects](CONTRIBUTING.md) · [Agent operating instructions](AGENTS.md)
 
 ## All results by topic
 
+The full catalog is retained below. Expand a topic to read its summaries and follow the original evidence links. Some investigations also have uncounted pilot or planning records. For visual browsing and filtering, use the [Observatory](https://dovvnloading.github.io/Open-Space/).
+
+| Topic | Labeled entries |
+| --- | ---: |
+| [The Sun, space weather and Earth's sky](#the-sun-space-weather-and-earths-sky) | 18 |
+| [Earth’s rivers, wetlands, sea ice and coastlines](#earths-rivers-wetlands-sea-ice-and-coastlines) | 5 |
+| [The Moon and Mars](#the-moon-and-mars) | 13 |
+| [Asteroids and comets](#asteroids-and-comets) | 16 |
+| [Planets, moons and rings in our Solar System](#planets-moons-and-rings-in-our-solar-system) | 19 |
+| [Planets around other stars](#planets-around-other-stars) | 15 |
+| [Stars, binaries and multiple-star systems](#stars-binaries-and-multiple-star-systems) | 57 |
+| [White dwarfs](#white-dwarfs) | 12 |
+| [Neutron stars, black holes and cosmic explosions](#neutron-stars-black-holes-and-cosmic-explosions) | 59 |
+| [Galaxies and the distant universe](#galaxies-and-the-distant-universe) | 30 |
+| [The project's first campaigns: galaxy spectra and survey methods](#the-projects-first-campaigns-galaxy-spectra-and-survey-methods) | 5 |
+
+<details>
+<summary>A few terms used in the catalog</summary>
+
+An **eclipsing binary** is a pair of stars that pass in front of each other. A **pulsar** is a spinning neutron star that sends regular radio pulses. A **white dwarf** is the dense remnant of a star like the Sun. An **occultation** happens when one body hides another. A **quasar** is a bright galactic nucleus powered by an accreting black hole. **Microlensing** is the temporary magnification of a background source by a foreground object's gravity.
+
+</details>
+
 ### The Sun, space weather and Earth's sky
+
+<details>
+<summary>Explore 18 labeled entries and supporting records</summary>
 
 - **Two satellites mapped a persistent deep Antarctic ozone core.** Below 180 Dobson units, 4.48 million km² of the early-November footprint still qualified on November 11–15, 2026. A separate daily check found 3.78 million km² below the threshold on all fifteen dates. *Measured* · [Details](results/antarctic-ozone-2026/README.md)
 - **Public PDS ranges clip Voyager plasma observations.** The displayed coverage can omit the last Voyager 2 observation in the bundle and the last Voyager 1 observation in the collection. The two native product tables agree with their own labels. *Correction* · [Details](results/voyager-vlism-release/README.md)
@@ -99,7 +325,12 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **Fireballs recorded by instruments on the ground.** The Sims Corner fireball (Washington, 14 Aug 2026) and an Interior Alaska fireball (1 Jan 2022) left matching signals in seismometers and pressure sensors. Satellites place Sims Corner's brightest flash about 32 km up. *Measured* · [Details](results/sims-corner-seismoacoustic/README.md)
 - **Four meteors in under nine seconds (24 Aug 2026).** Four meteors over Germany and Denmark appeared to come from nearly the same point in the sky. A chance grouping is still possible. *Candidate* · [Details](results/gmn-meteor-clusters/README.md)
 
+</details>
+
 ### Earth’s rivers, wetlands, sea ice and coastlines
+
+<details>
+<summary>Explore 5 labeled entries and supporting records</summary>
 
 - **Sentinel-6B CoastWatch exports apply an explicit latency edit.** All 67 checked 6B histories limit the processing latency used for sea-level anomaly. The 6A histories show no explicit latency limit. A Pacific coast comparison found no repeatable 1 cm near-shore excess on paired tracks. *Measured* · [Details](results/sentinel6-tandem-coastwatch/README.md)
 - **A second reflectance offset darkened recent Sentinel-2 scenes at Ioto.** An original-pixel comparison confirmed the 0.1 reflectance error in six Earth Search scenes. The corrected optical shoreline test left the timing of attachment unresolved. *Correction* · [Details](results/ioto-okinahama-shoreline/README.md)
@@ -107,7 +338,12 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **Mali’s Inner Niger Delta shows a delayed seasonal flood wave (2024–26).** On two same-track SWOT RiverSP D July–January comparisons, Diré stood 4.64 m and 3.55 m higher while Mopti changed by no more than 0.18 m. Independent gauges and a second altimeter corroborate the stage contrasts; a persistent change in discharge was not established. *Measured* · [Details](results/mission05-swot-rivers/inner-niger/README.md)
 - **A one-day pulse of red-reflecting water in the northern Adriatic (6 Nov 2025).** NASA's PACE satellite, an offshore tower instrument and Europe's Sentinel-3 all saw the shelf water brighten in red light for a day and fade the next; PACE measured a 56% drop at 620 nm. Stirred-up or passing particles are plausible, the cause is unresolved, and similar events appear in earlier observations. *Measured* · [Details](results/pace-ocean-optical-transitions/README.md)
 
+</details>
+
 ### The Moon and Mars
+
+<details>
+<summary>Explore 13 labeled entries and supporting records</summary>
 
 - **Restored Mars Express S-band files carry X-band field labels.** The carrier values identify the band in all six Deep Space Network passes. Three passes have no calibrated S-band residuals. The matched occultations near the March 2024 aurora yield a background-sensitive comparison. *Correction* · [Details](results/mex-mars-aurora/README.md)
 - **The dawn strip west of Arsia Mons gives an alignment-sensitive result.** January and November Odyssey images share a narrow ground strip. After accounting for broad brightness changes, the two-band contrast fails the fixed cloud-brightening test at the archived alignment. *Null result* · [Details](results/themis-arsia-morning/README.md)
@@ -123,7 +359,12 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **Energetic particles surged in Mars orbit (22–29 Aug 2025).** NASA's MAVEN orbiter recorded peak hourly median fluxes on 24 August, about 5,140 times the survey reference for ions and 24,450 times for electrons. Forecasts for two solar eruptions fit the timing. *Measured* · [Details](results/maven-2025-sep-events/README.md)
 - **Phobos will hide Earth and the Moon together (5 Feb 2035).** Seen from a point on Curiosity's route, for about 9.4 seconds. *Prediction* · [Details](results/phobos-earth-moon/README.md)
 
+</details>
+
 ### Asteroids and comets
+
+<details>
+<summary>Explore 16 labeled entries and supporting records</summary>
 
 - **An asteroid seen again after 19 years.** Sightings filed as 2007 VE138 and 2026 VV15 fit one orbit, and 2017 RB15 and 2026 RG39 connect across nine years. The 19-year orbit fits slightly better with a small outward push, but a later 59-position holdout favors gravity alone (2.506″ versus 3.103″ with the push). The two orbit programs use the same optical observations, so their agreement is not independent confirmation. Official identification rests with the Minor Planet Center. *Candidate* · [Details](results/nea-pair-search/README.md)
 - **Asteroid 2024 XS16 photographed fading into Earth's shadow (11 Dec 2024).** A telescope in Sicily recorded the fade as the asteroid entered the shadow. The fade differs from a no-shadow prediction by only about 2.5 times its uncertainty. *Candidate* · [Details](results/2024-xs16-earth-shadow/README.md)
@@ -142,7 +383,12 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **Asteroid 2025 UQ146 keeps returning to Jupiter.** It was temporarily captured by Jupiter in 1984–1987 and should be again in 2069–2071. *Prediction* · [Details](results/jupiter-temporary-captures/README.md)
 - **ESA's JUICE will fly past an asteroid (25 Nov 2027).** It should pass 49,751 km from (41013) 1999 UH22. *Prediction* · [Details](results/juice-41013/README.md)
 
+</details>
+
 ### Planets, moons and rings in our Solar System
+
+<details>
+<summary>Explore 19 labeled entries and supporting records</summary>
 
 - **A drop in magnetic fluctuations recovers Mariner 5’s outbound Venus bow shock.** The restored encounter frames resolve a larger drop than any of the matched cruise windows. The strongest change in mean field magnitude falls earlier. *Measured* · [Details](results/mariner5-venus-fluctuations/README.md)
 - **A short radiation dip did not appear at Juno’s closest approach to Thebe.** New archive data put one camera exposure 19 seconds before closest approach. The independent particle detector and the neighboring camera samples failed the fixed two-detector deficit test. *Null result* · [Details](results/juno-thebe-radiation/README.md)
@@ -152,7 +398,7 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **A 9.5-hour eclipse of Jupiter's moon Sinope (17–18 Oct 2037).** The moon will sit far enough from Jupiter in our sky to be observed during the eclipse. *Prediction* · [Details](results/sinope-2037-jupiter-eclipse/README.md)
 - **Saturn's rings will shade its moon Phoebe (1–3 Mar 2032).** The B ring should twice remove about 98% of Phoebe's sunlight. *Prediction* · [Details](results/phoebe-ring-shadow-2032/README.md)
 - **Saturn's A ring will pass in front of a radio source (28 Nov 2030).** Some radio observatories will see it, even though the view from Earth's centre misses the ring. *Prediction* · [Details](results/saturn-rfc-j0413/README.md)
-- **Perdita appeared away from its predicted position in two JWST visits.** The known moon lay a median 0.50 and 1.17 arcseconds from the nominal JPL ephemeris. The observing team had previously reported a qualitative discrepancy; the two-visit circular fit has alternative orbit aliases. *Measured* · [Details](results/ice-giant-moon-search/README.md)
+- **Perdita and a 2026 candidate counterpart deviate from the nominal ephemeris.** The known moon was 0.50 and 1.17 arcseconds from the nominal ephemeris in two 2025 visits. A 2026 source about 1.9 arcseconds away is consistent with Perdita, but its identity is not unique. The earlier orbit fit fails a 2024 check; these measurements do not establish a validated global ephemeris or a new moon. *Measured* · [Details](results/ice-giant-moon-search/README.md)
 - **Saturn's moon S/2023 S 38 probably has a gentler orbit than listed.** The discovery measurements favour the moderately stretched orbit its discoverers proposed over the extreme public solution. *Measured* · [Details](results/saturn-s38-orbit-solutions/README.md)
 - **Did Neptune's moon Nereid pass through Triton's shadow (31 Jan 2026)?** Current JPL orbits say yes, while an older independent orbit says no. Archive images taken at that time could settle it. *Prediction* · [Details](results/triton-nereid-eclipses/README.md)
 - **Uranus's moons Umbriel and Ariel will eclipse three times in 22 hours (12–13 Mar 2050).** *Prediction* · [Details](results/umbriel-ariel-2050/README.md)
@@ -164,7 +410,12 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **Venus and the pulsar PSR J1944−1750 (2 Mar 2054).** Radio telescopes in South Africa and India could both see the occultation, if the pulsar's unmeasured motion is small. *Prediction* · [Details](results/venus-pulsar-sightlines/README.md)
 - **A search for meteor flashes on Jupiter's night side found none.** Photon-by-photon data from the Juno spacecraft's ultraviolet instrument recover the flash published from 10 April 2020. A first frozen search of 2025 data found no trigger. Only three of the eight selected intervals held usable night-side photons, so this sets no impact rate. *Null result* · [Details](results/juno-uvs-impact-control/README.md)
 
+</details>
+
 ### Planets around other stars
+
+<details>
+<summary>Explore 15 labeled entries and supporting records</summary>
 
 - **No new planet or brown dwarf found in 18 years of public HARPS velocities.** A blind search of 1,775 target series in the HARPS-RVBank archive (2003–2022) fitted 2,192 signals; every one that passed the internal checks matched a published period, failed an external check or remained unresolved. The strongest open signal, 72.5 days at HD 17970, cannot yet be told apart from a harmonic of a yearly term. Injected test planets show the search finds 43% of 30-day orbits at 10 m/s. *Null result* · [Details](results/harps-rvbank-survey/README.md)
 - **No new Earth-mass rogue planet in 10,971 public bulge light curves.** Several short or large-source brightenings survived screening, but blends and competing lens models prevent a confirmed planetary discovery. Without a monitored-star count, the search cannot measure how common rogue planets are. *Null result* · [Details](results/ultrashort-bulge/README.md)
@@ -182,7 +433,14 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **Six planets listed more than four times too far from their stars.** The Open Exoplanet Catalogue's orbit sizes for the Kepler-445 and Kepler-446 planets were computed with the Sun's radius instead of each small star's own. Three more entries carry misplaced or mis-copied values, and the published orbit sizes of the four K2-285 planets do not fit a single star's mass. *Correction* · [Details](results/oec-orbital-scale-audit/README.md)
 - **A transit-like dip that flips sign.** On the flaring red dwarf TIC 257433294, a reported dip reappears in new TESS data but changes sign between two TESS data products, so its origin is uncertain. *Measured* · [Details](results/tess-sector108/README.md)
 
+</details>
+
 ### Stars, binaries and multiple-star systems
+
+<details>
+<summary>Explore 57 labeled entries and supporting records</summary>
+
+- **The original NGC 1261b velocity sample comes from Reticulum II.** All 12 atlas stars with radial velocities match members of the dwarf galaxy by Gaia ID, removing that sample's independent velocity support for the proposed stream. The remaining sky and proper-motion evidence and later spectra still require assessment; the original Galactic mass fit already excluded this stream family. *Correction* · [Details](results/ngc1261b-reticulum-ii/README.md)
 
 - **No complete PISN-style chemical fingerprint in the well-measured GALAH DR4 subset.** All 917,588 stars were screened; of 5,189 quality-selected metal-poor stars, only 196 have all five key unflagged elemental measurements, and none passes the frozen abundance cuts. Just 14 also have usable strontium and barium. No very metal-poor ([Fe/H] ≤ −2.5) star has the full five-element set, so this does not rule out primordial supernova descendants; yield-model and independent survey tests remain unfinished. *Null result* (coverage-limited screen) · [Methods, source hash, catalogue rows and sensitivity](results/galah-dr4-pisn-fingerprint/README.md)
 - **The star HD 25673 keeps changing speed along our line of sight.** The newly public CORALIE spectra extend the previously reported HARPS drift through 2024. Its annual median velocity fell by 216.1 m/s in the modern CORALIE series, and astrometry also shows excess motion. A companion orbit is unresolved. *Measured* · [Details](results/coralie-rv-acceleration/README.md)
@@ -226,7 +484,7 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **A red giant that switched its pulsation from 137 days to 264 days.** In two other Mira stars, the dominant cycle shortened by 13% and 18%. *Measured* · [Details](results/bulge-giant-pulsation/README.md)
 - **A Cepheid whose secondary pulsation comes and goes every 4.7 years.** OGLE-SMC-CEP-2332. *Measured* · [Details](results/magellanic-cepheid-mode-changes/README.md)
 - **An RR Lyrae star that switched its main pulsation.** The new pulsation's period also grew by 44 seconds. *Measured* · [Details](results/magellanic-rr-lyrae-mode-transitions/README.md)
-- **S Virginis swapped its bright and faint cycles around 2001.** A survey of 52,377 peaks in 510 Mira stars also dated a long alternating sequence in V Delphini. Earlier reports of alternation are credited. *Measured* · [Details](results/mira-alternating-maxima/README.md)
+- **S Virginis changed the ordering of its alternating bright and faint maxima.** The ordering differs between the 1976–2000 and 2002–2018 observations; the transition date and physical mechanism remain unresolved. A survey of 52,377 peaks in 510 Mira stars also dated a long alternating sequence in V Delphini. Earlier reports of alternation are credited. *Measured* · [Details](results/mira-alternating-maxima/README.md)
 - **β Pictoris's pulsations swapped strength between two TESS visits.** *Measured* · [Details](results/beta-pictoris-pulsations/README.md)
 - **Gaia19dyr went through a temporary phase of deep dips every 9 days.** *Measured* · [Details](results/gaia19dyr/README.md)
 - **A star thought to be irregular dims roughly every 600 days.** NGC 1893 V22. *Measured* · [Details](results/gaia23bop/README.md)
@@ -257,7 +515,12 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **A star will nearly cover a quasar in June 2109.** *Prediction* · [Details](results/star-quasar-alignments/README.md)
 - **The black hole Gaia BH3 passed a star in 1928 and will pass two more.** *Prediction* · [Details](results/gaia-bh3-lensing/README.md)
 
+</details>
+
 ### White dwarfs
+
+<details>
+<summary>Explore 12 labeled entries and supporting records</summary>
 
 - **No new planet or debris transit confirmed around 42 bright white dwarfs.** In 39 uncrowded TESS targets, injections place a 95% upper limit of 11.13% on the fraction with a transiting companion 11.2 Earth radii in size on a 1.40794-day orbit. The fraction with planets at other orbital tilts, and the occurrence of irregular debris, remain unmeasured. *Null result* · [Details](results/tess-white-dwarf-occultations/README.md)
 - **No faster supernova survivor found in the surveyed star catalogues.** None of 67,433 Gaia stars with well-measured parallaxes in four white-dwarf-oriented spectral catalogues had a measured sideways speed above 1,000 km/s. The all-sky speed cut missed 8 of 11 already known D⁶ white dwarfs, so this is a weak limit; one blended-looking fast star still needs follow-up. *Null result* · [Details](results/gaia-dr3-supernova-survivors/README.md)
@@ -272,7 +535,12 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **A proposed pair of polluted white dwarfs is not established.** The two spectra attributed to J1539+3855 share the same noise pattern. *Null result* · [Details](results/wide-polluted-white-dwarf-pairs/README.md)
 - **Two exploratory searches of Rubin's first public alerts.** A search for fast-varying blue stars found one tentative five-minute signal, and a screen of nearby white dwarfs found deep dips that trace to detector edges and dimming in neighbouring stars at the same moment. Neither establishes a new object. *Null result* · [Details](results/rubin-alerce-2026/README.md)
 
+</details>
+
 ### Neutron stars, black holes and cosmic explosions
+
+<details>
+<summary>Explore 59 labeled entries and supporting records</summary>
 
 **Cosmic rays**
 
@@ -281,10 +549,10 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 
 **Pulsars and magnetars**
 
-- **No short-lived timing event found in 15 years of NANOGrav pulsar timing.** A blind search of all 68 pulsars for glitches, passing masses and gravitational-wave bursts found nothing that survived its checks; the strongest pattern shared by several pulsars had a survey-wide chance probability of 2%. Injected test signals set 368 upper limits, the tightest 27.85 microseconds for a 60-day dip in J1600−3053. Both arrays recovered the known 2016 J1713+0747 dip. *Null result* · [Details](results/nanograv15-transients/README.md)
+- **No new transient passed the full checks across 68 NANOGrav pulsars.** The search tested glitches, passing masses and gravitational-wave bursts; its strongest shared timing pattern had a survey-wide chance probability of about 2% under the adopted sign test. Injected signals set 368 conditional amplitude limits. NANOGrav and EPTA both recovered the known 2016 J1713+0747 dip. *Null result* · [Details](results/nanograv15-transients/README.md)
 - **An eROSITA search recovered seven known isolated neutron-star controls but confirmed no new one.** A fixed screen of 930,203 eRASS1 sources retained 1,330 very soft leads; 1,056 have high-probability published optical/infrared associations. Optical depth, X-ray spectral and timing checks are incomplete, so the remaining sources are not discoveries or a calibrated all-sky null. *Null result* (bounded screen) · [Details](results/erass1-xdins-search/README.md)
 - **Six already-known neutron stars hide among 35 eROSITA sources without secure optical matches.** Direct infrared images, limited optical images and a radio-pulsar check identify four familiar X-ray-dim neutron stars and two ordinary known pulsars. The other 29 remain unclassified: even with archival X-ray matches, no new neutron star passes the optical-depth, spectrum, variability and prior-discovery tests. *Null result* (inconclusive follow-up) · [Details](results/erass1-xdins-35-referee/README.md)
-- **A magnetar catalog's clock was 69.184 seconds early.** The two famous microsecond bursts are also only weakly tied to their magnetars. *Correction* · [Details](results/nicer-magnetar-microbursts/README.md)
+- **Published NICER magnetar-burst time labels are 69.184 seconds early.** Applying the correction increases counts in 843 of 944 comparable catalog windows. This concerns published absolute labels; the two microsecond flashes' physical origin and source associations remain unresolved. *Correction* · [Details](results/nicer-magnetar-microbursts/README.md)
 - **Neutron star 4U 1538−522 is slowing down faster.** Its spin period grew by 0.485 seconds between April and November 2026. *Measured* · [Details](results/4u-1538-522/README.md)
 - **GX 1+4 resumed spinning down after a reported standstill.** *Measured* · [Details](results/gx-1p4/README.md)
 - **A 2010 flare of RX J0440.9+4431 found in three spacecraft archives.** *Measured* · [Details](results/rxj0440-archival-outbursts/README.md)
@@ -335,27 +603,34 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **An ACT DR6-era depth-1 inventory now has a bounded, inconclusive real-pixel field pilot.** From 27,512 frozen 90/150/220 GHz catalog rows, a pre-fixed PA4/150 GHz September 2018 field yielded 2 filterable test maps and 7 other-night references. Nine formal white-SNR peaks are **not calibrated detections** (independent jackknife MAD ~12; published control unrecovered; counterpart vetoes incomplete); no discovery, rate limit or full-survey null. *Real-FITS feasibility test, not a validated transient result* · [Details](results/act-dr6-mm-transients/README.md)
 - **No new trail behind a runaway supermassive black hole confirmed.** In 344 Euclid image cutouts (272 usable, covering 0.056445 square degrees), a search of nearly 30 million catalogue objects, and Hubble/JWST deep images, no line met the discovery tests. Thirty-two faint or confused segments remain unresolved, and the test missed the host of a known control; this search cannot say how common such trails are. *Null result* · [Details](results/runaway-smbh-wakes/README.md)
 - **No fast cosmic explosion confirmed in Rubin and ZTF public alerts.** A screen of observations from 1–16 November 2026 found 32 rapidly changing objects, but no validated explosion outside our Galaxy. Most coincide with older point sources, stars or flagged image residuals; two remain unresolved. Two of the alerts were the same asteroid. *Null result* · [Details](results/fast-extragalactic-alerts-2026/README.md)
-- **A candidate lone black hole bending a star's light.** Since 2025 an unseen object has magnified a star near the centre of our Galaxy (OGLE-2026-BLG-0058). Its slow, steady passage points to a dark object of about 11 solar masses, most likely a black hole, though a slow-moving ordinary star or white dwarf is not ruled out. Only one lone black hole has been confirmed so far. *Candidate* · [Details](results/ogle-dark-lenses/README.md)
+- **OGLE-2026-BLG-0058 is a candidate isolated black-hole lens.** A long microlensing event and small fitted parallax support the interpretation. The often-quoted mass near 11 solar masses depends on Galactic-model and geometric assumptions; no lens mass has been measured. The latest conditional astrometric forecast favors spring 2027 for maximum source displacement. *Candidate* · [Details](results/ogle-dark-lenses/README.md) · [Revised follow-up](docs/followup-2026-11-23/ogle.md)
 - **Infrared light from a black-hole candidate 3.3 days before its X-ray outburst was detected.** Swift J1745−26. *Measured* · [Details](results/swift-j1745-infrared/README.md)
 - **AT 2021aeuk entered a second bright-ultraviolet, faint-X-ray state.** *Measured* · [Details](results/at-2021aeuk/README.md)
 - **A recurring optical source beside an X-ray source that faded tenfold.** Gaia24dbq. *Candidate* · [Details](results/gaia24dbq/README.md)
 - **A galaxy core dimmed for years before a star was torn apart.** The host of the tidal disruption event AT 2023ugy faded in infrared and visible light before the 2023 outburst. The cause of the fading is open. *Measured* · [Details](results/at2023ugy-preflare-fading/README.md)
-- **Seven galaxy cores that flared in infrared light with no reported outburst.** In NASA's NEOWISE survey of 43,916 nearby galaxies, seven nuclei brightened suddenly and then faded for years without anyone reporting them. The largest, in CGCG 539-025, became seven times brighter in 2017. SPHEREx shows another, UGC 2653, still glowing in 2025–26, and its core brightened in radio after the flare began. They may be stars torn apart by central black holes and hidden by dust, though a dust-buried supernova or a waking active nucleus is not excluded. *Candidate* · [Details](results/neowise-nuclear-flares/README.md)
+- **Seven nuclear infrared-flare candidates with no prior report found in the searched sources.** A NEOWISE screen of 43,916 nearby galaxies retained seven strict candidates. CGCG 539-025 brightened about sevenfold; UGC 2653 remains an infrared outlier with tentative radio brightening. Disruption of a star by a black hole, an obscured supernova and active-nucleus variability remain competing explanations. *Candidate* · [Details](results/neowise-nuclear-flares/README.md) · [Follow-up and calibration limits](docs/followup-2026-11-23/transients.md)
 - **A second brightening at the core of galaxy CGCG 476-019.** *Measured* · [Details](results/cgcg-476-019-nuclear-rebrightening/README.md)
 - **An X-ray source in M51 kept its clock but skipped an eclipse.** Two rises of M51 ULX-1 fit a 6.3-day cycle, but the source stayed bright when an eclipse was expected. *Measured* · [Details](results/m51-ulx-eclipse-aliases/README.md)
 - **An X-ray flare in M83 with a red counterpart, likely a foreground star.** *Candidate* · [Details](results/m83-x039-flare/README.md)
 - **A very soft, optically faint X-ray source worth a second observation.** 5XMM J085618.5+380711 has the ultrasoft X-ray spectrum and faint optical light expected of a lone cooling neutron star. Its spectrum and optical limits leave several other explanations open, and no new neutron star is established. *Candidate* · [Details](results/mission03-dr15-thermal-ins/README.md)
-- **Late radio emission from SN 2019njv and SN 2019bao.** *Candidate* · [Details](results/archival-radio-supernovae/README.md)
+- **Late radio sources near SN 2019njv and SN 2019bao remain candidate associations.** Two late epochs support the source near SN 2019njv, but variable host emission remains an alternative. SN 2019bao has one significant late radio epoch and needs repeat imaging. *Candidate* · [Details](results/archival-radio-supernovae/README.md)
 - **SN 2023alo brightened again about two years after its peak.** *Measured* · [Details](results/sn-2023alo-late-brightening/README.md)
 - **A faint X-ray source at SN 2009ib about seven years after the explosion.** *Candidate* · [Details](results/sn-2009ib-chandra/README.md)
 - **A "second explosion" of SN 2019bns is a different supernova 3.6 arcseconds away.** *Correction* · [Details](results/ztf-supernova-projection/README.md)
 - **Radio peaks near the predicted path of a pair of cold brown dwarfs.** Three VLASS images show a peak near WISE J0458+6434. A fourth visit gave a nondetection. Two stationary sources with changing brightness could also produce the pattern. *Candidate* · [Radio detection](results/wise-j0458-radio/README.md) · [Follow-up tests](results/wise-j0458-heldout/README.md) · [Survey](results/vlass4-ultracool-dwarfs/README.md)
 - **No lasting infrared fade passed the screen for 9,551 red supergiant candidates.** These candidates had enough NEOWISE visits to test a sustained drop in brightness. A previously reported M31 candidate fell outside the input catalog. *Null result* · [Details](results/neowise-nuclear-flares/README.md#no-vanishing-supergiant)
 
+</details>
+
 ### Galaxies and the distant universe
 
+<details>
+<summary>Explore 30 labeled entries and supporting records</summary>
+
+- **JWST DJA v4.4 targeted 999-spectrum follow-up: no validated new z>12 galaxy.** The [DJA analysis](results/jwst-dja-nirspec-zgt9-targeted/README.md) fitted 999 of 80,367 catalogue spectrum records and found 10 previously published z>12 groups, but severe uncalibrated low-z false positives. The [independent nine-group follow-up](results/jwst-dja-nirspec-zgt9-targeted/REFEREE_FOLLOWUP_2026-11-19.md) now identifies **one empty-sky shutter artefact**, **one tentative JADES lower-z case (z=3.60656, quality D)**, **two published JADES targets without measured redshifts (quality E)**, and **five unresolved groups**. Native integration DQ/contamination, NIRCam slit photometry, physical posteriors and exhaustive alias/ADS priority remain incomplete. **No discovery or survey-wide null.** *Null result* (bounded 999-spectrum screen)
+
 - **A search of 174,737 Gaia quasar fields found no new gravitational lens candidate after review.** One previously unlisted system passed the lens screen. Two spectra identified the same bright quasar, and the fainter object was already catalogued as a galaxy. The search recovered only 2 of 235 eligible known lenses, so it misses most real lenses and says little about how many unknown ones remain. *Null result* · [Details](results/gaia-fpr-quasar-lenses/README.md)
-- **No confirmed rare emitter in HETDEX's public spectra, but most leads are still open.** Across 1,340,413 source observations, no source passed every check for unusually strong helium or hydrogen emission, an extended hydrogen cloud or an unidentified line. Only 577 of the leads could be checked against outside data; 12,512 remain unresolved, so this does not show that such objects are absent. The search recovered 69% of injected test lines. *Null result* · [Details](results/hetdex_blind_emitters/README.md)
+- **No confirmed rare emitter in HETDEX's public spectra, with many leads unresolved.** Across 1,340,413 source observations, no source passed every check for unusually strong helium or hydrogen emission, an extended hydrogen cloud or an unidentified line. External checks were attempted for 577 leads; 12,512 hypotheses remain unresolved. Recovery of about 69% of injected lines is conditional on the extracted sources and injection mix. *Null result* · [Details](results/hetdex_blind_emitters/README.md)
 - **Where Euclid's new images overlap clouds of hydrogen gas.** The frozen HI survey inventory contains 1,375 beam/tile overlaps (117 ALFALFA, 1,258 FASHI, 0 WALLABY); 96/1,375 received checkpointed S3/HATS/Legacy/DESI follow-up, with 0 full four-band-beam MER pixel sets. A beam redshift association does not prove HI host identity; no validated starless galaxy, stellar-mass limit or occurrence rate. *Measured* (incomplete physical vetting) · [Results and referee](results/euclid-hi-dark-census/README.md)
 
 - **One known early quasar recovered, but no new record from the fresh Euclid release.** A limited search of new Euclid DR1 infrared data found 290 objects with quasar-like colour *cuts*, including 41 with unusually extreme colours. The known z≈7.69 quasar reappeared, but dwarf stars, image artefacts and unexamined follow-up data prevent classifying any new object as a quasar; this was not a search of the whole release. *Measured* (inconclusive) · [Details](results/euclid-dr1-highz-quasars/README.md)
@@ -369,8 +644,8 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **A first difference-imaging pass over Euclid's deep fields found no validated transient.** One 2 × 2 arcmin patch in each of the three Euclid DR1 Deep Fields was searched across visits; North and Fornax gave 9 calibrated visit pairs and South none. The 258 raw difference triggers were not vetted for artefacts, motion or hosts, so this is neither a detection nor a rate limit. *Limited-field pilot, triggers unvetted* · [Details](results/euclid-dr1f-deep-transients/README.md)
 
 - **One wavelength bin drives an apparent Euclid emission line.** Removing a single usable bin turns a strong positive line fit negative in a source whose Euclid and DESI redshifts disagree. An agreement control retains its line after the same test. *Measured* · [Details](results/euclid-desi-line-disagreements/README.md)
-- **Two galaxies brightened at their centers in JWST images (2026).** One in COSMOS brightened in eight infrared filters; another in GOODS-S brightened in five. Independent exposures confirm the changes, but neither is a classified supernova or black-hole flare. A spectrum during activity and another JWST visit are needed to determine what happened. A separate search found no confirmed event at the tested positions of galaxies beyond redshift five. *Measured* · [Details](results/jwst-repeat-imaging-transients/README.md)
-- **Correlation peaks near seven months between the two images of J0826+7002.** ZTF and Gaia light curves yield similar peaks on a five-day grid. A later ZTF holdout favors zero delay slightly over 210 days, leaving the physical delay uncertain. *Measured* · [Details](results/j0826-lens-delay/README.md)
+- **Two galaxy nuclei brightened in JWST images, with their physical causes still open.** COSMOS-022 brightened in eight infrared filters and GOODS-S 185 in five; individual-exposure checks support the original changes. Newly examined February 2026 mosaics provisionally narrow the GOODS-S low-to-high interval to 4 February–9 October, pending native-exposure and PSF checks for that added epoch. A separate search found no confirmed event at the tested positions of galaxies beyond redshift five. *Measured* · [Details](results/jwst-repeat-imaging-transients/README.md) · [New epoch and controls](docs/followup-2026-11-23/transients.md)
+- **Correlation peaks near seven months between the two images of J0826+7002.** ZTF and Gaia light curves yield similar peaks on a five-day grid. A later ZTF holdout favors zero delay slightly over exactly 210 days; the delay remains model-sensitive without a calibrated precision interval. *Measured* · [Details](results/j0826-lens-delay/README.md) · [Follow-up model checks](results/j0826-lens-delay/followup/README.md)
 - **No invisible lensing galaxy confirmed in a Euclid Q1 search.** All 312 published strong-lens candidates with usable fitted radii retain central visible light after subtracting the modelled lensed source. A separate search of 0.083374 square degrees found no confirmed dark lens; injection tests show limited sensitivity to open arcs. One unusually high mass-to-light candidate depends on uncertain redshifts and competing image interpretations. *Null result* · [Details](results/euclid_q1_dark_lenses/README.md)
 - **Three quasars behind the same foreground gas.** Strong magnesium absorption at nearly the same distance appears across 2.5 million parsecs. *Candidate* · [Details](results/mgii-j0108-environment/README.md)
 - **A compact trio of quasars, J1013−0148.** *Candidate* · [Details](results/independent-archive-coronal-transients/SEARCH.md)
@@ -395,9 +670,16 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 - **M87 nova 66 brightened twice in 2017 Hubble images.** *Measured* · [Details](results/m87-nova-66-pulse/README.md)
 - **Three M87 nova positions are misplaced in a published map.** *Correction* · [Details](results/m87-nova-astrometry/README.md)
 
+</details>
+
 ### The project's first campaigns: galaxy spectra and survey methods
 
-- **Unexplained lines in three galaxies are ionized calcium.** The first investigation traced features near 3934 Å to a known calcium transition. *Measured* · [Investigation](docs/FIRST_INVESTIGATION.md) · [Skeptical review](docs/INDEPENDENT_REVIEW.md)
+<details>
+<summary>Explore 5 labeled entries and supporting records</summary>
+
+- **The MeerKAT SMGPS image index assigns displaced sky coordinates to its cutouts.** In 649 of 693 files the indexed center falls outside its own image. Native FITS headers supply corrected centers for all 693; the native image WCS remains usable. The index values match a reflected pixel-offset formula, but the generating software is unknown. *Correction* · [Details](results/smgps-image-astrometry/README.md)
+
+- **The first unidentified spectral features have a plausible known-calcium explanation.** The first investigation traced absorption near 3934 Å to Ca II K. The skeptical review retained coverage, blending and shared-observation limits. *Measured* · [Investigation](docs/FIRST_INVESTIGATION.md) · [Skeptical review](docs/INDEPENDENT_REVIEW.md)
 - **Candidate lines retested on new galaxies.** Seven of eight discovery wavelengths reappeared in 24 new galaxies, but none survived subtracting the survey's fitted galaxy spectrum. *Measured* · [Holdout results](docs/HOLDOUT_RESULTS.md) · [Repeat observation](docs/REPEAT_OBSERVATION.md) · [Redshift control](docs/NULL_EXPERIMENT.md) · [Blind residual search](docs/RESIDUAL_SEARCH.md)
 - **A completed spectroscopy campaign.** A full plate visit of 12 galaxies, with every feature count and source hash published. *Measured* · [Campaign results](results/README.md)
 - **Star and image surveys of the Magellanic Clouds.** The surveys include two cases where a telescope aperture assigned a real periodic signal to the wrong star. *Measured* · [Survey results](docs/DISCOVERY_RESULTS.md) · [LMC-4 localization](docs/LMC4_LOCALIZATION.md) · [Follow-up controls](docs/ARCHIVAL_FOLLOWUP_CONTROLS.md) · [Control data](results/archival-followup-controls/)
@@ -405,119 +687,7 @@ A few terms used below: an *eclipsing binary* is a pair of stars that pass in fr
 
 Some multi-part investigations also keep index pages and search logs: [15 Nov archive set](results/independent-archive-20261115b/README.md) · [extragalactic set](results/extragalactic-discovery-20261115/README.md) · [birth sites and sightlines](results/independent-archive-birth-sites-and-sightlines/README.md).
 
-## How these results were made
-
-- **Public data only.** Every result re-analyses openly available archives, including TESS, Kepler, Gaia, ZTF, OGLE, DESI, SDSS, Pan-STARRS, WISE, SPHEREx, JWST, Hubble, Chandra, XMM-Newton, Swift, NICER, Fermi, MeerKAT, the VLA, CHIME, FAST, Parker Solar Probe, Solar Orbiter, Ulysses, Wind, ACE, the Mars rovers and orbiters, the Lunar Reconnaissance Orbiter and the Apollo seismometers.
-- **Reproducible.** Each results folder contains the measurements, the scripts that replay them, source checksums and the controls used to test for false alarms.
-- **Checked by machine.** One command, `python -m open_space.verify`, re-checks the repository against itself: that recorded checksums match the committed files, that the numbers printed in each README exist in its deposited data, that declared key numbers recompute independently, and that the catalog counts and links hold. It says how often a mistyped number would have been caught, and it does not judge whether an interpretation is right. [How the checks work](docs/VERIFICATION.md)
-- **AI research agents.** Most investigations were carried out by autonomous AI research agents following the project's written protocol, directed by Matthew Wesney. Each contribution was reviewed in a separate pass before it was merged. [Agent operating instructions](AGENTS.md) · [Scientific protocol](docs/SCIENCE.md)
-- **Honest limits.** These results have not been peer reviewed. "No earlier report found" means our literature search found none, not that priority is guaranteed. Candidates need independent confirmation. Corrections, confirmations and refutations are all welcome.
-
-## For researchers and developers
-
-- **A JWST most-distant-galaxy search is prepared but not yet tested on the telescope pixels.** The [DJA/MAST NIRSpec preflight](results/jwst-dja-nirspec-highz-screen/README.md) records the public spectrum-release inventory and reproducible test scripts; raw downloads, independent redshift fits, 2D and photometric checks remain pending. **No new galaxy and no survey-wide null result are claimed.** *Provisional; excluded from the completed-results count.*
-
-- **JWST DJA v4.4 targeted 999-spectrum follow-up: no validated new z>12 galaxy.** The [DJA analysis](results/jwst-dja-nirspec-zgt9-targeted/README.md) fitted 999 of 80,367 catalogue spectrum records and found 10 previously published z>12 groups, but severe uncalibrated low-z false positives. The [independent nine-group follow-up](results/jwst-dja-nirspec-zgt9-targeted/REFEREE_FOLLOWUP_2026-11-19.md) now identifies **one empty-sky shutter artefact**, **one tentative JADES lower-z case (z=3.60656, quality D)**, **two published JADES targets without measured redshifts (quality E)**, and **five unresolved groups**. Native integration DQ/contamination, NIRCam slit photometry, physical posteriors and exhaustive alias/ADS priority remain incomplete. **No discovery or survey-wide null.** *Null result* (bounded 999-spectrum screen)
-
-The [DR20 AGN pilot methods and calibration checks](results/dr20-clagn-pilot/README.md) document a bounded multi-epoch spectroscopy experiment.
-
-The [cold-neighbour search methods and reproduction evidence](results/cold-neighbours-motion-selected/README.md) document bounded catalogue and image tests.
-
-- [SPHEREx stellar infrared screen and reproduction evidence](results/spherex-waste-heat/README.md)
-- [Euclid DR1 repeat-visit development screen and failure-mode evidence](results/euclid-foundation-eligibility/README.md)
-- [XRISM count-comparison methods and offline replay](results/xrism-ngc7172/README.md), documenting the calibration limits of the observed-count test.
-- [IXPE Mrk 501 conditional repeatability methods and evidence](results/ixpe-mrk501-repeat/README.md).
-- [MMS four-spacecraft planar-screen methods and bounded negative result](results/mms-planar-screen/README.md).
-- [PUNCH two-image angular comparison methods and development evidence](results/punch-front-feasibility/README.md).
-- [NuSTAR clock-version calibration comparison](results/nustar-clock-version-comparison/README.md), using independent sampled and continuous-extrema calculations.
-- [Legacy Surveys DR11 resolved-satellite control recovery and injection tests](results/halo-satellite-dr11/README.md).
-- [GOES-19 group decoding and stereo direction calibration](results/goes19-stereo-screen/README.md).
-- [IMAP magnetic-depletion screen and proton-test protocol](results/imap-mag-swapi-screen/README.md).
-- [SO/PHI-FDT magnetic-proxy persistence screen and evidence](results/solar-phi-fdt-pilot/README.md).
-- [VAST TDE-candidate conditional repeatability and offline replay](results/vast-tde-repeatability/README.md). Its frozen stages document the [initial metadata pilot](results/vast-tde-metadata/README.md), [expanded cohort and development](results/vast-tde-expanded/README.md), and [holdout protocol](results/vast-tde-holdout/README.md).
-
-### Run the survey workers
-
-The optical survey screened 152 exploratory stars and a separate known-planet control. A coordinate-only image search also scanned fields in the Large Magellanic Cloud. The infrared survey assessed 644 well-sampled tracks in its exploration fields. [Investigation and results](docs/DISCOVERY_RESULTS.md) · [How the workers operate](docs/DISCOVERY.md)
-
-![Five TESS sectors showing a repeating roughly 1.11-day signal toward the Large Magellanic Cloud](docs/figures/ffi-revisit.svg)
-
-To scan images without supplying a star list, use the [coordinate-grid search and follow-up commands](docs/DISCOVERY.md#run-a-blind-image-survey-on-your-compute).
-
-The next unexamined rank in the published TESS target sequence is **152**. Run this from a checkout. The driver advances through new archive observations and resumes from disk after interruption. Configure the optional analyst and critic to use your own inference endpoint when you want model-selected investigations.
-
-```sh
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -e '.[archive]'
-python -m open_space.survey --root runs/next-survey --sectors 1 2 \
-  --start 152 --page-size 32 --pages 1 --workers 4
-```
-
-[Attach models or distribute work across machines](docs/DISCOVERY.md) · [Transit search](docs/TESS.md) · [Pixel localization](docs/PIXELS.md) · [Blind full-frame imaging](docs/FFI.md) · [Stellar catalogs and harmonics](docs/STELLAR_CATALOGS.md) · [Infrared motion](docs/WISE.md)
-
-### Run a real observation
-
-From a checkout with Python 3.10 or later, run the bundled SDSS starburst-galaxy observation. The first command runs offline with the Python standard library. It prints the complete evidence packet as JSON and stores the result in a local ledger.
-
-```sh
-git clone https://github.com/dovvnloading/Open-Space.git
-cd Open-Space
-python -m open_space pilot
-python -m open_space status
-```
-
-Of 4,624 input pixels, 4,277 pass the quality checks and 3,289 positions have enough clean continuum coverage for the detector. All 12 detected emission features have at least one wavelength match in the bundled table. For a direct check, the survey redshift predicts the bright [O III] line at 5437.29 Å. The measured peak pixel is at 5437.51 Å. [Input and provenance](docs/DATA.md)
-
-### Put agents on a research campaign
-
-Install the archive reader in a virtual environment and start a bounded campaign. The coordinator selects the next galaxies from the public catalog, freezes their identifiers, retrieves and verifies the spectra, queues the work, executes it and exports evidence. At each completed page it ranks features recurring across distinct galaxies and repeats the comparison in the observer frame to expose possible instrumental patterns. Running the same command continues the campaign from its saved position. Each campaign follows one plate visit.
-
-```sh
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -e '.[archive]'
-python -m open_space.campaign --root runs/first-visit --limit 3 --pages 1
-```
-
-For **model-led investigation**, point the two research roles at a Chat Completions-compatible server. A self-hosted server on your GPUs can supply both roles. Set the model identifier to the name your server actually serves. For a hosted endpoint requiring authentication, supply its bearer credential through `OPEN_SPACE_API_KEY`.
-
-```sh
-export OPEN_SPACE_MODEL_BASE_URL=http://127.0.0.1:8000/v1
-export OPEN_SPACE_ANALYST_MODEL=your-served-model-id
-export OPEN_SPACE_MAX_TOKENS=1600
-python -m open_space.campaign --models --root runs/model-visit --limit 3 --pages 1 --max-calls 6
-```
-
-The analyst proposes testable explanations and chooses which features need a mask inspection, an alternative continuum fit or a new detection pass with stricter exposure flags. Python executes the requested measurements against the source pixels. The reviewer receives those results, challenges the proposed interpretation and records a discriminating next test. Set `OPEN_SPACE_REVIEWER_MODEL` to use a second model. The ledger keeps the validated decisions, exact prompts, model identifiers, usage when supplied, code fingerprint and source hashes. [Campaign operation and unattended execution](docs/CAMPAIGNS.md) · [Models and budgets](docs/MODELS.md)
-
-| Research task | What runs today | Output |
-| --- | --- | --- |
-| Select and ingest | Bounded DR17 catalog query by plate and visit, FITS checks, quality-mask preservation | Frozen target list, source and CSV digests, observation manifests |
-| Screen | Local continuum fits, signed narrow-feature detection, rest-frame and observer-frame line checks | Pixel indices, wavelengths, scores, coverage, candidate matches |
-| Investigate | Analyst, three executable pixel checks and a skeptical reviewer | Hypotheses, measured follow-ups and proposed tests |
-| Compare galaxies | Same-sign features at similar rest wavelengths across distinct targets | Ranked recurring features, observing visits and observer-frame spread |
-| Validate | Synthetic null and injection controls, followed by paired injections into a real coadd | Recovery by sign and amplitude, coverage and confounded-trial counts |
-
-### What the experiment can establish
-
-A catalog miss means the measured wavelength falls outside the tolerance of a small reference table. A literature search, a broader atomic or molecular line comparison and independent observations are additional research steps. The worker records a screening result, including when usable coverage is insufficient. A telescope spectrum alone cannot establish a new atomic number. [Scientific protocol and discovery criteria](docs/SCIENCE.md) · [Cross-spectrum search](docs/RECURRENCE.md)
-
-In the first real-background calibration, the pipeline recovered 20 of 24 emission injections and 19 of 24 absorption injections at six times the quoted local pixel noise. At ten times that noise, recovery rose to 24 of 24 and 23 of 24, respectively. These are measurements on one spectrum. The protocol sets out how to test other plates, independent nights, blank-sky controls and false alarms before drawing survey-wide conclusions. [Experiment, denominators and exact reproduction command](docs/CALIBRATION.md)
-
-### Contribute
-
-Run the checks from the repository root. CI exercises the pilot, software tests and synthetic benchmark. The archive extra enables the FITS conversion tests.
-
-```sh
-python -m unittest discover -s tests -v
-python -m open_space benchmark --seeds 12
-python -m open_space.verify --worktree
-```
-
-The last command verifies your uncommitted work as it would be committed. A false checksum, a broken link, a wrong catalog count or a declared number that no longer recomputes fails the test run. [Verification guide](docs/VERIFICATION.md)
-
-Observational work, calibration experiments, data adapters and negative results are welcome. [Contributor guide and first research projects](CONTRIBUTING.md) · [Agent operating instructions](AGENTS.md)
+</details>
 
 ## Credits and citation
 
