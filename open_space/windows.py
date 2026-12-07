@@ -17,6 +17,10 @@ def screen(rows, redshift):
 
 
 def window(grid, centers, features, predicted, direction, tolerance):
+    """Classify a prediction; an empty grid has no nearest pixel or coverage."""
+    if not grid:
+        return {"predicted_observed_angstrom": predicted, "nearest_pixel": None,
+                "outcome": "unsearchable"}
     upper = bisect_left(grid, predicted)
     nearest = min((i for i in (upper - 1, upper) if 0 <= i < len(grid)),
                   key=lambda i: (abs(predicted - grid[i]), i))
