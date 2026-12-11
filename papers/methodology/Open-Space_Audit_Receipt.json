@@ -1,0 +1,204 @@
+{
+  "review_date": "2026-12-11",
+  "scope": "Second AI-assisted audit computed against eight repository-served files; not raw-observation reduction or local full checkout execution",
+  "revision": "38f8a49f3fb08262461101d014bac4594fb84db1",
+  "git_blobs_returned_by_github": {
+    "README.md": "14fa4dedf38c31fa78690101b96f74045a2a8e86",
+    "results/nicer-magnetar-microbursts/catalog-clock/windows.csv": "0d4e703553eac3535400773c0a5a0c64a4443302",
+    "results/smgps-image-astrometry/headers.csv": "5dc33be8f798a738cf52325165d9e168da04ab99",
+    "results/smgps-image-astrometry/coordinates.csv": "de0dfe06bedf5717114c369e8d40013d279b16cf",
+    "results/holdout.json": "4ecdc32b16d66fdcd0c3b3e51e63955f903cb798",
+    "results/template-residuals.json": "8b34c075f22eb2d42323e8db91801437b6f04090",
+    "results/gaia-fpr-quasar-lenses/evidence/secondary/known_recovery_either_aperture.csv": "dd3801b9776d004a12dc71723f8837357d0dd045",
+    "results/gaia-fpr-quasar-lenses/evidence/secondary/unique_science_configurations.csv": "5931bff102fdf498ca886a234ccea8afdf081cd3"
+  },
+  "catalog": {
+    "Measured": 107,
+    "Correction": 27,
+    "Null result": 49,
+    "Candidate": 46,
+    "Prediction": 20,
+    "total": 249
+  },
+  "nicer": {
+    "rows": 1132,
+    "unique_keys": 1132,
+    "observations": 159,
+    "paired": {
+      "n": 944,
+      "wins": 843,
+      "ties": 1,
+      "losses": 100,
+      "literal": 115351,
+      "shifted": 274146
+    },
+    "excluding_SGR_1935_2154": {
+      "n": 146,
+      "wins": 145,
+      "ties": 0,
+      "losses": 1,
+      "literal": 809,
+      "shifted": 8258
+    },
+    "paired_observations": 121,
+    "positive_observation_medians": 120,
+    "all_four_offsets": 783,
+    "four_sums": {
+      "narrow_minus69": 111312,
+      "narrow_literal": 110282,
+      "narrow_plus69": 252152,
+      "narrow_plus138": 102009
+    }
+  },
+  "meerkat": {
+    "headers": 693,
+    "coordinates": 693,
+    "unique_files": 693,
+    "unsupported": 0,
+    "backside": 0,
+    "outside": 649,
+    "median_arcmin": 88.77600486696333,
+    "max_arcmin": 179.97641792482588,
+    "beyond_5_arcmin": 673,
+    "max_model_residual_arcsec": 0.025449226405059987,
+    "max_center_error_arcsec": 2.4671156076261895e-05,
+    "max_separation_error_arcmin": 4.997007238216611e-06,
+    "max_pixel_error": 0.0004999053866185932,
+    "max_model_error_arcsec": 4.9957181122300964e-06,
+    "inside_mismatches": 0
+  },
+  "sdss": {
+    "observations": 24,
+    "unique_observations": 24,
+    "visits": 3,
+    "pairs": 192,
+    "primary": {
+      "miss": 108,
+      "unsearchable": 19,
+      "hit": 65
+    },
+    "minus": {
+      "miss": 172,
+      "unsearchable": 20
+    },
+    "plus": {
+      "miss": 175,
+      "unsearchable": 17
+    },
+    "strict": {
+      "unsearchable": 147,
+      "miss": 35,
+      "hit": 10
+    },
+    "by_prediction": [
+      {
+        "id": "G01",
+        "hits": 12,
+        "covered": 24,
+        "visits": 3
+      },
+      {
+        "id": "G02",
+        "hits": 7,
+        "covered": 24,
+        "visits": 2
+      },
+      {
+        "id": "G03",
+        "hits": 10,
+        "covered": 10,
+        "visits": 3
+      },
+      {
+        "id": "G04",
+        "hits": 11,
+        "covered": 22,
+        "visits": 3
+      },
+      {
+        "id": "G05",
+        "hits": 11,
+        "covered": 21,
+        "visits": 3
+      },
+      {
+        "id": "G06",
+        "hits": 8,
+        "covered": 24,
+        "visits": 3
+      },
+      {
+        "id": "G07",
+        "hits": 4,
+        "covered": 24,
+        "visits": 2
+      },
+      {
+        "id": "G08",
+        "hits": 2,
+        "covered": 24,
+        "visits": 1
+      }
+    ],
+    "recurring": 7,
+    "residual_outcomes": {
+      "miss": 65
+    },
+    "residual_same_sign": 65,
+    "unmatched_hits": 0,
+    "extra_residuals": 0,
+    "duplicates": 0
+  },
+  "gaia": {
+    "benchmark": 364,
+    "unique_benchmark": 364,
+    "eligible": 235,
+    "gaia": 31,
+    "light_model": 2,
+    "anchor": 2,
+    "stage_violations": 0,
+    "configurations": 675,
+    "unique_configurations": 675,
+    "imaging": {
+      "no_robust_extended_light": 344,
+      "inconclusive": 242,
+      "extended_light": 9,
+      "unavailable": 80
+    },
+    "light_model_all": 7,
+    "anchored": 5,
+    "unlisted_anchored": 1
+  },
+  "historical_ci": [
+    {
+      "name": "Verify claims",
+      "url": "https://github.com/dovvnloading/Open-Space/actions/runs/47838373657",
+      "conclusion": "success",
+      "conditional_replay": "skipped",
+      "updated": "2026-12-07T14:15:29Z"
+    },
+    {
+      "name": "Research checks",
+      "url": "https://github.com/dovvnloading/Open-Space/actions/runs/47838373946",
+      "conclusion": "success",
+      "python_versions": [
+        "3.10",
+        "3.12"
+      ],
+      "updated": "2026-12-07T14:19:39Z"
+    }
+  ],
+  "local_validation": {
+    "latex_compilation": "passed",
+    "citation_keys": {
+      "total": 21,
+      "unresolved": 0,
+      "unreferenced": 0
+    },
+    "supplement_python_syntax": "passed",
+    "supplement_self_test": "passed on synthetic fixtures",
+    "supplement_full_checkout": "not run",
+    "raw_observations": "not independently reprocessed",
+    "lean_exact_revision": "not freshly run"
+  }
+}

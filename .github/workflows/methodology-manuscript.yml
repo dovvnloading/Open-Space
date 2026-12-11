@@ -1,0 +1,79 @@
+name: Methodology manuscript audit and PDF
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'papers/methodology/**'
+      - '.github/workflows/methodology-manuscript.yml'
+  pull_request:
+    paths:
+      - 'papers/methodology/**'
+      - '.github/workflows/methodology-manuscript.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: Replay pinned manuscript data audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /papers/methodology/
+      - name: Fetch the historical manuscript revision (no full repository download)
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 38f8a49f3fb08262461101d014bac4594fb84db1
+      - name: Independent deposited-data replay
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/manuscript-audit"
+          python3 -B papers/methodology/openspace_audit_v2.py --self-test
+          python3 -B papers/methodology/openspace_audit_v2.py . --output "$RUNNER_TEMP/manuscript-audit/audit.json"
+          git rev-parse HEAD > "$RUNNER_TEMP/manuscript-audit/checker-revision.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: methodology-audit
+          path: |
+            ${{ runner.temp }}/manuscript-audit/
+          if-no-files-found: error
+  pdf:
+    name: Compile manuscript PDF
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /papers/methodology/
+      - name: Install TeX and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - name: Compile twice and check references
+        working-directory: papers/methodology
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/methodology-pdf"
+          mkdir -p "$output"
+          pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" Open-Space_Manuscript_Revised.tex
+          pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" Open-Space_Manuscript_Revised.tex
+          if grep -Ei 'undefined (references|citations)|Citation .* undefined|Reference .* undefined' "$output/Open-Space_Manuscript_Revised.log"; then
+            echo "Unresolved manuscript citations or references" >&2
+            exit 1
+          fi
+          pdfinfo "$output/Open-Space_Manuscript_Revised.pdf"
+          pdftotext "$output/Open-Space_Manuscript_Revised.pdf" "$output/extracted.txt"
+          grep -q 'Matthew Wesney' "$output/extracted.txt"
+          grep -q 'References' "$output/extracted.txt"
+          git rev-parse HEAD > "$output/checker-revision.txt"
+          sha256sum "$output/Open-Space_Manuscript_Revised.pdf" > "$output/pdf-sha256.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Open-Space-methodology-manuscript
+          path: |
+            ${{ runner.temp }}/methodology-pdf/Open-Space_Manuscript_Revised.pdf
+            ${{ runner.temp }}/methodology-pdf/checker-revision.txt
+            ${{ runner.temp }}/methodology-pdf/pdf-sha256.txt
+          if-no-files-found: error
