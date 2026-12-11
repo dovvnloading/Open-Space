@@ -9,7 +9,7 @@ This directory preserves the project-wide methodology manuscript and its pre-sub
 - [Numerical audit receipt](Open-Space_Audit_Receipt.json)
 - [Read-only reproducibility audit](openspace_audit_v2.py)
 
-The four text artifacts are the original revised-manuscript package files, transferred byte-for-byte. From the repository root, with the historical Git revision available:
+The four original text artifacts were initially transferred byte-for-byte. The LaTeX and review documentation have since received a repository copyedit to distinguish the historical audit from subsequent CI, update the formal-proof scope, and clarify scientific wording. The numerical audit receipt and audit script remain unchanged. From the repository root, with the historical Git revision available:
 
 ```sh
 python papers/methodology/openspace_audit_v2.py --self-test
