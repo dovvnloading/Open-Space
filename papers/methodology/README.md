@@ -28,3 +28,8 @@ The compiled PDF is regenerated from the exact source rather than committing a b
 ## Formal claims
 
 The [Lean manuscript extension](../../formal/MANUSCRIPT.md) links the paper's numeric statements to row-level exact certificates at the pinned revision. Run `bash formal/check.sh` from the repository root. Check the workflow result for the actual revision before claiming kernel verification; the proof scope does not include raw observational data or scientific interpretation.
+
+## Reproduction receipts and PDF build
+
+- [Lean verification receipt](Lean_Verification_Receipt.md) records the successful exact-revision kernel and negative-control checks.
+- [Methodology manuscript audit and PDF workflow](https://github.com/dovvnloading/Open-Space/actions/workflows/methodology-manuscript.yml) runs the independent audit and builds a downloadable PDF as a workflow artifact. A CI-produced PDF is a rebuild of the source, not necessarily byte-identical to a locally compiled PDF. The original numerical audit receipt remains unchanged.
