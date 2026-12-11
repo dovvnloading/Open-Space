@@ -99,7 +99,7 @@ def imageSummary (xs : List ImageRow) : List Nat := sumRows 12 imageCounts xs
 /-- A coordinate separated from both footprint edges by more than the
 rounding error has unchanged membership under any allowed perturbation. -/
 theorem manuscriptRoundedMembershipStable (p q lo hi e : Int)
-    (he : 0 ≤ e) (hq : p - e ≤ q ∧ q ≤ p + e)
+    (hq : p - e ≤ q ∧ q ≤ p + e)
     (hl : p < lo - e ∨ lo + e ≤ p)
     (hh : p ≤ hi - e ∨ hi + e < p) :
     (lo ≤ p ∧ p ≤ hi) ↔ (lo ≤ q ∧ q ≤ hi) := by omega
