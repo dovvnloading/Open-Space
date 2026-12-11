@@ -1,0 +1,212 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{0.20em}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.15em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Open-Space \textbar\ Research methodology}
+\fancyhead[R]{\small M. Wesney}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\revision}{38f8a49f3fb08262461101d014bac4594fb84db1}
+\newcommand{\repo}{\url{https://github.com/dovvnloading/Open-Space}}
+\newcommand{\sourcefile}[2]{\href{https://github.com/dovvnloading/Open-Space/blob/38f8a49f3fb08262461101d014bac4594fb84db1/#1}{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.12em,topsep=0.25em}
+\hypersetup{pdftitle={Open-Space: Evidence-Centered, Reproducible Archival Astronomy with AI-Assisted Investigation},pdfauthor={Matthew Wesney}}
+\title{\vspace{-1.4em}\Large\bfseries Open-Space: Evidence-Centered, Reproducible Archival Astronomy with AI-Assisted Investigation}
+\author{Matthew Wesney\\[0.25em]\small Open-Space research project}
+\date{\small 11 December 2026\\[0.2em]\footnotesize Revised manuscript for author approval}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+Public astronomical archives permit investigations well beyond the objectives of their original observing programs, but the scale and heterogeneity of these data complicate the interpretation and reproduction of unusual signals. Open-Space is an open-source research framework that combines deterministic measurements, traceable evidence records, optional model-assisted hypothesis generation and review, and explicit scientific validation criteria. Its verification architecture distinguishes repository consistency, recomputation of declared numerical claims, replay of analysis commands, and limited kernel-checked mathematical certificates from independent observational evidence. At the examined revision, the catalog contains 249 labeled research statements: 107 measurements, 46 candidates, 20 predictions, 27 corrections, and 49 bounded null results. Four selected investigations illustrate distinct outcomes. In a NICER burst catalog audit, shifting published time labels by 69.184 s increases photon counts in 843 of 944 eligible paired windows. A MeerKAT image-index audit finds that 649 of 693 listed centers lie outside their own images. An SDSS holdout recovers seven of eight frozen spectral predictions, yet none of the 65 primary detections survives the original threshold after subtraction of the fitted galaxy spectrum. A Gaia quasar-lens search returns no validated new lens and recovers only two of 235 eligible known lenses. A second audit independently recomputed the key aggregates from deposited records, including all 693 image-center transformations from extracted FITS headers and individual SDSS holdout outcomes. Original telescope observations were not independently reprocessed during this audit. These examples show how a single research workflow can preserve both informative discrepancies and limitations of apparent discoveries. The case studies are illustrative rather than a controlled evaluation of AI productivity or discovery rates. The software and evidence archive are publicly inspectable at a specified Git revision.
+\end{abstract}
+\noindent\textbf{Keywords:} archival astronomy; research software; reproducibility; data provenance; scientific validation; artificial intelligence; catalog auditing
+
+\section{Introduction}
+Public survey releases have created opportunities to ask new questions of observations collected for other purposes. Large spectroscopic and astrometric archives, including the Sloan Digital Sky Survey (SDSS) and Gaia, support work ranging from line identification to source association and searches for rare populations \citep{sdss,gaia}. Such investigations also expose systematic errors in metadata, calibration, source matching, and data-selection procedures. A candidate that meets an initial numerical threshold need not correspond to an unexplained physical phenomenon. Its status depends on sensitivity, appropriate comparison data, and the alternative explanations that have been tested.
+
+Reproducible computational research requires a record of inputs, code, parameters and intermediate decisions \citep{sandve}. The FAIR principles further emphasize the ability of both people and machines to locate and reuse research data \citep{fair}. However, repeatable computation is distinct from observational validity: the same incorrect assumptions can yield the same answer every time. Similarly, a second language model reviewing the same spectrum does not constitute a second observation. These distinctions become especially important when generative models accelerate candidate selection, analysis coding, and scientific reporting.
+
+Open-Space \citep{openspace} is a research archive and reusable software package designed to make these distinctions explicit. Its aim is to support the investigation of public observations, including negative findings and data-product corrections, rather than to maximize the number of reported discoveries. This article describes the implemented research workflow, the evidence and verification architecture, and four examples drawn from the archive. Its contribution is an integration of evidence preservation, adversarial scientific checks, numerical claim verification and a small formal-proof layer in a working archival astronomy project. It does not introduce a universal detector, a new statistical test, or a demonstrated improvement in discovery rate over conventional research.
+
+\subsection{Relationship to existing work}
+The IVOA Provenance Data Model \citep{ivoa} supplies an astronomy-specific standard for describing the entities, activities and agents behind data products. Open-Space records analogous information in investigation-specific receipts and ledgers, but does not claim IVOA interoperability. Pritchard and Wicenec \citep{daliuge} formalize reproducibility tests and workflow signatures in the DALiuGE workflow system. In contrast, the present work addresses the evidence attached to individual archival scientific statements: explicit searchable denominators, alternative explanations, numerical claim checks and limited mathematical certificates. These approaches are complementary; no comparative performance or novelty priority is established here.
+
+Recent AI research systems include The AI Scientist \citep{luscientist}, which addresses automated machine-learning research, and ScienceAgentBench \citep{sab}, which evaluates agents on individual scientific tasks. Within astronomy, Xie et al. \citep{xie} advocate validated deterministic astronomical tools and agent-assisted software development, while ASTRA \citep{astra} combines astrophysical constraints, statistical analysis and hypothesis generation, with explicit recovery and comparative evaluations. Open-Space shares the motivation of separating computed evidence from interpretation, but its focus is a cross-investigation archive of auditable claims, including corrections, negative searches, and selected exact proof certificates. It does not claim to supersede these systems, implement their physics-validation or benchmarking capabilities, or demonstrate superior reliability.
+
+\section{Software and research workflow}
+\subsection{Implementation and scope}
+The core package, \texttt{open-space-research} (version 0.2.0 in the examined \texttt{pyproject.toml}), requires Python 3.10 or later and has no mandatory third-party runtime dependencies. Optional archive operations use astronomy libraries such as Astropy \citep{astropy}; individual investigations may require other dependencies. The code is distributed under the MIT license. The wider archive also includes planetary, solar, space-physics and Earth-observation investigations; the case studies here are restricted to astronomy. External observations and derived third-party products retain their own applicable terms.
+
+The repository separates reusable workers in \texttt{open\_space/}, protocols and methodological documentation, investigation-specific results, automated tests, and the public-facing Observatory. Modules support spectral detection and matching, resumable campaigns, calibration, time-series and image analyses, and experiment ledgers. The case-study scripts are not all components of a single homogeneous pipeline: many are specific to an instrument or question. The common layer is the evidence contract and the method of challenging a proposed conclusion, not a claim that the same detector applies to all data.
+
+\subsection{Evidence-centered investigation}
+The documented protocol is organized into four stages (\sourcefile{docs/SCIENCE.md}{science protocol}; \sourcefile{AGENTS.md}{agent instructions}).
+\begin{enumerate}[leftmargin=1.65em,itemsep=0.15em,topsep=0.3em]
+\item Define the observing unit, source release, candidate selection, and a competing explanation. Freeze eligibility, thresholds, and falsification criteria where a prospective test is possible. Record exploratory changes as such.
+\item Retain identifiers, input bytes or retrieval receipts, checksums, units, masks, code and commands. Preserve coverage gaps and selection failures as well as positive measurements.
+\item Test the candidate using controls appropriate to the instrument: alternative reductions, known-source recovery, injected signals, held-out data, offset comparisons or observations from another facility.
+\item Publish the evidence, current classification and unresolved alternatives. Retain rejected and inconclusive cases so that follow-up can revise the record.
+\end{enumerate}
+
+An operational example is the optical spectral search. For a source with systemic redshift $z$ and observed vacuum wavelength $\lambda_{\rm obs}$, the rest-frame prediction is
+\begin{equation}
+\lambda_{\rm rest}=\frac{\lambda_{\rm obs}}{1+z}.
+\label{eq:redshift}
+\end{equation}
+The detector examines local deviations in the native spectrum with quality masks and inverse-variance information. A local contrast score ranks windows but is not a calibrated population-level significance. The protocol requires consistent wavelength and velocity conventions, searchable-window accounting, known-line and injection tests, and investigation of possible detector, sky, calibration or known-transition explanations. Coverage varies between targets, and measurements sharing a plate, exposure or reduction can have correlated errors. A zero searchable denominator must not be interpreted as a measured nondetection.
+
+\subsection{Optional model-assisted analysis}
+The documented model interface assigns analyst and reviewer roles (\sourcefile{docs/MODELS.md}{model interface}). The analyst receives a bounded numerical evidence packet and may request specific follow-up measurements. For the spectral example, permitted measurements include mask-neighborhood inspection, continuum sensitivity, and strict-mask recovery. The worker evaluates these requests against the input data. The reviewer receives the evidence, proposed explanation and follow-up measurements, and records a challenge or a discriminating next test. Model-generated proposals are attributed to the model separately from the computed quantities. The repository documents a configurable chat-completions endpoint and model identifiers; deterministic processing is available without model calls.
+
+This design limits the evidentiary authority of generated prose, but it does not eliminate the risk of coding errors, inappropriate tests, selective reporting or model-induced confirmation bias. Different models can share systematic weaknesses. A model's agreement with another model is treated as a review of an interpretation, not an independent measurement or external peer review. A systematic assessment of model contribution would require frozen tasks, matched human or non-agent baselines, and independent scoring; such an experiment is not part of the present article.
+
+\section{Evidence records and verification}
+\subsection{Claim classification}
+The archive uses five labels with different evidentiary meanings (Table~\ref{tab:catalog}). They distinguish observations, proposed explanations, predictions, documented discrepancies and bounded negative results. The labels do not impose a common quantitative confidence scale. One investigation may support several statements and repeated observations may concern the same object. The totals are therefore descriptions of archive contents, not estimates of independent discoveries, prevalence or error rates.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Catalog composition at the examined revision. Counts are for labeled research statements in the 1 December 2026 catalog, excluding unlabeled pilots and unfinished or blocked work.}
+\label{tab:catalog}
+\begin{tabularx}{\textwidth}{@{}l r X@{}}
+\toprule
+Label & Count & Interpretation \\
+\midrule
+Measured & 107 & Documented observation or pattern; physical cause or novelty may remain unresolved.\\
+Candidate & 46 & Proposed identification or explanation with a remaining validation step.\\
+Prediction & 20 & Calculated event or test conditional on stated inputs and assumptions.\\
+Correction & 27 & Documented discrepancy in a product or publication; external adoption is separate.\\
+Null result & 49 & No claim passes the stated checks within the examined sample and sensitivity.\\
+\midrule
+Total & 249 & Not a count of independent discoveries.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Computational consistency and replay}
+The standard-library verifier (\sourcefile{docs/VERIFICATION.md}{verification guide}) reads committed files and checks catalog consistency, internal links and recorded SHA-256 digests. Digests of upstream files that are not deposited serve as retrieval receipts; validation against those bytes requires retrieval. The numerical traceability check searches evidence for values consistent with printed rounding and records the risk of coincidental matches. A nearby or identical number is not, by itself, proof of a scientific statement. Unmatched values and ambiguous matches must be interpreted as evidence gaps, not necessarily falsehoods.
+
+Where an investigation declares explicit claims in \texttt{claims.json}, a constrained expression evaluator recomputes the stated quantities from committed evidence using separate verifier arithmetic. This is more targeted than number matching but remains conditional on the correctness of the deposited inputs and expression. An optional replay mode executes documented analysis commands subject to its supported scope and reports drift or failures. It does not imply that all original-archive downloads or every analysis has been reproduced. On the examined commit, GitHub records successful \href{https://github.com/dovvnloading/Open-Space/actions/runs/47838373657}{claim-verification} and \href{https://github.com/dovvnloading/Open-Space/actions/runs/47838373946}{research-check} workflows (Python 3.10 and 3.12), completed on 7 December 2026. The research workflow comprises unit tests, the offline pilot and a 12-seed software benchmark. The conditional replay job was skipped on this push. These are historical CI records, not fresh execution of the full suite for this manuscript. The default command and optional replay are respectively
+\begin{verbatim}
+python -m open_space.verify
+python -m open_space.verify --replay
+\end{verbatim}
+
+\subsection{Formal mathematical layer}
+An initial Lean 4 layer \citep{lean} complements the Python verifier (\sourcefile{formal/README.md}{claim-to-proof map}). It covers exact arithmetic and restricted logical propositions concerning NICER time labels and paired counts, occultation contact intervals, selected orbital-scale catalog corrections, and calibration accounting. The formal check runs with a pinned Lean toolchain via \texttt{bash formal/check.sh}. The implementation generates certificates from committed tables, checks them with the kernel, audits permitted axioms, and includes negative controls that alter inputs in temporary copies. The documentation identifies the Python CSV-to-Lean adapter as a trusted boundary.
+
+For instance, if $N_{\rm r}$, $N_{\rm m}$ and $N_{\rm c}$ denote recovered, missed and confounded injection trials, and these categories form an exhaustive partition of $N$, then
+\begin{equation}
+N=N_{\rm r}+N_{\rm m}+N_{\rm c},\qquad N_{\rm assess}=N_{\rm r}+N_{\rm m}.
+\end{equation}
+The recovery fraction $N_{\rm r}/N_{\rm assess}$ is defined only when $N_{\rm assess}>0$. Proving the accounting identity does not prove the correctness of the observational classifier. Likewise, an exact proof about encoded timing labels cannot validate an assumed time standard or source direction. The kernel verifies the proposition that is encoded, not the physical interpretation of the inputs. The repository records a successful initial formal workflow; this manuscript does not assert a new full Lean execution at the examined revision.
+
+\section{Case studies}
+Four cases were chosen to illustrate different evidence outcomes, not sampled at random from the archive. The case descriptions are based on the project reports and their deposited measurements at revision \texttt{38f8a49}. The aggregate checks in Table~\ref{tab:cases} were recalculated directly from eight pinned repository files in a second, separately implemented audit, without importing the investigation scripts. Individual records were checked where available, and the MeerKAT coordinate transformations were recomputed from deposited header values. These are checks on deposited evidence, not independent reductions of the original telescope data or independent peer review. Appendix~\ref{sec:audit} gives the input paths and aggregation rules.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected evidence checks and the supported scope of each result. Ratios retain the original eligible denominator.}
+\label{tab:cases}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth} p{0.33\textwidth} X@{}}
+\toprule
+Investigation & Recalculated outcome & Scientific boundary\\
+\midrule
+NICER catalog timing & 843/944 (89.3\%) narrow-window pairs favor the shifted epoch; 145/146 outside the dominant source & A time-label discrepancy; not an origin determination for the microsecond bursts.\\
+MeerKAT image index & 649/693 (93.7\%) listed centers outside their own images; median separation 88.776 arcmin & Index-coordinate correction, not a correction to the native image WCS.\\
+SDSS holdout & 7/8 predictions recur; 65/173 searchable pairs detected; 0/65 detections survive model subtraction & Recurrence is insufficient to establish an extra spectral component.\\
+Gaia quasar lenses & 2/235 (0.85\%) eligible known lenses recovered & No validated new lens; low recovery precludes a strong population null.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{NICER: diagnosing a time-label discrepancy}
+A published catalog of magnetar bursts from NICER \citep{chu} provides a timing audit motivated by a time-scale hypothesis. Figure 3 of that article labels the two short-event epochs as barycentric dynamical time (TDB). The project compares those labels with reconstructed event epochs. The reported discrepancy, $+69.184$ s, equals the conventional offset between TT(TAI) and UTC at both epochs: $32.184+37$ s \citep{rots,nist}. This numerical match is consistent with a time-scale conversion discrepancy; it does not establish the precise transformation applied in the original pipeline. TDB and TT are distinct time scales. The common shift is applied in the population comparison rather than fitted separately to each burst.
+
+The deposited window table contains 1,132 unique observation--burst keys in 159 NICER observations. The original publication reports 1,130 bursts; the project retains the 1,132 electronic-table rows without assuming that the difference is explained. All counts here refer to deposited rows, not a revised count of physical bursts. Cleaned events in the 0.5--8 keV band are counted in a window extending 0.25 s before the predicted start to 0.25 s after the reported duration, with complete coverage required for the original and shifted windows. Of 944 paired entries, 843 gain counts, one ties and 100 lose counts; 188 lack paired coverage. Total counts over the paired windows rise from 115,351 to 274,146. In the 146 eligible rows excluding SGR 1935+2154, 145 gain counts and one loses counts. The median paired difference is positive in 120 of 121 observations with paired coverage. A control subset of 783 rows has coverage at all four trial offsets ($-69.184$, 0, $+69.184$ and $+138.368$ s); the corresponding sums, independently recounted, are 111,312, 110,282, 252,152 and 102,009 events. The sums count events within windows, not necessarily unique photons. The project also reports matches with independent Fermi/GBM events and prior NICER timings (\sourcefile{results/nicer-magnetar-microbursts/catalog-clock/README.md}{timing report}).
+
+This audit supports a discrepancy in published absolute labels and motivates checks against original event data before counterpart searches. Windows can overlap, and one magnetar dominates the full sample. The paired-win fraction is descriptive; a binomial significance calculation treating all 944 rows as independent would be inappropriate. The specific source-code operation responsible for the offset and the physical origin of the microsecond events remain unestablished.
+
+\subsection{MeerKAT: distinguishing image-index coordinates from native astrometry}
+A second audit uses images associated with the SARAO MeerKAT Galactic Plane Survey supernova-remnant catalog \citep{anderson,smgps,vizier}. The image index lists Galactic sky centers, whereas the native FITS headers describe a world coordinate system (WCS; \citealp{wcs}). For each file, the native WCS is evaluated at the one-based geometric pixel center, $x=(N_x+1)/2$, $y=(N_y+1)/2$. The listed coordinates are also projected back into that same image to test whether they lie inside its bounds.
+
+In 693 audited files, the median great-circle separation between listed and native centers is 88.776 arcmin; the largest is 179.976 arcmin. A total of 649 listed centers fall outside their corresponding image and 673 lie more than 5 arcmin from the native center. The report reconstructs the listed coordinates to within 0.02545 arcsec using a reflected linear longitude offset, while a full spherical WCS transformation is required for the actual image coordinates. A separate Astropy/WCSLIB calculation is reported by the project. For this manuscript's second audit, an independently implemented three-dimensional unit-vector inverse orthographic projection recomputed all 693 centers from the deposited diagonal, zero-rotation SIN headers; the maximum angular difference from the rounded coordinate table was $2.47\times10^{-5}$ arcsec. Forward projection gave identical inside/outside flags for every row. This is agreement at the precision of the stored values, not an estimate of absolute astrometric accuracy. A small radio-source comparison with NVSS \citep{nvss} and a live coordinate-query test provide additional project-reported observational and retrieval checks (\sourcefile{results/smgps-image-astrometry/README.md}{astrometry report}).
+
+The affected product is the VizieR image index, not the radio raster or its native astrometry. The result does not identify the software that produced the incorrect index, demonstrate survey-wide subarcsecond absolute accuracy, or establish that an external correction has been adopted. It illustrates a tractable audit in which a metadata claim can be challenged by a distinct representation of the same data and a limited external sky comparison.
+
+\subsection{SDSS: recurrence without an unexplained residual}
+An optical spectral experiment using SDSS DR17 provides a contrasting outcome. Eight rest-wavelength and sign predictions from an initial 12-galaxy search were frozen and evaluated on 24 new galaxies from three other visits. A prediction passes the recurrence rule if it appears in at least three galaxies and at least two visits. Seven of eight pass. The 24 galaxies and eight predictions define 192 pairs: 65 hits, 108 misses and 19 unsearchable pairs. The baseline detector therefore returns 65 detections in 173 searchable pairs; fixed velocity-offset controls at $-1200$ and $+1200$ km s$^{-1}$ return zero same-sign hits in 172 and 175 covered pairs respectively.
+
+The subsequent model-subtraction test evaluates whether the survey's fitted spectrum already represents the local contrast. All 65 original primary detections have usable residual windows, and each can be linked by observation ID and prediction ID to exactly one residual measurement. The model and observed local contrasts have the same sign in all 65; none remains above the original score threshold of 6 with the specified sign and centroid tolerance of 150 km s$^{-1}$ after subtraction. The model is trained on the same spectrum, so it can absorb genuine features and is not an independent null model. The appropriate inference is that the search has not established an extra narrow spectral component at its sensitivity, not that the physical features are absent. Shared reduction procedures and variation in mask coverage further limit generalization. The frozen protocol, measured contrasts and residual records are preserved (\sourcefile{docs/HOLDOUT_RESULTS.md}{holdout report}; \sourcefile{protocols/HOLDOUT_V1.md}{frozen procedure}).
+
+\subsection{Gaia: a bounded null with poor benchmark recovery}
+The Gaia Focused Product Release contains component measurements in quasar environments \citep{gaia}. The Open-Space investigation reports selecting 174,737 fields, applies component color and astrometric cuts in two aperture configurations, tests survey-image evidence for a lensing galaxy, and evaluates a parameterized lens model. The overlapping apertures produce 675 distinct configurations after Gaia cuts; seven pass the two-band extended-light and geometric tests, five also have a quasar anchor without the stated conflicts, and only one of the five is absent from the prior lists checked. That system remains inconclusive after the project's individual vetting. No proposed new lensed quasar is validated. The two apertures overlap and must not be summed as independent trials. A benchmark ledger contains 364 confirmed lenses, of which 235 satisfy the eligible-parent definition. Thirty-one of these pass the Gaia cuts and two pass through the full quasar-anchored screen.
+
+The observed benchmark recovery is consequently $2/235\simeq0.0085$. It is not a universal completeness estimate; the known-lens sample and the selection criteria may not represent all unknown lenses. Of the 675 configurations, imaging is inconclusive for 242 and unavailable for 80. The poor observed recovery, incomplete imaging, possible projections, and underconstrained lens fits mean that the negative outcome cannot provide a strong limit on the abundance of new lensed quasars. The archive explicitly retains uncertain fields and their rejection or coverage reasons (\sourcefile{results/gaia-fpr-quasar-lenses/README.md}{lens-search report}).
+
+\section{Discussion}
+The examples show three separable questions: whether a calculation can be reproduced, whether a measurement is attributable to the object or product under investigation, and whether an interpretation is established by the available data. The NICER and MeerKAT audits identify precise discrepancies while retaining unresolved provenance at the level of the original generating pipeline. The SDSS holdout demonstrates that recurring features can be explained at the detector's sensitivity by an existing spectral representation. The Gaia case demonstrates that even a large search parent cannot compensate for a selection function with poor observed benchmark recovery.
+
+An evidence-centered archive makes such outcomes visible to future investigations. It also exposes substantial remaining work. The case studies vary in completeness, dependency pinning, raw-data preservation, and independent observational validation. Data-source access may change, while checksums cannot authenticate an unexamined upstream measurement. Numeric coincidence checks may produce accidental matches. Declared claims cover only a subset of statements, and formal certificates are limited by the chosen propositions and trusted adapters. The archive's classification counts are not evidence of scientific yield relative to competing methods, and the present retrospective examples cannot establish the causal benefit of model assistance. No systematic independent reviewer assessment, common end-to-end benchmark, or calibrated archive-wide false-discovery estimate is reported here.
+
+A stronger future evaluation should freeze a set of representative research tasks, include known positive and negative controls and realistic difficult cases, and compare a deterministic-only workflow with the model-assisted workflow under matched resources. Outcomes could include independently adjudicated correctness, false-candidate rates, recovery at fixed sensitivity, evidence completeness, reproducibility across environments and researcher time. Instrument-specific validation, negative results, and unsearchable cases should remain in the evaluation denominator appropriate to each metric. Formal verification could be extended to uncertainty-aware bounds and numerical transformations, but would still require a stated observational trust boundary. No results from this proposed evaluation are claimed in this paper.
+
+\section{Conclusion}
+Open-Space provides a publicly inspectable archive and software workflow for investigating astronomical observations with explicit evidence status, computational checks and optional AI-assisted analysis. The examined catalog records 249 labeled statements, including corrections and null results. Selected case studies illustrate numerical discrepancies reproduced from deposited evidence and the failure of plausible initial signals under follow-up. The central methodological contribution is the separation of deterministic measurement, generated interpretation, computational verification and scientific validation. Further independent replay and controlled evaluation are needed to establish general performance. The archive's value is in the inspectability of the evidence and the preservation of its limits, not the number of claims promoted to discoveries.
+
+\section*{Data and code availability}
+The examined source is the \href{https://github.com/dovvnloading/Open-Space}{Open-Space GitHub repository}. The pinned commit (7 December 2026) is:\par\noindent\href{https://github.com/dovvnloading/Open-Space/commit/38f8a49f3fb08262461101d014bac4594fb84db1}{\texttt{38f8a49f3fb08262461101d014bac4594fb84db1}}.\par The catalog snapshot is dated 1 December 2026. The repository contains analysis scripts, derived evidence, source identifiers and retrieval receipts; completeness and external terms vary by investigation. The project is MIT licensed for its own software; the SARAO image release is separately licensed CC BY-NC 4.0. The cited source products and investigation reports identify the original observations. A persistent versioned archive DOI has not been confirmed for this manuscript.
+
+\section*{Acknowledgments and declarations}
+This work uses publicly available observations and data products from NICER, Fermi/GBM, the Sloan Digital Sky Survey, the SARAO MeerKAT Galactic Plane Survey, CDS/VizieR, NVSS, Gaia, and the facilities and surveys credited in the individual case-study reports. Their public data access and technical documentation make this work possible. The author should verify and insert the applicable survey-specific acknowledgment text, funding statement, competing-interest statement, affiliation and contact details before submission. The authorship shown follows the repository's citation metadata; contributor authorship and acknowledgments require confirmation by the project lead.
+
+\paragraph{AI use disclosure.} The project documents AI research agents used for hypothesis generation, coding and review under human direction. ChatGPT (GPT-6.2) was used to inspect the repository, identify candidate references, recalculate selected deposited-data aggregates, and assist in drafting and formatting this manuscript. No synthetic observations were generated for this manuscript or substituted for the deposited measurements in the audit. The second audit and reference review were also AI-assisted. The author must verify the full scientific record, disclose additional model use as applicable, edit the text to reflect the author's own scientific judgement, and approve the manuscript before submission. This draft does not represent completed author approval or journal acceptance.
+
+\appendix
+\section{Recalculation record}\label{sec:audit}
+The following checks use the pinned revision identified above. A reader can reproduce them from the committed files with standard CSV/JSON tools; no new archive retrieval is implied. The supplementary script \texttt{openspace\_audit\_v2.py} provides a local-checkout implementation of the audit. The second audit was executed separately against repository-served records; local execution of the full companion script against the complete checkout remains to be confirmed.
+\begin{itemize}
+\item Catalog: \sourcefile{README.md}{README.md}, count labeled bullet entries under ``All results by topic.'' Sum the five labels separately, excluding unlabeled entries.
+\item NICER: \sourcefile{results/nicer-magnetar-microbursts/catalog-clock/windows.csv}{catalog-clock/windows.csv}. Require nonblank \texttt{narrow\_literal} and \texttt{narrow\_plus69}; compare paired integer counts and repeat excluding source SGR 1935+2154. Count and sum rows with all four narrow offset columns populated; group eligible differences by observation and count positive medians.
+\item MeerKAT: \sourcefile{results/smgps-image-astrometry/coordinates.csv}{smgps-image-astrometry/coordinates.csv}. Count \texttt{listed\_inside=0}; take the median and maximum of \texttt{offset\_arcmin}; count values greater than 5 arcmin and find the maximum empirical-model residual. Recompute native and listed pixel positions from \sourcefile{results/smgps-image-astrometry/headers.csv}{headers.csv} with a unit-vector SIN projection and compare every row to the coordinate table.
+\item SDSS: \sourcefile{results/holdout.json}{holdout.json} and \sourcefile{results/template-residuals.json}{template-residuals.json}. Restrict summary identifiers to G01--G08 (excluding the separate calcium control); recount outcomes and qualifying visits directly from individual observations, and require one-to-one matching of residual rows to primary hits.
+\item Gaia: \sourcefile{results/gaia-fpr-quasar-lenses/evidence/secondary/known_recovery_either_aperture.csv}{known-recovery ledger}. Count rows with \texttt{in\_eligible\_parent=True}, then the Gaia and quasar-anchor passes within that parent. Check selection-stage nesting and the 675 configurations in \sourcefile{results/gaia-fpr-quasar-lenses/evidence/secondary/unique_science_configurations.csv}{unique-science ledger}.
+\end{itemize}
+These checks verify aggregates of deposited products rather than their input construction. A raw-observation rerun would require the source-specific scripts and environment specified in each linked report.
+
+\begin{thebibliography}{99}\small
+\bibitem{sdss} Abdurro'uf et al. (2022). The seventeenth data release of the Sloan Digital Sky Surveys: Complete release of MaNGA, MaStar, and APOGEE-2 data. \textit{Astrophysical Journal Supplement Series}, 259, 35. \doi{10.3847/1538-4365/ac4414}.
+\bibitem{gaia} Gaia Collaboration, Krone-Martins, A., Ducourant, C., Galluccio, L., et al. (2024). Gaia Focused Product Release: A catalogue of sources around quasars to search for strongly lensed quasars. \textit{Astronomy \& Astrophysics}, 685, A130. \doi{10.1051/0004-6361/202347273}.
+\bibitem{sandve} Sandve, G. K., Nekrutenko, A., Taylor, J., \& Hovig, E. (2013). Ten simple rules for reproducible computational research. \textit{PLoS Computational Biology}, 9, e1003285. \doi{10.1371/journal.pcbi.1003285}.
+\bibitem{fair} Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. \textit{Scientific Data}, 3, 160018. \doi{10.1038/sdata.2016.18}.
+\bibitem{openspace} Wesney, M. (2026). \textit{Open-Space: open, reproducible searches of public astronomical archives} [Software and research archive]. GitHub. \repo. Examined revision: \texttt{38f8a49}.
+\bibitem{astropy} Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., Earl, N., et al. (2022). The Astropy Project: Sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package. \textit{Astrophysical Journal}, 935, 167. \doi{10.3847/1538-4357/ac7c74}.
+\bibitem{lean} de Moura, L., \& Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \textit{Automated Deduction---CADE 28}, pp. 625--635. Springer. \doi{10.1007/978-3-030-79876-5\_37}.
+\bibitem{chu} Chu, C. Y., Hu, C. P., Enoto, T., et al. (2026). NICER magnetar burst catalog. \textit{Astrophysical Journal Supplement Series}, 284, 25. \doi{10.3847/1538-4365/ae5655}.
+\bibitem{anderson} Anderson, L. D., et al. (2025). Supernova remnant candidates discovered by the SARAO MeerKAT Galactic Plane Survey. \textit{Astronomy \& Astrophysics}, 693, A247. \doi{10.1051/0004-6361/202451038}.
+\bibitem{smgps} Anderson, L. D., Camilo, F., Faerber, T., et al. (2024). Supernova Remnant Candidates Discovered by the SARAO MeerKAT Galactic Plane Survey [Data set]. South African Radio Astronomy Observatory. \doi{10.48479/0n8c-5q84}.
+\bibitem{vizier} CDS/VizieR (2025). J/A+A/693/A247/list: List of FITS images associated with Anderson et al. [Catalog table]. \href{https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/A\%2BA/693/A247?format=html}{VizieR catalog documentation}.
+\bibitem{wcs} Calabretta, M. R., \& Greisen, E. W. (2002). Representations of celestial coordinates in FITS. \textit{Astronomy \& Astrophysics}, 395, 1077--1122. \doi{10.1051/0004-6361:20021327}.
+\bibitem{ivoa} Servillat, M., Riebe, K., Boisson, C., et al. (2020). IVOA Provenance Data Model, version 1.0. International Virtual Observatory Alliance Recommendation, 11 April 2020. \url{https://www.ivoa.net/documents/ProvenanceDM/}.
+\bibitem{daliuge} Pritchard, N. J., \& Wicenec, A. (2025). Formal definition and implementation of reproducibility tenets for computational workflows. \textit{Future Generation Computer Systems}, 166, 107684. \doi{10.1016/j.future.2024.107684}.
+\bibitem{rots} Rots, A. H., Bunclark, P. S., Calabretta, M. R., et al. (2015). Representations of time coordinates in FITS. \textit{Astronomy \& Astrophysics}, 574, A36. \doi{10.1051/0004-6361/201424653}.
+\bibitem{nist} National Institute of Standards and Technology. Leap second and UT1--UTC information. \href{https://www.nist.gov/pml/time-and-frequency-division/time-services/leap-second-and-ut1-utc-information}{NIST time services}. Accessed 11 December 2026.
+\bibitem{nvss} Condon, J. J., Cotton, W. D., Greisen, E. W., et al. (1998). The NRAO VLA Sky Survey. \textit{Astronomical Journal}, 115, 1693--1716. \doi{10.1086/300337}.
+\bibitem{luscientist} Lu, C., Lu, C., Lange, R. T., et al. (2026). Towards end-to-end automation of AI research. \textit{Nature}, 651, 914--919. \doi{10.1038/s41586-026-10265-5}.
+\bibitem{sab} Chen, Z., Chen, S., Ning, Y., et al. (2025). ScienceAgentBench: Toward rigorous assessment of language agents for data-driven scientific discovery. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/2410.05080}.
+\bibitem{xie} Xie, H., Wang, L., Yin, Y., Ge, J., \& Rui, J. (2026). Agents for astronomical software and astronomical software for agents: Bidirectional enhancement in development and scientific reliability. \textit{Astronomy and Computing}, 58, 101184. \doi{10.1016/j.ascom.2026.101184}.
+\bibitem{astra} White, G. J. (2026). ASTRA: An autonomous framework for physics-validated analysis and hypothesis generation in astrophysics. \textit{RAS Techniques and Instruments}, 5, rzag088. \doi{10.1093/rasti/rzag088}.
+\end{thebibliography}
+\end{document}
