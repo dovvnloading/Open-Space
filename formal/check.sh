@@ -18,3 +18,6 @@ lean -DwarningAsError=true --root="$work" "$work/OpenSpace/Evidence.lean" | tee 
 python3 -B audit_axioms.py "$work/foundations.log" "$work/evidence.log"
 python3 -B test_negative.py "$work"
 echo "Lean checked foundations and the generated exact evidence certificates."
+
+# Historical methodology manuscript certificates.
+bash manuscript_check.sh

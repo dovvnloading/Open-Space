@@ -66,3 +66,7 @@ and are not part of this initial certificate.
 The [initial Lean 4.19.0 run](https://github.com/dovvnloading/Open-Space/actions/runs/45648185212)
 passed on the first implementation commit. Consult the latest pull-request or main-branch
 workflow for the current revision's status; no whole discovery has been certified by Lean.
+
+## Methodology manuscript
+
+The [manuscript extension](MANUSCRIPT.md) adds exact historical data certificates for the project-wide paper. The original proofs remain unchanged; `bash formal/check.sh` also runs the new checker. Its narrower certificate scope and pending scientific validation are documented separately.

@@ -24,3 +24,7 @@ pdflatex -halt-on-error -interaction=nonstopmode Open-Space_Manuscript_Revised.t
 ```
 
 The compiled PDF is regenerated from the exact source rather than committing a binary from the review environment. Before submission, the author must approve the paper, complete author details and declarations, arrange independent original-data replay and specialist review as appropriate, and confirm journal formatting and a durable archival DOI.
+
+## Formal claims
+
+The [Lean manuscript extension](../../formal/MANUSCRIPT.md) links the paper's numeric statements to row-level exact certificates at the pinned revision. Run `bash formal/check.sh` from the repository root. Check the workflow result for the actual revision before claiming kernel verification; the proof scope does not include raw observational data or scientific interpretation.

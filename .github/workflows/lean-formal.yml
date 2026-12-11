@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'formal/**'
+      - 'papers/methodology/**'
       - '.github/workflows/lean-formal.yml'
       - 'results/nicer-magnetar-microbursts/catalog-clock/windows.csv'
       - 'results/solar-orbiter-venus-jovian-occultations/contacts.csv'
@@ -11,6 +12,7 @@ on:
   pull_request:
     paths:
       - 'formal/**'
+      - 'papers/methodology/**'
       - '.github/workflows/lean-formal.yml'
       - 'results/nicer-magnetar-microbursts/catalog-clock/windows.csv'
       - 'results/solar-orbiter-venus-jovian-occultations/contacts.csv'
@@ -20,13 +22,21 @@ permissions:
 jobs:
   certificates:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /formal/
+            /README.md
+            /papers/methodology/
+            /results/smgps-image-astrometry/headers.csv
+            /results/smgps-image-astrometry/coordinates.csv
+            /results/holdout.json
+            /results/template-residuals.json
+            /results/gaia-fpr-quasar-lenses/evidence/secondary/known_recovery_either_aperture.csv
+            /results/gaia-fpr-quasar-lenses/evidence/secondary/unique_science_configurations.csv
             /results/nicer-magnetar-microbursts/catalog-clock/windows.csv
             /results/solar-orbiter-venus-jovian-occultations/contacts.csv
             /results/oec-orbital-scale-audit/primary_checks.csv
