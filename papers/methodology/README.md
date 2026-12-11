@@ -9,11 +9,16 @@ This directory preserves the project-wide methodology manuscript and its pre-sub
 - [Numerical audit receipt](Open-Space_Audit_Receipt.json)
 - [Read-only reproducibility audit](openspace_audit_v2.py)
 
-The four original text artifacts were initially transferred byte-for-byte. The LaTeX and review documentation have since received a repository copyedit to distinguish the historical audit from subsequent CI, update the formal-proof scope, and clarify scientific wording. The numerical audit receipt and audit script remain unchanged. From the repository root, with the historical Git revision available:
+## Publication and verification
+
+Start with the [verification record and reviewer instructions](VERIFICATION.md). The current author copy clarifies NICER sample membership and the order of the time conversion, dates the MeerKAT index snapshot and adds survey references. The historical validation report and numerical receipt describe earlier copies. The original audit and all evidence files remain unchanged.
+
+From the repository root, with the historical Git revision available:
 
 ```sh
 python papers/methodology/openspace_audit_v2.py --self-test
 python papers/methodology/openspace_audit_v2.py .
+python papers/methodology/check_nicer_sample.py .
 ```
 
 To build the PDF, use a TeX installation with pdfLaTeX, geometry, fontenc, lmodern, microtype, amsmath, booktabs, tabularx, array, hyperref, natbib, fancyhdr and enumitem. From this directory:
