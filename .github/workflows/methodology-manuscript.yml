@@ -50,7 +50,7 @@ jobs:
       - name: Install TeX and PDF inspection tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
       - name: Compile twice and check references
         working-directory: papers/methodology
         run: |
