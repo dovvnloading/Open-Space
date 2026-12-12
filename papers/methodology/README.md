@@ -1,6 +1,6 @@
 # Open-Space: Evidence-Centered, Reproducible Archival Astronomy with AI-Assisted Investigation
 
-**Matthew Wesney — revised 11 December 2026; manuscript for author approval.**
+**Matthew Wesney — revised 12 December 2026 for author review.**
 
 This directory preserves the project-wide methodology manuscript and its pre-submission numerical audit. The paper studies the evidence and software archive at historical revision [38f8a49](https://github.com/dovvnloading/Open-Space/commit/38f8a49f3fb08262461101d014bac4594fb84db1), not a changing count of claims at HEAD. Neither inclusion here nor a successful numerical check constitutes peer review, independent telescope-data reproduction, or a claim that the article has been accepted.
 
@@ -11,7 +11,7 @@ This directory preserves the project-wide methodology manuscript and its pre-sub
 
 ## Publication and verification
 
-Start with the [verification record and reviewer instructions](VERIFICATION.md). The current author copy clarifies NICER sample membership and the order of the time conversion, dates the MeerKAT index snapshot and adds survey references. The historical validation report and numerical receipt describe earlier copies. The original audit and all evidence files remain unchanged.
+Start with the [verification record and reviewer instructions](VERIFICATION.md). The report on practice now includes checks against the NICER electronic catalog and six cleaned-event visits, all 693 MeerKAT headers and 24 SDSS spectra, and a reconstruction of the Gaia benchmark matches. The new checks have a different scope from the original eight-file audit. The historical validation report and numerical receipt describe earlier copies. The original audit and all evidence files remain unchanged.
 
 From the repository root, with the historical Git revision available:
 
@@ -21,14 +21,18 @@ python papers/methodology/openspace_audit_v2.py .
 python papers/methodology/check_nicer_sample.py .
 ```
 
-To build the PDF, use a TeX installation with pdfLaTeX, geometry, fontenc, lmodern, microtype, amsmath, booktabs, tabularx, array, hyperref, natbib, fancyhdr and enumitem. From this directory:
+To build the PDF, use pdfLaTeX with the Elsevier elsarticle class (texlive-publishers), geometry, fontenc, lmodern, microtype, amsmath, booktabs, tabularx, array, hyperref, natbib and enumitem. Run from this directory until references stabilize.
 
 ```sh
 pdflatex -halt-on-error -interaction=nonstopmode Open-Space_Manuscript_Revised.tex
 pdflatex -halt-on-error -interaction=nonstopmode Open-Space_Manuscript_Revised.tex
 ```
 
-The compiled PDF is regenerated from the exact source rather than committing a binary from the review environment. Before submission, the author must approve the paper, complete author details and declarations, arrange independent original-data replay and specialist review as appropriate, and confirm journal formatting and a durable archival DOI.
+The compiled PDF is regenerated from the exact source rather than committing a binary from the review environment. This public build omits personal correspondence and author-specific declarations. Use the private author copy for the final journal review. The [verification record](VERIFICATION.md) distinguishes tested archive products, untested steps and remaining publication decisions.
+
+## Additional checks
+
+The [NICER recount](check_nicer_events.py) and [Gaia cross-match](check_gaia_matches.py) use the pinned historical Git objects and additional astronomy libraries. The recount can download the publisher table and six pairs of cleaned-event and orbit files and validates them against the recorded hashes. The Gaia check is offline. See the [commands and observed results](VERIFICATION.md) for these and the separate SDSS and MeerKAT replays.
 
 ## Formal claims
 
