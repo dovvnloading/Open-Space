@@ -1,4 +1,4 @@
-# Open-Space: Evidence-Centered, Reproducible Archival Astronomy with AI-Assisted Investigation
+# Open-Space: Tracking Evidence and Exclusions in Reproducible Archival Astronomy
 
 **Matthew Wesney — revised 12 December 2026 for author review.**
 
@@ -11,7 +11,7 @@ This directory preserves the project-wide methodology manuscript and its pre-sub
 
 ## Publication and verification
 
-Start with the [verification record and reviewer instructions](VERIFICATION.md). The report on practice now includes checks against the NICER electronic catalog and six cleaned-event visits, all 693 MeerKAT headers and 24 SDSS spectra, and a reconstruction of the Gaia benchmark matches. The new checks have a different scope from the original eight-file audit. The historical validation report and numerical receipt describe earlier copies. The original audit and all evidence files remain unchanged.
+Start with the [verification record and reviewer instructions](VERIFICATION.md). The report on practice now includes checks against the NICER electronic catalog and six cleaned-event visits, all 693 MeerKAT headers and 24 SDSS spectra, and a reconstruction of the Gaia benchmark matches. The new checks have a different scope from the original eight-file audit. The historical validation report and numerical receipt describe earlier copies. The audit now pairs the two SDSS mask outcomes for every observation and prediction. The NICER check verifies each flash date by observation identifier. The [historical audit](https://github.com/dovvnloading/Open-Space/tree/c7c95c13ef4869153d244aecc31b02649123d546/papers/methodology), receipts and eight input files remain available at their pinned revisions.
 
 From the repository root, with the historical Git revision available:
 

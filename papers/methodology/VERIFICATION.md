@@ -8,7 +8,7 @@ This is a report on practice. The catalog is a historical sample of 249 labeled 
 
 - [Historical inputs at 38f8a49](https://github.com/dovvnloading/Open-Space/commit/38f8a49f3fb08262461101d014bac4594fb84db1) include the 1 December catalog. The offline audit checks the identities of eight Git blobs before parsing them. [Original audit report](Open-Space_Validation_Report.md) and [receipt](Open-Space_Audit_Receipt.json) refer to earlier copies and are preserved.
 - At [c404e18](https://github.com/dovvnloading/Open-Space/commit/c404e181f28a548f1d54a1cbdf0cc6de242d1c92), the [audit and PDF](https://github.com/dovvnloading/Open-Space/actions/runs/48829239516), [Lean](https://github.com/dovvnloading/Open-Space/actions/runs/48829239582), [research checks](https://github.com/dovvnloading/Open-Space/actions/runs/48829239556) and [claim verification](https://github.com/dovvnloading/Open-Space/actions/runs/48829239641) passed. These runs predate the new checks. [Earlier verification history](https://github.com/dovvnloading/Open-Space/blob/c404e181f28a548f1d54a1cbdf0cc6de242d1c92/papers/methodology/VERIFICATION.md)
-- [Source checks at c7c95c1](https://github.com/dovvnloading/Open-Space/tree/c7c95c13ef4869153d244aecc31b02649123d546/papers/methodology) use additional inputs. The [Lean certificates](../../formal/MANUSCRIPT.md) do not cover these additions, archive acquisition, the Python adapters, WCS transformations or scientific interpretation.
+- [Revised checks at ed1c56b](https://github.com/dovvnloading/Open-Space/tree/ed1c56bc748ff46bd49c20b22e9f69c1d02c0eb0/papers/methodology) include the SDSS transition counts, the matched G03 example and the NICER date check. The event and lens scripts use additional inputs. The [Lean certificates](../../formal/MANUSCRIPT.md) do not cover these additions, archive acquisition, the Python adapters, WCS transformations or scientific interpretation.
 
 The 12 December replays used Windows, Git 2.44.0.windows.1, Python 3.14.0, Astropy 8.0.2, WCSLIB 8.6, NumPy 2.5.4 and SciPy 1.18.1. These were AI-assisted software checks. No independent human review or complete raw-data reduction is claimed.
 
@@ -28,6 +28,10 @@ python3 -B papers/methodology/check_nicer_events.py runs/manuscript-nicer --down
 The synthetic self-test, the eight-file audit and both NICER checks and the Gaia check exited successfully. The synthetic test checks the verifier against examples and altered inputs. Only the other checks use observational records. Run `bash formal/check.sh` in a full checkout with Lean 4.19.0 for the separate kernel check.
 
 ### NICER
+
+The [historical claim](https://github.com/dovvnloading/Open-Space/blob/38f8a49f3fb08262461101d014bac4594fb84db1/results/nicer-magnetar-microbursts/catalog-clock/claims.json#L17-L20) checked TT minus UTC on 1 May 2020 for the second flash. Its recorded start is on 24 July 2022. Both dates yield 69.184 s, as does the first flash date, 22 November 2018. The [revised claims](https://github.com/dovvnloading/Open-Space/blob/ed1c56bc748ff46bd49c20b22e9f69c1d02c0eb0/results/nicer-magnetar-microbursts/catalog-clock/claims.json) require one row per flash observation and agreement between the stated date and the start timestamp before computing the offset. The [sample checker](check_nicer_sample.py) binds 1020240141 to 2018-11-22 and 5505010502 to 2022-07-24. It explicitly tests rejection of the 2020 substitution. The event checker already used the correct dates.
+
+The claim evaluator passed all 17 assertions with both the historical and current declarations. In the corrected version, substituting the 2020 date or swapping the two observation IDs failed the affected assertion. This is a verification correction. The 843 gains among 944 pairs and the source table discrepancy below are unchanged.
 
 [Chu et al., Table 1](https://arxiv.org/pdf/2512.12291v3#page=3) reports 1,130 bursts. The [publisher's electronic table](https://content.cld.iop.org/journals/0067-0049/284/1/25/revision1/apjsae5655t4_mrt.txt) contains 1,132 rows. The retrieved 194,937 bytes match the [pinned receipt](../../results/nicer-magnetar-microbursts/inputs.json), SHA-256 `c7829dc51442a2b9944c07f7cd3042c87b71fcd7032f3fd8ee1141029aa2702d`. All 1,132 rows agree with the [window ledger](../../results/nicer-magnetar-microbursts/catalog-clock/windows.csv) on source, burst number, observation ID, start and duration. Table 1 was checked against the hand transcription in [check_nicer_sample.py](check_nicer_sample.py). The only differing source is SGR 1935+2154 (865 versus 867). Bursts 208 and 209 in 3020560101 have the same start to millisecond precision and durations of 260.914 and 242.513 ms. No row was dropped. The reason for the discrepancy is unknown.
 
@@ -84,6 +88,31 @@ PY
 ```
 
 After retrying interrupted downloads all 24 FITS hashes, exposure lists and derived records passed the [frozen procedure](../../protocols/HOLDOUT_V1.md). Both full JSON objects equaled their deposited counterparts, including all eight predictions and the separate Ca II K control. The [holdout](../../docs/HOLDOUT_RESULTS.md) yielded 65/173 hits, 19 unsearchable, 10/45 under the strict mask and 0/65 residual hits. The control gave 10/24 and 0/10 residuals. Reuse of the same survey model can remove genuine features.
+
+The audit pairs all 192 primary and strict outcomes by observation ID and prediction G01–G08. Of the 65 hits, 10 remain hits and 55 become unsearchable. Of the 108 covered misses, 35 remain misses and 73 become unsearchable. All 19 previously unsearchable pairs remain unsearchable. The worked example for G03 in `sdss-6498-56565-0049` has a baseline score of 8.31, missing strict coverage and a covered miss after template subtraction. The JSON records include the three core OR flags. To verify the six additional flagged pixels, run the following after the archive replay above. The indices are zero-based.
+
+```sh
+python3 - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import json
+from astropy.io import fits
+
+records = json.loads(Path("runs/holdout.json").read_bytes())["observations"]
+row, = (r for r in records if r["observation_id"] == "sdss-6498-56565-0049")
+measurement, = (m for m in row["measurements"] if m["id"] == "G03")
+center = measurement["primary"]["nearest_pixel"]
+source = Path("runs/holdout/raw/6498-56565-0049.fits")
+if sha256(source.read_bytes()).hexdigest() != row["source_sha256"]:
+    raise SystemExit("SDSS source hash differs")
+with fits.open(source) as hdus:
+    mask = hdus["COADD"].data["or_mask"]
+    flagged = [i for i in range(center - 12, center + 13) if mask[i]]
+if center != 4157 or flagged != [4146, 4147, 4164, 4165, 4168, 4169]:
+    raise SystemExit("Unexpected G03 center or flags")
+print("G03 center", center, "flagged pixels", flagged)
+PY
+```
 
 ## Broader software checks and limits
 
