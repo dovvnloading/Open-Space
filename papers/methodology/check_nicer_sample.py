@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Recount the NICER timing sample from the pinned ledger. Python 3.10+."""
+"""Recount the pinned NICER sample and test the Figure 3 flash dates. Python 3.10+."""
 import argparse
 import json
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 import openspace_audit_v2 as audit
@@ -10,7 +11,9 @@ import openspace_audit_v2 as audit
 
 LEDGER = "results/nicer-magnetar-microbursts/catalog-clock/windows.csv"
 SGR = "SGR 1935+2154"
-FLASHES = ("1020240141", "5505010502")
+# Figure 3 label dates used in check_nicer_events.py and shifted counts.
+# Keep this check independent of the current checkout's claims.json.
+FLASHES = {"1020240141": ("2018-11-22", 8), "5505010502": ("2022-07-24", 33)}
 
 # Chu et al., Table 1, arXiv:2512.12291v3.
 # ASCII minus signs follow windows.csv. Zero-burst targets need no ledger rows.
@@ -23,6 +26,30 @@ PUBLISHED = {
 }
 
 
+class FlashDateMismatch(ValueError):
+    """The uniquely identified flash is on a different calendar date."""
+
+
+def flash_row(rows, obsid, claimed_date):
+    selected = [r for r in rows if r["obsid"] == obsid]
+    audit.check_equal(len(selected), 1, "Figure 3 row count for " + obsid)
+    row = selected[0]
+    ledger_date = datetime.fromisoformat(row["start"]).date().isoformat()
+    if claimed_date != ledger_date:
+        raise FlashDateMismatch(f"ObsID {obsid} has ledger date {ledger_date}, claimed {claimed_date}")
+    return row
+
+
+def check_historical_substitution(rows):
+    # At 38f8a49, offset-equals-tt-minus-utc-2020 used 1 May 2020.
+    # TT minus UTC is 69.184 s on both dates, so the numeric check alone passed.
+    try:
+        flash_row(rows, "5505010502", "2020-05-01")
+    except FlashDateMismatch:
+        return
+    raise ValueError("Date guard accepted 2020-05-01 for ObsID 5505010502")
+
+
 def recount(rows):
     audit.unique(rows, lambda r: (r["obsid"], r["number"]), "observation-burst key")
     counts = Counter(r["source"] for r in rows)
@@ -31,13 +58,12 @@ def recount(rows):
     paired = [r for r in rows if r["narrow_literal"] != "" and r["narrow_plus69"] != ""]
     audit.check_equal(len(paired), 944, "narrow paired rows")
     flash_counts = {}
-    for obsid in FLASHES:
-        selected = [r for r in rows if r["obsid"] == obsid]
-        audit.check_equal(len(selected), 1, "Figure 3 row count for " + obsid)
-        row = selected[0]
+    for obsid, (claimed_date, expected_count) in FLASHES.items():
+        row = flash_row(rows, obsid, claimed_date)
         audit.check_equal(row["narrow_literal"], "", "literal coverage for " + obsid)
         flash_counts[obsid] = int(row["narrow_plus69"])
-    audit.check_equal(flash_counts, dict(zip(FLASHES, (8, 33))), "shifted flash counts")
+        audit.check_equal(flash_counts[obsid], expected_count, "shifted flash count for " + obsid)
+    check_historical_substitution(rows)
     # This is a diagnostic. A shared start does not identify a physical duplicate.
     starts = Counter((r["obsid"], r["start"]) for r in rows)
     repeated = [
@@ -54,6 +80,7 @@ def recount(rows):
         "narrow_pairs": len(paired),
         "figure_3_paired": sum(r["obsid"] in FLASHES for r in paired),
         "figure_3_shifted_counts": flash_counts,
+        "figure_3_verified_dates": {obsid: date for obsid, (date, _) in FLASHES.items()},
         "rows_sharing_a_start_within_an_observation": repeated,
         "scope": "All rows retained. The reason for the two-row difference is unknown.",
     }

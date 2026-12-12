@@ -10,14 +10,22 @@
     {
       "id": "offset-equals-tt-minus-utc-2018",
       "printed": "69.184000 seconds later",
-      "statement": "The measured offset equals TT minus UTC on the date of the 2018 flash: 32.184 s plus 37 leap seconds.",
-      "compute": "tt_minus_utc('2018-11-22')"
+      "statement": "The measured offset matches TT minus UTC on 22 November 2018, the catalog date of the flash in ObsID 1020240141.",
+      "let": {
+        "flash": "windows[windows['obsid'] == 1020240141]",
+        "flash_date": "'2018-11-22'"
+      },
+      "compute": "tt_minus_utc(flash_date) if len(flash) == 1 and flash['start'][0][:10] == flash_date else nan"
     },
     {
-      "id": "offset-equals-tt-minus-utc-2020",
+      "id": "offset-equals-tt-minus-utc-2022",
       "expect": 69.184,
-      "statement": "TT minus UTC was unchanged at the 2020 epoch, so one constant explains both flashes.",
-      "compute": "tt_minus_utc('2020-05-01')"
+      "statement": "The measured offset also matches TT minus UTC on 24 July 2022, the catalog date of the flash in ObsID 5505010502.",
+      "let": {
+        "flash": "windows[windows['obsid'] == 5505010502]",
+        "flash_date": "'2022-07-24'"
+      },
+      "compute": "tt_minus_utc(flash_date) if len(flash) == 1 and flash['start'][0][:10] == flash_date else nan"
     },
     {
       "id": "catalog-rows",
