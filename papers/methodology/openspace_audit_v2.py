@@ -122,20 +122,38 @@ def sdss(hold,template):
         m=[x for x in o['measurements'] if x['id'] in IDS]
         check_equal(unique(m,lambda r:r['id'],'predictions within object'),set(IDS),'Prediction grid')
         raw.extend((o,x) for x in m)
+    labels=('hit','miss','unsearchable')
     def outcomes(get):
         c=Counter(get(m) for _,m in raw)
-        require(set(c)<= {'hit','miss','unsearchable'},'Unknown holdout outcome')
+        require(set(c).issubset(labels),'Unknown holdout outcome')
         return dict(c)
-    by=[]; hitkeys=set()
+    # Compare both masks on each observation/prediction pair, including lost coverage.
+    joint=Counter((m['primary']['outcome'],m['strict_mask']['outcome']) for _,m in raw)
+    transitions={a:{b:joint[a,b] for b in labels} for a in labels}
+    by=[]; primary_hits={}
     for k in IDS:
         sel=[(o,m) for o,m in raw if m['id']==k]
         hits=[(o,m) for o,m in sel if m['primary']['outcome']=='hit']
-        hitkeys.update((k,o['observation_id']) for o,m in hits)
+        primary_hits.update({(k,o['observation_id']):(o,m) for o,m in hits})
         by.append(dict(id=k,hits=len(hits),covered=sum(m['primary']['outcome']!='unsearchable' for o,m in sel),visits=len({o['visit'] for o,m in hits})))
     res=[(k,r) for k in IDS for r in template['measurements'][k]]
     keys=unique(res,lambda x:(x[0],x[1]['observation_id']),'residual keys')
-    check_equal(keys,hitkeys,'One-to-one residual/primary join')
-    return dict(observations=len(observations),visits=len({o['visit'] for o in observations}),pairs=len(raw),primary=outcomes(lambda m:m['primary']['outcome']),minus=outcomes(lambda m:m['shifted']['-1200']['outcome']),plus=outcomes(lambda m:m['shifted']['1200']['outcome']),strict=outcomes(lambda m:m['strict_mask']['outcome']),by_prediction=by,recurring=sum(r['hits']>=3 and r['visits']>=2 for r in by),residual_outcomes=dict(Counter(r['residual_search'] for k,r in res)),residual_same_sign=sum(r['observed_core_contrast']*r['model_core_contrast']>0 for k,r in res))
+    check_equal(keys,set(primary_hits),'One-to-one residual/primary join')
+    key=('G03','sdss-6498-56565-0049')
+    require(key in primary_hits, "SDSS worked example is missing from the baseline hits")
+    o,m=primary_hits[key]
+    residual=next(r for k,r in res if (k,r['observation_id'])==key)
+    check_equal(residual['observed_core_contrast'],m['primary']['flux_contrast'],'SDSS example contrast')
+    example=dict(prediction_id=m['id'],observation_id=o['observation_id'],source_sha256=o['source_sha256'],
+                 primary=m['primary']['outcome'],score=m['primary']['score'],core_or_mask=m['primary']['core_or_mask'],
+                 strict=m['strict_mask']['outcome'],residual_search=residual['residual_search'])
+    return dict(observations=len(observations),visits=len({o['visit'] for o in observations}),pairs=len(raw),
+                primary=outcomes(lambda m:m['primary']['outcome']),minus=outcomes(lambda m:m['shifted']['-1200']['outcome']),
+                plus=outcomes(lambda m:m['shifted']['1200']['outcome']),strict=outcomes(lambda m:m['strict_mask']['outcome']),
+                by_prediction=by,recurring=sum(r['hits']>=3 and r['visits']>=2 for r in by),
+                residual_outcomes=dict(Counter(r['residual_search'] for k,r in res)),
+                residual_same_sign=sum(r['observed_core_contrast']*r['model_core_contrast']>0 for k,r in res),
+                primary_to_strict=transitions,worked_example=example)
 
 def gaia(bench,configs):
     unique(bench,lambda r:r['name'],'known-lens names'); unique(configs,lambda r:r['dr3_images'],'Gaia configurations')
@@ -152,6 +170,12 @@ def run(root):
     check_equal(n,dict(rows=1132,observations=159,paired=dict(n=944,wins=843,ties=1,losses=100,literal=115351,shifted=274146),excluding_SGR_1935_2154=dict(n=146,wins=145,ties=0,losses=1,literal=809,shifted=8258),paired_observations=121,positive_observation_medians=120,all_four_offsets=783,four_sums=dict(narrow_minus69=111312,narrow_literal=110282,narrow_plus69=252152,narrow_plus138=102009)),'NICER')
     check_equal((m['rows'],m['outside'],m['beyond_5_arcmin'],round(m['median_arcmin'],3),round(m['max_arcmin'],3),round(m['max_model_residual_arcsec'],5)),(693,649,673,88.776,179.976,0.02545),'MeerKAT')
     check_equal((d['observations'],d['visits'],d['pairs'],d['primary'],d['minus'],d['plus'],d['recurring'],d['residual_outcomes'],d['residual_same_sign']),(24,3,192,dict(hit=65,miss=108,unsearchable=19),dict(miss=172,unsearchable=20),dict(miss=175,unsearchable=17),7,dict(miss=65),65),'SDSS')
+    check_equal(d['primary_to_strict'],dict(hit=dict(hit=10,miss=0,unsearchable=55),
+                                           miss=dict(hit=0,miss=35,unsearchable=73),
+                                           unsearchable=dict(hit=0,miss=0,unsearchable=19)),'SDSS mask transitions')
+    e=d['worked_example']
+    check_equal((e['primary'],round(e['score'],2),e['core_or_mask'],e['strict'],e['residual_search']),
+                ('hit',8.31,[0,0,0],'unsearchable','miss'),'SDSS worked example')
     check_equal(g,dict(benchmark=364,eligible=235,gaia=31,light_model=2,anchor=2,configurations=675,imaging=dict(no_robust_extended_light=344,inconclusive=242,unavailable=80,extended_light=9),light_model_all=7,anchored=5,unlisted_anchored=1),'Gaia')
     return dict(status='passed',scope='pinned deposited-data audit, not original observation reduction',revision=REV,git_blobs=BLOBS,catalog=c,catalog_total=sum(c.values()),nicer=n,meerkat=m,sdss=d,gaia=g)
 
