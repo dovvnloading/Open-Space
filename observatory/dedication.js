@@ -1,4 +1,3 @@
-import { esc } from "./html.js";
 import { icon } from "./icons.js";
 
 const study = "results/star-quasar-alignments/README.md";
@@ -28,6 +27,19 @@ export const foreground = {
   pmdec: -0.5038814177355937,
 };
 export const background = { ra: 273.156167301803, dec: 49.93468348341723 };
+
+export function fieldPointing(record) {
+  return {
+    raDeg: background.ra,
+    decDeg: background.dec,
+    frame: "ICRS · J2016.0",
+    label: "Quasar at the chart center",
+    source: {
+      url: new URL("gaia-2109.csv", record.url).href,
+      label: "Gaia DR3 positions and motion",
+    },
+  };
+}
 
 export function alignment(year) {
   const dt = year - 2016;
@@ -67,9 +79,22 @@ function connectChart(section) {
   draw();
 }
 
-export function renderDedication(section, catalog) {
+export function linkStudy(section, catalog) {
   const record = catalog.records.find(dedication);
-  const data = record && new URL("gaia-2109.csv", record.url).href;
+  if (!record) return;
+  const links = {
+    report: "#record/" + record.id,
+    motion: fieldPointing(record).source.url,
+    positions: fieldChart(record).url,
+  };
+  for (const anchor of section.querySelectorAll("[data-study]")) {
+    anchor.href = links[anchor.dataset.study];
+    anchor.hidden = false;
+  }
+}
+
+// The tribute and its local charts work while the research catalog loads.
+export function renderDedication(section) {
   section.innerHTML = `
     <header class="remembrance">
       <div class="lights" aria-hidden="true"><i></i><i></i></div>
@@ -77,16 +102,14 @@ export function renderDedication(section, catalog) {
       <h1 id="dedication-name">Scott Wesney</h1>
       <div class="ornament" aria-hidden="true">${icon("star")}</div>
     </header>
-    ${
-      record
-        ? `<article class="shell alignment">
+    <article class="shell alignment">
       <div class="story">
         <div class="eyebrow"><span class="small-line"></span>June 2109 · Prediction</div>
         <h2>A star and a quasar</h2>
         <p>One light comes from a star in our own galaxy. The other comes from a quasar far beyond it. In June 2109, we may see them shine from almost the same point in the sky.</p>
         <p>On a photographic plate from 1950, you can already pick out the star. Decades later, Gaia measured its motion. The star moves east by about 42 thousandths of an arcsecond each year.</p>
         <p>From Earth, the closest approach is predicted for <strong>22 June 2109</strong>. The model gives a gap of 22.54 milliarcseconds, with a central 95% range of 13.62–32.53. New images can test the prediction as the years pass.</p>
-        <a class="btn secondary" href="#record/${esc(record.id)}">Read the investigation ${icon("arrow")}</a>
+        <a class="btn secondary" data-study="report" hidden>Read the investigation ${icon("arrow")}</a>
       </div>
       <figure class="alignment-figure">
         <div class="chart-head"><label for="alignment-year">Year of projection</label><output for="alignment-year"></output></div>
@@ -98,7 +121,7 @@ export function renderDedication(section, catalog) {
         <input type="range" min="2016" max="2113" value="2016" id="alignment-year" aria-describedby="alignment-caption">
         <div class="chart-years" role="group" aria-label="Jump to year">${[2016, 2030, 2040, 2109].map((year) => `<button type="button" data-year="${year}">${year}</button>`).join("")}</div>
         <figcaption id="alignment-caption">Move the year slider to follow the star. The slider steps through Julian years (J) and shows the gap in arcseconds (″) from the Solar System’s center of mass. It holds the quasar fixed. The June forecast also accounts for Earth’s orbit. The light symbols are enlarged.</figcaption>
-        <a class="text-link" href="${esc(data)}" target="_blank" rel="noopener">Gaia DR3 positions and motion ${icon("external")}</a>
+        <a class="text-link" data-study="motion" hidden target="_blank" rel="noopener">Gaia DR3 positions and motion ${icon("external")}</a>
       </figure>
     </article>
     <section class="shell keepsake" aria-labelledby="sky-title">
@@ -111,10 +134,8 @@ export function renderDedication(section, catalog) {
         <p>This chart is for Scott. It places each of the 197 sources in the study’s reference field at its catalog position. At the very center, inside the small gold ring, are the two lights.</p>
         <p>North is up and east is left. The dotted circles mark distances of 2, 4 and 6 arcminutes from the quasar. Colors and sizes are illustrative.</p>
         <a class="btn secondary" href="./assets/scott-wesney.svg" download="Scott-Wesney.svg">Download the star chart ${icon("download")}</a>
-        <a class="text-link" href="${esc(fieldChart(record).url)}" target="_blank" rel="noopener">Reference positions ${icon("external")}</a>
+        <a class="text-link" data-study="positions" hidden target="_blank" rel="noopener">Reference positions ${icon("external")}</a>
       </div>
-    </section>`
-        : ""
-    }`;
-  if (record) connectChart(section);
+    </section>`;
+  connectChart(section);
 }

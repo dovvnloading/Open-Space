@@ -1,4 +1,4 @@
-import { dedication, renderDedication } from "./dedication.js";
+import { dedication, linkStudy, renderDedication } from "./dedication.js";
 import { openImageDesk } from "./image-desk.js";
 import { archiveEntry, prepareArchiveIndex } from "./archive-view.js";
 import { hydrateIcons, icon } from "./icons.js";
@@ -137,7 +137,7 @@ function prepareCatalog() {
         .toLowerCase(),
     );
   }
-  renderDedication($("#scott-wesney"), catalog);
+  linkStudy($("#scott-wesney"), catalog);
   $("#target-index").innerHTML = targets.map((target, i) =>
     `<button type="button" data-index="${i}" aria-label="Show ${esc(plates[target.id].name)}" title="${esc(plates[target.id].name)}"></button>`
   ).join("");
@@ -304,7 +304,7 @@ async function route() {
   if (
     !catalog &&
     !catalogFailed &&
-    ["universe", "archive", "scott-wesney", "target", "record", "plate", "audit", "credits"].includes(kind)
+    ["universe", "archive", "target", "record", "plate", "audit", "credits"].includes(kind)
   )
     return;
   if (!["target", "record", "plate", "credits", "audit"].includes(kind) && $("#dossier").open) {
@@ -376,7 +376,8 @@ function showNotice(message, error) {
   console.error(message, error);
 }
 hydrateIcons();
-showView("deck");
+renderDedication($("#scott-wesney"));
+showView(location.hash === "#scott-wesney" ? "scott-wesney" : "deck");
 
 $(".plate-controls").addEventListener("click", (event) => {
   const button = event.target.closest("[data-plate-view]");

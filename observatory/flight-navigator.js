@@ -21,7 +21,7 @@ function gridLines() {
 function skyChart(items) {
   const pointings = items.filter(fixed);
   if (!pointings.length) return "";
-  return `<details class="rf-sky-chart" open><summary>Sky pointings <span>${pointings.length}</span></summary>
+  return `<details class="rf-sky-chart" open><summary>Sky pointings <span data-point-count>${pointings.length}</span></summary>
     <div class="rf-chart-body">
     <div class="rf-chart-field"><svg aria-hidden="true" viewBox="0 0 360 180" preserveAspectRatio="none">${gridLines()}<path data-course fill="none" stroke="#f7bf8d" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>
     ${pointings
@@ -99,8 +99,17 @@ export function makeFlightNavigator(parent, { items, records, plates, targets, o
     const match = filters.find(([key]) => key === mode)[2];
     const found = ordered.filter((d) => match(d) && words.every((term) => index.get(d.id).includes(term)));
     const active = new Set(found.map((d) => d.id));
+    if (mapText && !more) {
+      const pointCount = found.filter(fixed).length;
+      nav.querySelector("[data-point-count]").textContent = pointCount;
+      nav.querySelector("[data-course]").removeAttribute("d");
+      mapText.textContent = pointCount
+        ? "Select a recorded pointing to fly there."
+        : "No recorded sky positions match this search.";
+    }
     for (const pin of nav.querySelectorAll("[data-sky-id]")) {
       pin.hidden = !active.has(pin.dataset.skyId);
+      if (!more) pin.classList.remove("rf-pointed");
       pin.classList.toggle("rf-current-pin", pin.dataset.skyId === selectedId);
     }
     for (const row of nav.querySelectorAll("[data-field-go]")) row.hidden = !active.has(row.dataset.fieldGo);
@@ -132,8 +141,6 @@ export function makeFlightNavigator(parent, { items, records, plates, targets, o
     mode = "all";
     limit = 28;
     field.value = "";
-    if (mapText) mapText.textContent = "Select a recorded pointing to fly there.";
-    nav.querySelector("[data-course]")?.removeAttribute("d");
     render();
     const sky = nav.querySelector(".rf-sky-chart");
     if (sky) sky.open = matchMedia("(min-width: 761px)").matches;
@@ -187,7 +194,7 @@ export function makeFlightNavigator(parent, { items, records, plates, targets, o
       .querySelectorAll("[data-sky-id]")
       .forEach((p) => p.classList.toggle("rf-pointed", p.dataset.skyId === d.id));
     if (!fixed(d)) {
-      mapText.textContent = "Select a recorded pointing to fly there.";
+      mapText.textContent = "No recorded sky position for this destination.";
       return;
     }
     const origin = byId.get(selectedId);

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { alignment, foreground, background, dedication, fieldChart } from "../observatory/dedication.js";
+import { alignment, foreground, background, dedication, fieldChart, fieldPointing } from "../observatory/dedication.js";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const source = "results/star-quasar-alignments/";
@@ -21,6 +21,10 @@ test("only the dedicated investigation links to Scott Wesney's chart", () => {
   assert.equal(matches.length, 1);
   const record = matches[0];
   assert.ok(read(record.path).includes(dedication(record)));
+  const pointing = fieldPointing(record);
+  assert.equal(pointing.raDeg, background.ra);
+  assert.equal(pointing.decDeg, background.dec);
+  assert.equal(pointing.source.url, catalog.repository + "/blob/" + catalog.revision + "/" + source + "gaia-2109.csv");
   assert.equal(
     fieldChart(record).url,
     catalog.repository + "/blob/" + catalog.revision + "/" + source + "plate-reference.csv",

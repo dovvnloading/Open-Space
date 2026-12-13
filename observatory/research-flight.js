@@ -1,5 +1,5 @@
 import { simulatorIdentity } from "./simulator-ui.js";
-import { dedication, fieldChart } from "./dedication.js";
+import { dedication, fieldChart, fieldPointing } from "./dedication.js";
 import { esc } from "./html.js";
 import { icon } from "./icons.js";
 import { destinationHash, flightImage, makeFlightNavigator } from "./flight-navigator.js";
@@ -23,7 +23,14 @@ export function mountResearchFlight(container, { catalog, plates = {}, requested
   const destinations = items.map((item) => {
     const record = records.get(item.recordId);
     if (!dedication(record)) return item;
-    return { ...item, name: "A star and a quasar", setting: "In memory of Scott Wesney", figure: fieldChart(record), featured: true };
+    return {
+      ...item,
+      name: "A star and a quasar",
+      setting: dedication(record),
+      figure: fieldChart(record),
+      coordinates: fieldPointing(record),
+      featured: true,
+    };
   });
   const byId = new Map(destinations.map((d) => [d.id, d]));
   const preferred = ["mars", "sun", "quasar", "dwarf", ...destinations.filter(d => d.figure?.type === "field-chart").map(d => d.id)];
@@ -104,7 +111,7 @@ export function mountResearchFlight(container, { catalog, plates = {}, requested
     one(".rf-destination-name").textContent = d.name;
     one(".rf-ident").textContent = target
       ? [target.instrument, target.epoch].filter(Boolean).join(" · ")
-      : d.image?.fieldLabel || d.coordinates?.label || "";
+      : d.image?.fieldLabel || (d.figure?.type === "field-chart" ? "" : d.coordinates?.label || "");
     one("[data-arrival]").textContent = "";
     function inspectPlate({ marker } = {}) {
       if (sequence !== thisFlight) return;

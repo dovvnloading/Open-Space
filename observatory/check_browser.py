@@ -200,12 +200,37 @@ def check_dedication(page, url):
     page.get_by_role("link", name="Fly to investigation").click()
     expect(page.locator(".rs-source")).to_have_attribute("src", "assets/gaia-field.svg")
     page.wait_for_function("document.querySelector('.rs-source')?.naturalWidth > 0")
+    page.get_by_role("button", name="Destinations", exact=True).click()
+    finder = page.get_by_role("dialog", name="Choose a destination")
+    finder.get_by_role("searchbox").fill("Scott Wesney")
+    expect(finder.locator(".rf-count")).to_have_text("1 destination")
+    expect(finder.locator("[data-point-count]")).to_have_text("1")
+    if finder.locator(".rf-sky-chart").get_attribute("open") is not None:
+        pin = finder.locator("[data-sky-id]:visible")
+        pin.focus()
+        expect(finder.locator("[data-map-label]")).to_contain_text("273.156°, 49.935°")
+        pin.click()
+    else:
+        finder.locator(".rf-result").click()
     page.get_by_role("button", name="Inspect chart").click()
     expect(page.locator('.rf-rail img.chart-image')).to_be_visible()
     page.locator(".rf-rail .dedication-link").click()
     expect(page).to_have_url(url + "#scott-wesney")
     expect(page.get_by_role("heading", name="Scott Wesney", exact=True)).to_be_visible()
     print("Dedication, year controls, chart, archive search and research flight passed.")
+
+
+def check_local_chart(page):
+    """The dedication remains usable even when the larger index fails to load."""
+    page.route("**/data/catalog.json", lambda request: request.abort())
+    page.reload()
+    expect(page.locator("#notice")).to_contain_text("catalog could not load")
+    expect(page.get_by_role("heading", name="Scott Wesney", exact=True)).to_be_visible()
+    page.get_by_role("button", name="2040", exact=True).click()
+    expect(page.locator(".alignment-figure output")).to_contain_text("2.899″")
+    expect(page.get_by_role("link", name="Download the star chart")).to_be_visible()
+    expect(page.locator("[data-study]:visible")).to_have_count(0)
+    print("Dedication and local chart available without the research catalog.")
 
 
 def check_published_records(page):
@@ -427,6 +452,8 @@ def run(url, engine, channel):
                 check_published_records(page)
                 check_universe_links(page, url, engine)
                 check_research_flights(page, url)
+            else:
+                check_local_chart(page)
             page.close()
         browser.close()
     if failures:
