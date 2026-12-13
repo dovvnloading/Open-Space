@@ -1,6 +1,8 @@
 # Open Space Observatory
 
-The [public observatory](https://dovvnloading.github.io/Open-Space/) pairs an evidence archive with a research flight simulator and a procedural universe. On the observation deck, switch between a target's context image and its measured data. Use **Inspect image** to pan through the original plate, play eight hourly coronagraph frames, or locate the two quasar images. The featured plots have an observation cursor and a switch to the original published figure. The four investigation files show the observing unit, readout methods, source figures, browsable observation rows, limitations and next test. [Archive checks](https://dovvnloading.github.io/Open-Space/#audit) describe which checks cover the whole repository.
+The [public observatory](https://dovvnloading.github.io/Open-Space/) pairs an evidence archive with a research flight simulator and a procedural universe. The [research atlas](https://dovvnloading.github.io/Open-Space/#explore) groups the catalog by subject. Its illustrations are navigation aids. Press **/** to search, open a result to browse the matching records, or carry a search into the [archive](https://dovvnloading.github.io/Open-Space/#archive) for filters and evidence checks. Bookmarks stay in the current browser. The Universe tab opens the generated galaxy. Research flights open from a record or observation.
+
+On the observation deck, switch between a target's context image and its measured data. Use **Inspect image** to pan through the original plate, play eight hourly coronagraph frames, or locate the two quasar images. The featured plots have an observation cursor and a switch to the original published figure. The four investigation files show the observing unit, readout methods, source figures, browsable observation rows, limitations and next test. [Archive checks](https://dovvnloading.github.io/Open-Space/#audit) describe which checks cover the whole repository.
 
 ## In memory of Scott Wesney
 
@@ -40,7 +42,7 @@ The curated target descriptions and figure sources live in [spotlights.json](dat
 
 [![Planet V and its rings in the running universe simulator](../docs/figures/observatory-universe.jpg)](https://dovvnloading.github.io/Open-Space/#universe?view=world&at=G001-S00229&planet=5)
 
-The simulator generates 128 galaxies, each with 32,768 addressable systems. The destination atlas links directly to selected galaxies and worlds, and the sector map distinguishes five generated galaxy forms. Enter a galaxy, system or world using the scale controls, or travel to a system by address. Drag or use the arrow keys to pan and use the zoom controls, wheel or pinch to change scale. Schematic spacing is the default. **AU scale** shows relative orbital radii with a calibrated ruler. Advance a quarter of the selected orbit to inspect motion. The model uses circular orbits around one star. Body sizes, lighting and cloud patterns are illustrative.
+The simulator generates 128 galaxies, each with 32,768 addressable systems. The Places menu links directly to selected galaxies and worlds, and the sector map distinguishes five generated galaxy forms. Enter a galaxy, system or world using the scale controls, or travel to a system by address. Drag or use the arrow keys to pan and use the zoom controls, wheel or pinch to change scale. Schematic spacing is the default. **AU scale** shows relative orbital radii with a calibrated ruler. Advance a quarter of the selected orbit to inspect motion. The model uses circular orbits around one star. Body sizes, lighting and cloud patterns are illustrative.
 
 ## Checks
 

@@ -2,6 +2,10 @@
 
 The [plate manifest](plates.json) records the image file, attribution, context and SHA-256 digest for each cover. The ten archive JPEGs and the r-band FITS preserve the downloaded bytes. The dossiers separately link to the observations used for their measurements.
 
+## Research atlas
+
+The [topic illustrations](atlas/) are original procedural renderings. Their textures, light and orbital paths are symbolic. The layout encodes subject groupings only. The eighth illustration uses the credited Mars mosaic below. Counts come from the loaded catalog.
+
 ## Mars
 
 NASA/JPL-Caltech assembled 102 Viking Orbiter images into a perspective mosaic of the Valles Marineris hemisphere. The site displays NASA's 1,024-pixel rendition. MAVEN measured the ions and electrons in the August 2025 dossier from orbit. [NASA image and credit](https://science.nasa.gov/resource/mars-planet-globe/)

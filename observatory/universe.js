@@ -787,7 +787,7 @@ export function mountUniverse(container, { onClose, onResearch, locationSearch =
           <button type="button" data-level="world">World</button>
         </nav>
         <div class="osu-baractions">
-          <button class="osu-atlas-toggle" data-act="atlas" type="button" aria-expanded="false" aria-controls="osu-destination-atlas">${icon("layers")}<span>Atlas</span></button>
+          <button class="osu-atlas-toggle" data-act="atlas" type="button" aria-expanded="false" aria-controls="osu-destination-atlas">${icon("layers")}<span>Places</span></button>
           <button class="osu-icon" data-act="help" type="button" aria-expanded="false" aria-label="Navigation help" title="Navigation help">${icon("help")}</button>
           <button class="osu-icon" data-act="exit" type="button" aria-label="Close universe simulator" title="Back to observatory">${icon("close")}</button>
         </div>
@@ -808,8 +808,8 @@ export function mountUniverse(container, { onClose, onResearch, locationSearch =
           <button class="osu-icon" data-act="zoomOut" type="button" aria-label="Zoom out" title="Zoom out (−)">${icon("zoomOut")}</button>
           <button class="osu-icon" data-act="reset" type="button" aria-label="Reset camera" title="Reset camera (Home)">${icon("center")}</button>
         </div>
-        <aside class="osu-atlas" id="osu-destination-atlas" hidden aria-label="Destination atlas">
-          <div class="osu-atlas-head"><strong>Destination atlas</strong><button class="osu-icon" data-act="closeAtlas" type="button" aria-label="Close destination atlas">${icon("close")}</button></div>
+        <aside class="osu-atlas" id="osu-destination-atlas" hidden aria-label="Featured places">
+          <div class="osu-atlas-head"><strong>Featured places</strong><button class="osu-icon" data-act="closeAtlas" type="button" aria-label="Close featured places">${icon("close")}</button></div>
           <div class="osu-atlas-places">${atlasDestinations
             .map((d, i) => {
               const world = d.level === "world";

@@ -20,6 +20,7 @@ const shapes = {
   left: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
   right: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
   arrow: '<path d="M3 12h17m-6-6 6 6-6 6"/>',
+  bookmark: '<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/>',
   x: '<path d="m6 6 12 12M18 6 6 18"/>',
 };
