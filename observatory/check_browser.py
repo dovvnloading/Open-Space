@@ -169,6 +169,45 @@ def check_desktop(page, url):
           "four simulation scales and direct links passed.")
 
 
+def check_dedication(page, url):
+    page.goto(url + "#deck")
+    page.get_by_role("link", name="For Scott Wesney", exact=True).click()
+    expect(page).to_have_url(url + "#scott-wesney")
+    expect(page.get_by_role("heading", name="Scott Wesney", exact=True)).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.get_by_role("button", name="2030", exact=True).click()
+    expect(page.locator(".alignment-figure output")).to_contain_text("3.317″")
+    year = page.get_by_role("slider", name="Year of projection")
+    year.press("ArrowRight")
+    expect(year).to_have_value("2031")
+    page.get_by_role("button", name="2109", exact=True).click()
+    expect(page.locator(".alignment-figure output")).to_contain_text("0.030″")
+    poster = page.locator(".keepsake img")
+    poster.scroll_into_view_if_needed()
+    size = poster.evaluate("async img => { await img.decode(); return [img.naturalWidth, img.naturalHeight]; }")
+    assert size[0] > 0 and abs(size[0] / size[1] - 0.75) < 0.01, f"Invalid chart dimensions: {size}"
+    expect(page.get_by_role("link", name="Download the star chart")).to_have_attribute("download", "Scott-Wesney.svg")
+    page.get_by_role("link", name="Read the investigation").click()
+    expect(page.locator("#dossier-title")).to_contain_text("quasar in June 2109")
+    expect(page.locator("#dossier .dedication-link")).to_have_attribute("href", "#scott-wesney")
+    page.keyboard.press("Escape")
+    expect(page).to_have_url(url + "#scott-wesney")
+    expect(year).to_have_value("2109")
+    page.get_by_role("link", name="Research archive", exact=True).click()
+    page.locator("#query").fill("Scott Wesney")
+    expect(page.locator("#result-list .index-entry")).to_have_count(1)
+    page.locator("#result-list .index-entry").click()
+    page.get_by_role("link", name="Fly to investigation").click()
+    expect(page.locator(".rs-source")).to_have_attribute("src", "assets/gaia-field.svg")
+    page.wait_for_function("document.querySelector('.rs-source')?.naturalWidth > 0")
+    page.get_by_role("button", name="Inspect chart").click()
+    expect(page.locator('.rf-rail img.chart-image')).to_be_visible()
+    page.locator(".rf-rail .dedication-link").click()
+    expect(page).to_have_url(url + "#scott-wesney")
+    expect(page.get_by_role("heading", name="Scott Wesney", exact=True)).to_be_visible()
+    print("Dedication, year controls, chart, archive search and research flight passed.")
+
+
 def check_published_records(page):
     """Open every record route and compare its title, disposition and source links."""
     counts = page.evaluate("""
@@ -383,6 +422,7 @@ def run(url, engine, channel):
             page.on("response", lambda response: failures.append(f"{response.status} {response.url}")
                     if response.status >= 400 and response.url.startswith(url) else None)
             check(page, url)
+            check_dedication(page, url)
             if check == check_desktop:
                 check_published_records(page)
                 check_universe_links(page, url, engine)

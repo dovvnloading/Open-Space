@@ -1,3 +1,4 @@
+import { skyLayer } from "./simulator-ui.js";
 import { icon } from "./icons.js";
 
 const FLIGHT_MS = 1800;
@@ -56,9 +57,9 @@ function mediaFor(destination, plate) {
     src: media.src,
     href: media.url,
     credit: media.credit || "Repository figure",
-    kind: media.type === "archive-image" ? "Archive image" : "Research figure",
+    kind: media.type === "archive-image" ? "Archive image" : media.type === "field-chart" ? "Star chart" : "Research figure",
     alt: media.alt || media.caption || destination.name,
-    mode: media.type === "archive-image" ? "field" : "figure",
+    mode: media.type === "archive-image" ? "field" : media.type === "field-chart" ? "chart" : "figure",
   };
 }
 
@@ -122,7 +123,7 @@ function starCatalog(random) {
   });
 }
 
-function drawField(ctx, dust, stars, view) {
+function drawField(ctx, dust, stars, skyTexture, view) {
   const { w, h, focusX, focusY, panX, panY, zoom, t, speed } = view;
   ctx.globalAlpha = 1;
   ctx.fillStyle = "#070a0f";
@@ -131,6 +132,7 @@ function drawField(ctx, dust, stars, view) {
   const width = dust.width * edge,
     height = dust.height * edge;
   ctx.drawImage(dust, (w - width) / 2 + panX * 0.065, (h - height) / 2 + panY * 0.055, width, height);
+  skyTexture(ctx, w, h, 0.52 - speed * 0.42);
   const perspective = Math.max(w * 0.56, h * 0.8) * (1 + 0.13 * (zoom - 1));
   const travel = smooth(t) * 2.4;
   const n = Math.min(stars.length, Math.max(430, Math.round((w * h) / 510)));
@@ -418,9 +420,10 @@ function buildScene(name, media, inspectable) {
     "",
     media?.mode === "illustration"
       ? "Inspect radio data"
-      : "Inspect " + (media?.mode === "figure" ? "figure" : "image"),
+      : "Inspect " + (media?.mode === "figure" ? "figure" : media?.mode === "chart" ? "chart" : "image"),
   );
   if (media?.mode === "illustration") inspect.title = "Inspect the VLASS radio observations";
+  inspect.insertAdjacentHTML("afterbegin", icon("focus"));
   inspect.type = "button";
   inspect.hidden = !inspectable;
   actions.append(mapToggle, inspect);
@@ -455,6 +458,7 @@ export function mountResearchScene(host, { destination, plate, animate = true, o
     stars = ctx ? starCatalog(random) : [];
   const events = new AbortController(),
     opts = { signal: events.signal };
+  const skyTexture = skyLayer(request, events.signal);
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const pointers = new Map();
   const pointing = destination.coordinates;
@@ -544,7 +548,7 @@ export function mountResearchScene(host, { destination, plate, animate = true, o
   function cameraCenter() {
     return {
       x: w * (media?.mode === "figure" ? 0.5 : w < 500 ? 0.53 : 0.59),
-      y: h * (w < 500 ? 0.54 : 0.535),
+      y: h * (media?.mode === "chart" ? 0.57 : w < 500 ? 0.54 : 0.535),
     };
   }
   function draw(now) {
@@ -566,7 +570,7 @@ export function mountResearchScene(host, { destination, plate, animate = true, o
       py = focusY + (mapView ? 0 : panY);
     if (ctx) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawField(ctx, dust, stars, { w, h, focusX, focusY, panX, panY, zoom, t, speed: rush });
+      drawField(ctx, dust, stars, skyTexture, { w, h, focusX, focusY, panX, panY, zoom, t, speed: rush });
       glow(ctx, px, py, Math.max(28, Math.min(w * 0.51, h * 0.72) * zoom * approach), tint.join(","), 0.23);
       if (t < 0.74) glow(ctx, px, py, Math.max(7, 18 * rush), tint.join(","), 0.65 * rush);
       if (mapView)
@@ -594,7 +598,9 @@ export function mountResearchScene(host, { destination, plate, animate = true, o
           ? [w * (w < 500 ? 1.44 : 1.2), h * 0.81]
           : media.mode === "figure"
             ? [w * 0.86, h * 0.62]
-            : media.mode === "disc"
+            : media.mode === "chart"
+              ? [w * (w < 500 ? 0.85 : 0.67), h * 0.73]
+              : media.mode === "disc"
               ? [w * (w < 500 ? 0.8 : 0.68), h * 0.81]
               : [w * (w < 500 ? 0.81 : 0.7), h * 0.68];
       const iw = Math.min(room[0], room[1] * aspect) * zoom * approach,

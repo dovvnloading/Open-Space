@@ -1,3 +1,4 @@
+import { dedication, renderDedication } from "./dedication.js";
 import { openImageDesk } from "./image-desk.js";
 import { archiveEntry, prepareArchiveIndex } from "./archive-view.js";
 import { hydrateIcons, icon } from "./icons.js";
@@ -44,63 +45,13 @@ function dateLabel(iso) {
     timeZone: "UTC",
   }).format(new Date(iso));
 }
-function starPlate() {
-  const canvas = $(".star-plate");
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  function draw() {
-    const { width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    let seed = 1807;
-    function rand() {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    }
-    const count = Math.max(100, (width * height) / 1390);
-    for (let i = 0; i < count; i++) {
-      const x = rand() * width,
-        y = rand() * height,
-        bright = rand();
-      const alpha = (0.23 + bright * 0.62) * (x < width * 0.4 ? 0.5 : 1);
-      context.fillStyle = `rgba(218,213,206,${alpha})`;
-      context.beginPath();
-      context.arc(x, y, 0.28 + bright * 0.82, 0, 2 * Math.PI);
-      context.fill();
-      if (bright > 0.979) {
-        context.fillStyle = `rgba(220,216,200,${alpha * 0.6})`;
-        context.fillRect(x - 2.7, y - 0.36, 5.4, 0.72);
-        context.fillRect(x - 0.36, y - 2.7, 0.72, 5.4);
-      }
-    }
-    context.strokeStyle = "#babcbd3c";
-    context.lineWidth = 0.65;
-    for (const [px, py] of [
-      [0.45, 0.17],
-      [0.5, 0.82],
-      [0.865, 0.81],
-      [0.94, 0.2],
-    ]) {
-      const x = width * px,
-        y = height * py;
-      context.beginPath();
-      context.moveTo(x - 4, y);
-      context.lineTo(x + 4, y);
-      context.moveTo(x, y - 4);
-      context.lineTo(x, y + 4);
-      context.stroke();
-    }
-  }
-  new ResizeObserver(draw).observe(canvas);
-}
 function showPlate(index) {
   if (!targets.length) return;
   slide = (index + targets.length) % targets.length;
   const target = targets[slide],
     plate = plates[target.id];
+  for (const [i, button] of $("#target-index").querySelectorAll("button").entries())
+    button.setAttribute("aria-pressed", String(i === slide));
   $(".hero").dataset.target = target.id;
   $("#hero-art").src = "./assets/" + plate.file;
   text("hero-metric-label", target.measurements[0].label);
@@ -147,8 +98,8 @@ function updatePlateView(target, plate) {
 function renderCard(target) {
   const p = plates[target.id];
   return `<a class="field-card" href="#target/${esc(target.id)}">
-    <div class="card-art" data-plate="${esc(target.id)}"><img src="./assets/${esc(p.file)}" alt="" width="1280" height="533"><span class="card-origin">${esc(p.kind)}</span><span class="card-type" style="--ch:${p.color}">${esc(p.field.toUpperCase())}</span></div>
-    <div class="card-copy"><div class="card-meta">${icon("antenna")}${esc(target.instrument)}</div><h3>${esc(target.title)}</h3><p>${esc(target.summary)}</p><div class="card-tail">${badge(target.status)}${icon("arrow")}</div></div></a>`;
+    <div class="card-art" data-plate="${esc(target.id)}"><img src="./assets/${esc(p.file)}" alt="" width="1280" height="533"><span class="card-origin">${esc(p.kind)}</span></div>
+    <div class="card-copy"><span class="card-type">${esc(p.field.toUpperCase())}</span><h3>${esc(target.title)}</h3><p>${esc(target.summary)}</p><div class="card-tail">${esc(target.instrument)}${badge(target.status)}${icon("arrow")}</div></div></a>`;
 }
 function newest(a, b) {
   return (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0) || a.title.localeCompare(b.title);
@@ -170,6 +121,7 @@ function prepareCatalog() {
     searchIndex.set(
       record.id,
       [
+        dedication(record),
         record.title,
         record.summary,
         record.status,
@@ -185,6 +137,10 @@ function prepareCatalog() {
         .toLowerCase(),
     );
   }
+  renderDedication($("#scott-wesney"), catalog);
+  $("#target-index").innerHTML = targets.map((target, i) =>
+    `<button type="button" data-index="${i}" aria-label="Show ${esc(plates[target.id].name)}" title="${esc(plates[target.id].name)}"></button>`
+  ).join("");
   showPlate(0);
   $("#cards").innerHTML = targets
     .filter((t) => t.id !== "mars")
@@ -281,12 +237,13 @@ function showView(view) {
   activeView = view;
   $("#deck").hidden = view !== "deck";
   $("#archive").hidden = view !== "archive";
+  $("#scott-wesney").hidden = view !== "scott-wesney";
   for (const a of document.querySelectorAll("[data-nav]")) {
     if (a.dataset.nav === view) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
   document.title =
-    (view === "archive" ? "Research archive" : "Observation deck") + " · Open Space Observatory";
+    (view === "archive" ? "Research archive" : view === "scott-wesney" ? "In memory of Scott Wesney" : "Observation deck") + " · Open Space Observatory";
 }
 function closeOverlay() {
   if (history.state?.fromDeckSite) history.back();
@@ -347,7 +304,7 @@ async function route() {
   if (
     !catalog &&
     !catalogFailed &&
-    ["universe", "archive", "target", "record", "plate", "audit", "credits"].includes(kind)
+    ["universe", "archive", "scott-wesney", "target", "record", "plate", "audit", "credits"].includes(kind)
   )
     return;
   if (!["target", "record", "plate", "credits", "audit"].includes(kind) && $("#dossier").open) {
@@ -395,14 +352,16 @@ async function route() {
     renderDossier(path, target, record);
     return;
   }
-  const view = kind === "archive" ? "archive" : "deck";
+  const view = ["archive", "scott-wesney"].includes(kind) ? kind : "deck";
   showView(view);
   if (view === "archive") {
     readFilters(search);
     if (renderedArchiveHash !== archiveHash()) renderArchive();
   }
-  if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
-  if (lastEntryView !== view) window.scrollTo(0, 0);
+  if (lastEntryView !== view) {
+    window.scrollTo(0, 0);
+    if (lastEntryView) $("#main").focus({ preventScroll: true });
+  } else if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
   lastEntryView = view;
 }
 function showNotice(message, error) {
@@ -418,13 +377,17 @@ function showNotice(message, error) {
 }
 hydrateIcons();
 showView("deck");
-starPlate();
+
 $(".plate-controls").addEventListener("click", (event) => {
   const button = event.target.closest("[data-plate-view]");
   if (!button || !targets.length) return;
   plateView = button.dataset.plateView;
   updatePlateView(targets[slide], plates[targets[slide].id]);
 });
+$("#target-index").onclick = (event) => {
+  const button = event.target.closest("[data-index]");
+  if (button) showPlate(Number(button.dataset.index));
+};
 $("#previous").onclick = () => showPlate(slide - 1);
 $("#next").onclick = () => showPlate(slide + 1);
 $("#clear-archive").onclick = () => {
@@ -481,7 +444,7 @@ document.addEventListener("click", (e) => {
   }
   e.preventDefault();
   if (location.hash === hash) return;
-  if (/^#(?:target\/|record\/|plate\/|audit$|credits$|universe$)/.test(hash)) a.focus({ preventScroll: true });
+  if (/^#(?:target\/|record\/|plate\/|audit$|credits$|universe(?:\?|$))/.test(hash)) a.focus({ preventScroll: true });
   if (hash.startsWith("#plate/") && location.hash.startsWith("#plate/")) {
     history.replaceState(history.state, "", hash);
     route();

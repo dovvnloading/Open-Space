@@ -1,4 +1,8 @@
 const shapes = {
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  star: '<path stroke="none" fill="currentColor" d="M12 0C13.5 9 14 10 23 12 14 13.4 13.6 14 12 24 10.5 14.5 10 13.5 1 12 10 10.6 10.5 9.5 12 0Z"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.4"/><path d="m3 17 5-4 4 3 5-6 4 5"/>',
+  telescope: '<path d="m3 12 13-7 3 6-14 5zm13-8 3-1 3 7-3 1m-8 4-4 6m4-6 4 6M3 14l-2 1"/>',
   deck: '<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
   orbit:
     '<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-35 12 12)"/>',

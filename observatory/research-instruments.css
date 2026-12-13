@@ -2,7 +2,7 @@
   --rfi-ink: #f0f0ed;
   --rfi-dim: #adb8c4;
   --rfi-line: #303a44;
-  --rfi-accent: #ffc098;
+  --rfi-accent: var(--peach);
   container-type: inline-size;
   width: 100%;
   min-width: 0;
@@ -42,13 +42,13 @@
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
   color: var(--rfi-dim);
-  font: 550 12px/1.2 var(--sans);
+  font: 550 13px/1.2 var(--sans);
 }
 .rfi-tools button[role="tab"]:hover { color: #fff; background: #ffffff06; }
 .rfi-tools button[aria-selected="true"] {
-  color: #ffceb0;
-  border-bottom-color: #ffa977;
-  background: linear-gradient(0deg, #ffa36e10, transparent 78%);
+  color: var(--peach);
+  border-bottom-color: var(--accent);
+  background: transparent;
 }
 .rfi-console [role="tabpanel"] { min-width: 0; }
 .rfi-console .rfi-data { min-width: 0; }
@@ -61,7 +61,7 @@
   background: #10161c;
   border-radius: 5px;
 }
-.rfi-console .obs-head { padding: 13px 14px; gap: 9px; background: #171d25; }
+.rfi-console .obs-head { padding: 13px 14px; gap: 9px; background: var(--panel); }
 .rfi-console .obs-head h3,
 .rfi-console .desk-head h3 {
   font: 400 clamp(23px, 6cqw, 30px)/1.07 var(--display);
@@ -73,7 +73,7 @@
   min-height: 30px; padding: 5px 8px;
   font: 500 11px/1.1 var(--sans);
 }
-.rfi-console .obs-views button[aria-pressed="true"] { color: #ffdcc2; background: #44352c; }
+.rfi-console .obs-views button[aria-pressed="true"] { color: #ffdcc2; background:#ffffff1a; }
 .rfi-console .obs-lab { padding: 13px 12px 11px; }
 .rfi-console svg.obs-plot, .rfi-console svg.obs-cutout { width: 100%; height: auto; }
 .rfi-console .obs-note {
@@ -81,7 +81,7 @@
   color: var(--rfi-dim);
   font: 12px/1.5 var(--sans);
 }
-.rfi-console .obs-inspector { background: linear-gradient(100deg,#1e2933,#161c23); }
+.rfi-console .obs-inspector { background:var(--raised); }
 .rfi-console .obs-scrub button, .rfi-console .table-nav button {
   border: 1px solid #45505c; border-radius: 4px; background: #1a242f; min-height: 32px;
 }
@@ -252,3 +252,17 @@
 @media (forced-colors: active) {
   .rfi-tools button[aria-selected="true"] { border-bottom: 3px solid Highlight; }
 }
+
+.rfi-console .chart-image {background:#080e18}
+.rfi-console .obs-stamp {font:400 24px/1.15 var(--display)}
+.rfi-console .obs-readout dl {gap:8px 17px}
+.rfi-console .obs-inspector {padding:11px}
+@container (max-width:380px) {
+  .rfi-tools button[role=tab] {font-size:12px;gap:4px}
+  .rfi-console .obs-readout dl {gap:8px 12px}
+}
+@container (max-width:309px) {
+  .rfi-tools button[role=tab] svg {display:none}
+}
+
+.rfi-chart .rfi-light-scroll, .rfi-chart .rfi-light-scroll img {background:#080e18}

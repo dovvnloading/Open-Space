@@ -1,3 +1,4 @@
+import { dedication } from "./dedication.js";
 import { badge, esc } from "./evidence-view.js";
 import { icon } from "./icons.js";
 
@@ -27,7 +28,7 @@ export function archiveEntry(record, url, date) {
   const subject = topicName(record.topic);
   const summary = record.summary.trim();
   return `<a class="result-row index-entry" href="${esc(url)}">
-    <div class="index-meta">${badge(record.status)}<span class="index-subject" title="${esc(record.topic)}">${esc(subject)}</span></div>
+    <div class="index-meta">${badge(record.status)}<span class="index-subject" title="${esc(record.topic)}">${esc(subject)}</span>${dedication(record) ? `<span class="dedication-link">${icon("star")}${dedication(record)}</span>` : ""}</div>
     <div class="row-content"><h3>${esc(record.title)}</h3>${summary && summary !== record.title ? `<p>${esc(summary)}</p>` : ""}</div>
     ${date ? `<time class="index-date" datetime="${esc(record.updatedAt)}">Updated ${esc(date)}</time>` : ""}
     <span class="index-open" aria-hidden="true">${icon("arrow")}</span></a>`;

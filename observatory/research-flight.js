@@ -1,3 +1,5 @@
+import { simulatorIdentity } from "./simulator-ui.js";
+import { dedication, fieldChart } from "./dedication.js";
 import { esc } from "./html.js";
 import { icon } from "./icons.js";
 import { destinationHash, flightImage, makeFlightNavigator } from "./flight-navigator.js";
@@ -5,9 +7,9 @@ import { mountResearchScene } from "./research-scene.js";
 import { mountResearchInstruments } from "./research-instruments.js";
 
 function flightCard(d, plates) {
-  const src = flightImage(d, plates);
+  const src = plates[d.id] ? "./assets/" + plates[d.id].file : flightImage(d, plates);
   return `<button type="button" class="rf-card" data-flight="${esc(d.id)}"><span class="rf-card-image">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : icon("book")}</span>
-    <span><small>${esc(d.setting || d.kind)}</small><strong>${esc(d.name)}</strong></span></button>`;
+    <span><small>${esc(d.figure?.type === "field-chart" ? "For Scott" : plates[d.id]?.field || d.setting || d.kind)}</small><strong>${esc(plates[d.id]?.name || d.name)}</strong></span></button>`;
 }
 
 export function mountResearchFlight(container, { catalog, plates = {}, requested, onClose, onGenerated }) {
@@ -18,14 +20,18 @@ export function mountResearchFlight(container, { catalog, plates = {}, requested
   const items = catalog?.destinations || [];
   const targets = new Map((catalog?.spotlights || []).map((t) => [t.id, t]));
   const records = new Map((catalog?.records || []).map((r) => [r.id, r]));
-  const byId = new Map(items.map((d) => [d.id, d]));
-  const preferred = ["mars", "sun", "quasar", "dwarf"];
+  const destinations = items.map((item) => {
+    const record = records.get(item.recordId);
+    if (!dedication(record)) return item;
+    return { ...item, name: "A star and a quasar", setting: "In memory of Scott Wesney", figure: fieldChart(record), featured: true };
+  });
+  const byId = new Map(destinations.map((d) => [d.id, d]));
+  const preferred = ["mars", "sun", "quasar", "dwarf", ...destinations.filter(d => d.figure?.type === "field-chart").map(d => d.id)];
   const featured = [
     ...preferred.map((id) => byId.get(id)).filter(Boolean),
-    ...items.filter((d) => d.featured && !preferred.includes(d.id)),
+    ...destinations.filter((d) => d.featured && !preferred.includes(d.id)),
   ];
-  dialog.innerHTML = `<header class="rf-bar"><div class="rf-brand">${icon("orbit")}<span>Universe simulator</span></div>
-    <div class="rf-modes" role="group" aria-label="Simulator mode"><span aria-current="true">Research<em> flights</em></span><button type="button" aria-label="Generated universe" data-generated>Generated<em> universe</em></button></div>
+  dialog.innerHTML = `<header class="rf-bar">${simulatorIdentity("research")}
     <div class="rf-bar-actions"><button type="button" class="rf-route" data-finder aria-haspopup="dialog">${icon("search")}<span>Destinations</span></button>
     <button class="rf-icon" data-close type="button" aria-label="Close universe simulator">${icon("x")}</button></div></header>
     <div class="rf-mobile-switch" role="group" aria-label="Flight view"><button data-view="field" type="button" aria-pressed="true">${icon("focus")}Field</button><button data-view="instruments" aria-pressed="false" type="button">${icon("pulse")}Instruments</button></div>
@@ -122,7 +128,7 @@ export function mountResearchFlight(container, { catalog, plates = {}, requested
     rail.scrollTop = 0;
     if (focus) one(".rf-destination-name").focus({ preventScroll: true });
   }
-  const finder = makeFlightNavigator(dialog, { items, records, targets, plates, onSelect: travel });
+  const finder = makeFlightNavigator(dialog, { items: destinations, records, targets, plates, onSelect: travel });
   function scrollCards(direction) {
     strip.scrollBy({
       left: direction * strip.clientWidth * 0.82,

@@ -1,3 +1,4 @@
+import { dedication } from "./dedication.js";
 import { esc } from "./html.js";
 import { icon } from "./icons.js";
 
@@ -66,6 +67,7 @@ export function makeFlightNavigator(parent, { items, records, plates, targets, o
       return [
         d.id,
         [
+          dedication(r),
           d.name,
           d.setting,
           r?.title,

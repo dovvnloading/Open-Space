@@ -1,3 +1,4 @@
+import { dedication, fieldChart } from "./dedication.js";
 import { icon } from "./icons.js";
 
 import "./observation-viewer.js";
@@ -60,12 +61,24 @@ function folderCoverage(record) {
 }
 
 export function renderRecord(record, catalog) {
+  const destination = catalog.destinations?.find(d => d.recordId === record.id);
+  const figure = dedication(record) ? fieldChart(record) : destination?.image || destination?.figure;
+  const excerpt = destination?.excerptSource && typeof destination.excerpt === "string" && destination.excerpt !== record.summary
+    ? `<blockquote><p>${esc(destination.excerpt)}</p>${sourceLink(destination.excerptSource)}</blockquote>`
+    : "";
   return `<article class="dialog-padding record-reader">
     <div class="eyebrow"><span class="small-line"></span>${esc(record.topic)}</div>
     <h2 id="dossier-title">${esc(record.title)}</h2>
+    ${dedication(record) ? `<a class="dedication-link" href="#scott-wesney">${icon("star")}${dedication(record)} ${icon("arrow")}</a>` : ""}
     ${statusLine(record)}
     <p class="reader-lede">${esc(record.summary)}</p>
-    <a class="image-study-link" href="#universe?target=${encodeURIComponent(catalog.destinations?.find(d => d.recordId === record.id)?.id || record.id)}">${icon("orbit")}Fly to investigation${icon("arrow")}</a>
+    <a class="image-study-link" href="#universe?target=${encodeURIComponent(destination?.id || record.id)}">${icon("orbit")}Fly to investigation${icon("arrow")}</a>
+    ${figure ? scienceFigure(figure, {label: figure.type === "field-chart" ? "Reference field" : destination.image ? "Archive image" : "Research figure"}) : ""}
+    ${excerpt}
+    ${observationTable(destination?.table, { sourceRows: true })}
+    ${destination?.table?.totalRows > destination?.table?.rows.length
+      ? `<p>Showing ${count(destination.table.rows.length)} of ${count(destination.table.totalRows)} source rows.</p>`
+      : ""}
     <h3>Source evidence</h3>${sourceList(record.links)}
     ${folderCoverage(record)}${archiveOrigin(record, catalog)}</article>`;
 }
@@ -115,8 +128,8 @@ export function scienceFigure(figure, { inspect = false, label = "Observation fi
       <div class="figure-head"><span>${icon("pulse")} ${esc(label)}</span>
       ${inspect ? `<button type="button" data-rfi-enlarge>Enlarge ${icon("focus")}</button>`
         : `<a href="./${esc(figure.src)}" target="_blank" rel="noopener">Full size ${icon("external")}</a>`}</div>
-      <img src="./${esc(figure.src)}" alt="${esc(figure.alt)}" loading="lazy">
-      <figcaption>${esc(figure.caption)} ${figure.credit ? esc(figure.credit) + ". " : ""}${sourceLink({ url: figure.url, label: "Figure source" })}</figcaption>
+      <img class="${figure.type === "field-chart" ? "chart-image" : "figure-image"}" src="./${esc(figure.src)}" alt="${esc(figure.alt)}" loading="lazy">
+      <figcaption>${esc(figure.caption)} ${figure.credit ? esc(figure.credit) + ". " : ""}${sourceLink({ url: figure.url, label: figure.type === "field-chart" ? "Reference positions" : "Figure source" })}</figcaption>
     </figure>`;
 }
 
@@ -208,9 +221,9 @@ export function renderCredits(plates, catalog) {
     )
     .join("");
   return `<article class="dialog-padding credits-reader"><div class="eyebrow"><span class="small-line"></span>IMAGE PROVENANCE</div>
-    <h2 id="dossier-title">Image &amp; data credits</h2><p>The deck’s context images introduce the targets. Choose <b>Measured data</b> on a target to inspect its observation figure.</p>
+    <h2 id="dossier-title">Image &amp; data credits</h2><p>The deck pairs credited images with an illustrated sky. The Mars cover adds shading and a schematic orbit. Inspect the image to see the unaltered mosaic. Choose <b>Measured data</b> on a target to inspect its observation figure.</p>
     <ul class="credit-list">${images}</ul><h3>Simulation and type</h3>
-    <p>The simulator generates its sky and planetary systems from integer addresses. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License.</p>
+    <p>The memorial chart plots the Gaia reference sources at J2016.0. The surrounding night sky and orbital arc are illustrations. The simulator generates its sky and planetary systems from integer addresses. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License.</p>
     ${
       catalog
         ? sourceList([

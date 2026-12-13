@@ -19,3 +19,11 @@ A separate check located local maxima in the 512-pixel JPEG luminance image afte
 ## WISE J0458+6434
 
 Open-Space created this brown-dwarf illustration with OpenAI ImageGen. The cloud bands, colors and globe are artistic choices. The investigation follows an unresolved radio source near the binary. Its evidence figure shows the archived radio images. [Original artwork record](https://github.com/dovvnloading/Open-Space/blob/4a2f6d0936cd2e54335590bac41d1b62ae90aa53/observatory/assets/CREDITS.md) · [Radio investigation](../../results/wise-j0458-radio/README.md)
+
+## In memory of Scott Wesney
+
+The [printable chart](scott-wesney.svg) and [flight chart](gaia-field.svg) use all 197 rows in the investigation’s [Gaia reference table](../../results/star-quasar-alignments/plate-reference.csv). The chart projects their J2016.0 catalog coordinates onto a tangent plane at the quasar, Gaia DR3 2124576942438079872. North is up and east is left. The foreground star, Gaia DR3 2124576942440058752, lies just to its right. Rings are spaced at 2 arcminutes. The symbol sizes and hues use Gaia G and BP − RP for visual contrast. Both central symbols have the same radius for legibility.
+
+The [renderer](../data/render_field.py) uses the bundled Instrument Serif and IBM Plex Mono typefaces. To regenerate both SVGs from the repository root, install `fonttools[woff]` and run `python observatory/data/render_field.py`. The SVGs contain vector lettering and require no external font downloads.
+
+The star field in `sidereal.webp`, the two lights above the dedication and the arc on the Mars cover are original illustrations for this interface. The arc suggests orbital motion without specifying a spacecraft position. The image desk retains the unshaded Viking mosaic.

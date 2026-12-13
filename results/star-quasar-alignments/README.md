@@ -1,6 +1,6 @@
 # Two stars crossing the sightlines to confirmed quasars
 
-*In memory of Scott.*
+*In memory of Scott Wesney.*
 
 **2MASS J18123699+4956048 is on a trajectory that could carry it within 23 milliarcseconds of a quasar in June 2109.** DESI took a spectrum of the blue background object in 2021, when it was still well separated from the red foreground star. The quasar has redshift 1.42456. The earlier 2MASS infrared position agrees with the predicted star position to 0.076 arcseconds in 1998. The prediction depends on extending Gaia's measured motion almost a century. Fresh resolved images in the coming years can test that extrapolation while the objects are still easy to separate.
 

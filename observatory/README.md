@@ -2,6 +2,12 @@
 
 The [public observatory](https://dovvnloading.github.io/Open-Space/) pairs an evidence archive with a research flight simulator and a procedural universe. On the observation deck, switch between a target's context image and its measured data. Use **Inspect image** to pan through the original plate, play eight hourly coronagraph frames, or locate the two quasar images. The featured plots have an observation cursor and a switch to the original published figure. The four investigation files show the observing unit, readout methods, source figures, browsable observation rows, limitations and next test. [Archive checks](https://dovvnloading.github.io/Open-Space/#audit) describe which checks cover the whole repository.
 
+## In memory of Scott Wesney
+
+[For Scott](https://dovvnloading.github.io/Open-Space/#scott-wesney) follows the [star and quasar](../results/star-quasar-alignments/README.md) that may almost align in June 2109. The [printable chart](assets/scott-wesney.svg) shows the study's 197 Gaia reference sources at J2016.0. Search for Scott Wesney in the research archive or the flight destination list to open the same investigation.
+
+The motion plot follows the tangent plane in [forecast.py](../results/star-quasar-alignments/forecast.py) using [Gaia DR3 astrometry](../results/star-quasar-alignments/gaia-2109.csv) and a fixed quasar. The slider evaluates the linear sky motion in whole Julian years at the Solar System barycenter. The geocentric June forecast in the text includes annual parallax. See [image credits](assets/CREDITS.md) for chart construction and regeneration.
+
 ## Run locally
 
 From a checkout, serve the bundled snapshot with the Python standard library.
@@ -40,7 +46,7 @@ The simulator generates 128 galaxies, each with 32,768 addressable systems. The 
 
 ```sh
 python -m unittest discover -s tests -p 'test_observatory_*.py' -v
-node --test tests/observatory-simulation.test.mjs tests/observatory-viewer.test.mjs
+node --test tests/observatory-*.test.mjs
 python observatory/check_media.py
 python -m pip install playwright==1.58.0
 python -m playwright install chromium firefox webkit
