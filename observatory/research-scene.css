@@ -1,5 +1,5 @@
 .research-scene {
-  --rs-metal: #dfb58d;
+  --rs-metal: var(--peach);
   position: absolute;
   inset: 0;
   min-width: 0;
@@ -146,15 +146,15 @@
 .rs-actions {
   position: absolute;
   left: clamp(10px, 2vw, 26px);
-  bottom: 53px;
+  bottom: 63px;
   display: flex;
   gap: 5px;
 }
 .rs-actions button {
-  color: #eae3d7;
-  border: 1px solid #6c665d;
+  display:inline-flex; align-items:center; gap:8px; color:var(--text);
+  border: 1px solid #ffffff40;
   border-radius: 3px;
-  padding: 5px 8px;
+  padding: 8px 12px;
   background: #10151ce8;
   font: 11px/1.4 var(--sans, "DM Sans", sans-serif);
   cursor: pointer;
@@ -186,8 +186,8 @@
   place-items: center;
 }
 .research-scene .rs-controls button {
-  width: 31px;
-  height: 30px;
+  width: 35px;
+  height: 35px;
   padding: 0;
   background: transparent;
   font: 18px/1 var(--sans, "DM Sans", sans-serif);
@@ -299,4 +299,12 @@ a.rs-origin {
     right: 9px;
     bottom: 48px;
   }
+}
+
+.rs-actions button svg.icon {width:16px; height:16px}
+.rs-plate[data-mode=disc] {border-radius:50%; box-shadow:0 0 26px #ec956124}
+.rs-plate[data-mode=chart] {filter:drop-shadow(0 4px 17px #000)}
+@container (max-width:470px) {
+  .rs-controls button {max-width:28px}
+  .rs-actions button {padding:6px; gap:5px}
 }

@@ -1,8 +1,8 @@
 .os-universe {
-  --osu-ink: #f6f2eb;
-  --osu-dim: #a6a5a6;
+  --osu-ink: var(--text);
+  --osu-dim: var(--muted);
   --osu-line: #ffffff24;
-  --osu-hot: #ff9357;
+  --osu-hot: var(--accent);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -18,7 +18,7 @@
   background: #070a0e;
   color: var(--osu-ink);
   color-scheme: dark;
-  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-family: var(--sans);
   line-height: 1.45;
   text-align: left;
 }
@@ -78,14 +78,12 @@
 .osu-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  gap:clamp(14px,2vw,36px);
   min-height: 68px;
-  padding: 10px clamp(15px, 3.5vw, 54px);
+  padding: 10px clamp(14px,2vw,40px);
   border-bottom: 1px solid var(--osu-line);
   background: #0a0d11;
 }
-.osu-brand,
 .osu-baractions,
 .osu-levels,
 .osu-dockactions,
@@ -93,24 +91,8 @@
   display: flex;
   align-items: center;
 }
-.osu-brand {
-  gap: 11px;
-  font-size: 16px;
-  font-weight: 560;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-.osu-logo {
-  display: grid;
-  place-content: center;
-  width: 32px;
-  height: 32px;
-  color: var(--osu-hot);
-  border: 1px solid #ff93574d;
-  border-radius: 50%;
-}
 .osu-levels {
-  gap: 5px;
+  margin-inline:auto; gap:3px;
 }
 .osu-levels span {
   color: #686a6e;
@@ -120,12 +102,12 @@
     monospace;
 }
 .osu-levels button {
-  color: #a6a5a6;
+  color:var(--muted);
   font-size: 12px;
   padding: 8px 10px;
 }
 .osu-levels button[aria-current] {
-  color: var(--osu-hot);
+  color:var(--osu-hot); background:#ff9b6b13; box-shadow:inset 0 -2px var(--accent);
 }
 .osu-baractions,
 .osu-cycle {
@@ -196,10 +178,7 @@
 .osu-heading h2 {
   padding: 8px 0 5px;
   color: #f8f4ee;
-  font-size: clamp(33px, 4.1vw, 64px);
-  font-weight: 470;
-  line-height: 1.04;
-  letter-spacing: -0.065em;
+  font:400 clamp(42px,5.15vw,89px)/1.03 var(--display); letter-spacing:-.035em;
 }
 .osu-heading p {
   color: #bdbdc1;
@@ -297,15 +276,12 @@
   gap: 15px;
   padding: 18px clamp(17px, 4.5vw, 80px);
   border-top: 1px solid var(--osu-line);
-  background: linear-gradient(100deg, #111318, #0b0e12);
+  background:var(--panel);
 }
 .osu-object h3 {
   padding: 4px 0 0;
   color: #f2ece4;
-  font-size: clamp(21px, 2vw, 31px);
-  font-weight: 480;
-  line-height: 1.12;
-  letter-spacing: -0.045em;
+  font:400 clamp(28px,2.45vw,43px)/1.08 var(--display); letter-spacing:-.02em;
 }
 .osu-object p {
   padding-top: 5px;
@@ -330,14 +306,14 @@
   border: 1px solid #ffb283;
   border-radius: 4px;
   color: #19110c;
-  background: #ff9357;
+  background:var(--accent);
   font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
 }
 .os-universe .osu-primary:hover {
   color: #100b07;
-  background: #ffac7c;
+  background:var(--peach);
 }
 .os-universe .osu-primary:focus-visible {
   outline: 2px solid #fff;
@@ -450,18 +426,6 @@
     gap: 0;
     padding: 5px 12px 0;
   }
-  .osu-brand {
-    gap: 8px;
-    font-size: 14px;
-  }
-  .osu-logo {
-    width: 27px;
-    height: 27px;
-  }
-  .osu-logo svg {
-    width: 16px;
-    height: 16px;
-  }
   .osu-levels {
     justify-content: center;
     order: 3;
@@ -472,7 +436,7 @@
     margin-left: auto;
   }
   .osu-levels button {
-    padding: 6px 12px;
+    padding: 9px clamp(5px,2vw,12px);
   }
   .osu-heading {
     max-width: 92%;
@@ -564,7 +528,7 @@
   padding: 8px 10px 10px;
   border: 1px solid #53565c;
   border-radius: 7px;
-  background: #10151dfc;
+  background: #0b111af5;backdrop-filter:blur(18px);
   box-shadow: 0 12px 55px #0009;
 }
 .osu-atlas-head,
@@ -577,8 +541,7 @@
   padding-left: 5px;
 }
 .osu-atlas-head strong {
-  font-size: 16px;
-  font-weight: 580;
+  font:400 30px var(--display);
   letter-spacing: -0.03em;
 }
 .osu-atlas-places {
@@ -612,8 +575,8 @@
 .osu-place strong {
   display: block;
   color: #f2ede8;
-  font-size: 14px;
-  font-weight: 580;
+  font-size: 15px;
+  font-weight: 550;
 }
 .osu-place small {
   display: block;
@@ -774,12 +737,33 @@
   .osu-baractions { margin-left: auto; }
   .osu-levels { order: 3; width: 100%; justify-content: center; }
 }
-@media (max-width: 425px) {
-  .osu-brand > span:last-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+
+.sim-identity, .sim-modes {display:flex; align-items:center; white-space:nowrap}
+.sim-identity {gap:11px}
+.sim-identity strong {font:600 17px/1 var(--sans); letter-spacing:-.04em}
+.sim-modes {gap:2px; border-radius:7px; background:#05090f; border:1px solid #ffffff35; padding:3px}
+.sim-modes span, .os-universe .sim-modes button {font:500 12px/1.4 var(--sans); padding:7px 12px; border-radius:4px; color:var(--muted)}
+.sim-modes span {background:#ffffff1f; color:white}
+.sim-modes em {font-style:normal}
+@media (max-width:1080px){
+  .sim-identity strong {display:none}
+  .osu-levels button {padding-inline:7px}
+}
+@media (max-width:760px){
+  .sim-identity img {width:29px; height:29px}
+  .sim-modes span,.os-universe .sim-modes button {padding:6px 8px; font-size:11px}
+  .osu-bar {gap:5px}
+  .osu-bar .osu-icon {width:32px}
+  .osu-heading h2 {font-size:clamp(34px,7vw,49px)}
+}
+@media (max-width:520px){
+  .sim-modes em {display:none}
+  .osu-bar .osu-atlas-toggle {padding:0 8px}
+  .osu-bar .osu-atlas-toggle svg {display:none}
+  .osu-bar .sim-identity {display:none}
+}
+@media (max-width:340px){
+  .osu-bar .osu-icon {width:26px}
+  .sim-modes span,.os-universe .sim-modes button {padding-inline:5px}
+  .rf-bar .sim-identity {display:none}
 }

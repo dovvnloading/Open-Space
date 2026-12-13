@@ -1,9 +1,11 @@
+import { dedication } from "./dedication.js";
 import { badge, esc } from "./evidence-view.js";
 import { icon } from "./icons.js";
 
 // Short index labels retain the full catalog topic in each button's title.
 const topicLabels = new Map([
   ["The Sun, space weather and Earth's sky", "Sun, space weather & sky"],
+  ["Earth’s rivers, wetlands, sea ice and coastlines", "Earth & surface water"],
   ["Rivers and wetlands on Earth", "Rivers & wetlands"],
   ["The Moon and Mars", "Moon & Mars"],
   ["Asteroids and comets", "Asteroids & comets"],
@@ -19,7 +21,7 @@ const topicLabels = new Map([
 
 const dispositions = ["Measured", "Candidate", "Prediction", "Correction", "Null result", "Research record"];
 
-function topicName(topic) {
+export function topicName(topic) {
   return topicLabels.get(topic) || topic;
 }
 
@@ -27,7 +29,7 @@ export function archiveEntry(record, url, date) {
   const subject = topicName(record.topic);
   const summary = record.summary.trim();
   return `<a class="result-row index-entry" href="${esc(url)}">
-    <div class="index-meta">${badge(record.status)}<span class="index-subject" title="${esc(record.topic)}">${esc(subject)}</span></div>
+    <div class="index-meta">${badge(record.status)}<span class="index-subject" title="${esc(record.topic)}">${esc(subject)}</span>${dedication(record) ? `<span class="dedication-link">${icon("star")}${dedication(record)}</span>` : ""}</div>
     <div class="row-content"><h3>${esc(record.title)}</h3>${summary && summary !== record.title ? `<p>${esc(summary)}</p>` : ""}</div>
     ${date ? `<time class="index-date" datetime="${esc(record.updatedAt)}">Updated ${esc(date)}</time>` : ""}
     <span class="index-open" aria-hidden="true">${icon("arrow")}</span></a>`;
@@ -168,19 +170,19 @@ export function prepareArchiveIndex(records, onChoice) {
     const button = event.target.closest("button");
     if (button) onChoice("topic", button.dataset.topic);
   });
-  return (matchingText, found, filters) => {
+  return (matchingText, found, filters, allTopics) => {
     const matchingTopic = filters.topic
       ? matchingText.filter((r) => r.topic === filters.topic)
       : matchingText;
     const matchingStatus = filters.status
-      ? matchingText.filter((r) => r.status === filters.status)
-      : matchingText;
+      ? allTopics.filter((r) => r.status === filters.status)
+      : allTopics;
     const statusCounts = countBy(matchingTopic, "status");
     const topicCounts = countBy(matchingStatus, "topic");
     const included = new Set(found.map((r) => r.id));
     for (const dot of dots) dot.classList.toggle("is-filtered", !included.has(dot.dataset.record));
     countValue.textContent = found.length.toLocaleString("en-US");
-    countLabel.textContent = filters.status || filters.topic || filters.q ? "in view" : "records";
+    countLabel.textContent = filters.status || filters.topic || filters.group || filters.q ? "in view" : "records";
     for (const button of statusButtons) {
       const status = button.dataset.disposition;
       button.querySelector("b").textContent = statusCounts.get(status) || 0;
@@ -189,7 +191,7 @@ export function prepareArchiveIndex(records, onChoice) {
     for (const button of topicButtons) {
       const topic = button.dataset.topic;
       button.querySelector("b").textContent = topic ? topicCounts.get(topic) || 0 : matchingStatus.length;
-      button.setAttribute("aria-pressed", String(topic === filters.topic));
+      button.setAttribute("aria-pressed", String(!filters.group && topic === filters.topic));
     }
   };
 }

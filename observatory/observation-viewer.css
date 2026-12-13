@@ -24,7 +24,7 @@ observation-viewer[data-target="sun"] {
 observation-viewer.obs-ready {
   margin: 19px 0 11px;
   border: 1px solid #3d434d;
-  border-radius: 9px;
+  border-radius: 6px;
   background: #11151b;
   overflow: hidden;
 }
@@ -38,13 +38,13 @@ observation-viewer.obs-ready {
   flex-wrap: wrap;
   gap: 11px;
   padding: 14px 18px;
-  background: #1a1d23;
+  background: var(--panel);
   border-bottom: 1px solid #353940;
 }
 .dialog-padding .obs-head h3 {
   margin: 0;
   color: #f7f3ed;
-  font: 550 clamp(18px, 2vw, 24px)/1.18 var(--sans);
+  font: 400 clamp(27px, 2.3vw, 36px)/1.12 var(--display);
   letter-spacing: -.7px;
 }
 .obs-views {
@@ -66,8 +66,8 @@ observation-viewer.obs-ready {
 }
 .obs-views button[aria-pressed="true"] {
   color: #fff1e5;
-  background: #3c332d;
-  box-shadow: inset 0 0 0 1px #6e513c;
+  background:#ffffff19;
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 .obs-views button:hover,
 .obs-scrub button:hover {
@@ -176,12 +176,12 @@ observation-viewer.obs-ready {
 .obs-hollow { fill: #10151c; stroke: currentColor; stroke-width: 2px; }
 .obs-cross { stroke: #cad3db; stroke-dasharray: 3 4; stroke-opacity: .7; }
 .obs-halo { fill: currentColor; fill-opacity: .1; stroke: currentColor; stroke-opacity: .65; }
-.obs-selected { fill: currentColor; stroke: #12171d; stroke-width: 1.2px; }
+.obs-selected { filter:drop-shadow(0 0 3px currentColor);fill: currentColor; stroke: #12171d; stroke-width: 1.2px; }
 .obs-inspector {
   border: 1px solid #37414b;
   border-radius: 5px;
-  background: linear-gradient(100deg, #1c242d, #141a21);
-  padding: 10px 12px 7px;
+  background: var(--raised);
+  padding: 15px 16px 11px;
 }
 .obs-readout {
   display: flex;
@@ -193,7 +193,7 @@ observation-viewer.obs-ready {
 .obs-stamp {
   flex: 1 0 115px;
   color: #f4ede3;
-  font: 520 clamp(17px, 2vw, 22px)/1.2 var(--sans);
+  font: 400 clamp(23px,2.2vw,33px)/1.1 var(--display);
   letter-spacing: -.5px;
 }
 .obs-readout dl {
@@ -215,14 +215,14 @@ observation-viewer.obs-ready {
 }
 .obs-scrub {
   display: grid;
-  grid-template-columns: 29px 1fr 29px auto;
+  grid-template-columns: 34px 1fr 34px auto;
   align-items: center;
   gap: 9px;
   margin-top: 8px;
 }
 .obs-scrub button {
-  width: 29px;
-  height: 29px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
   border: 1px solid #3b444f;

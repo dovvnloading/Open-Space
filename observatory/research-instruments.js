@@ -1,3 +1,4 @@
+import { dedication } from "./dedication.js";
 import { badge, esc, moveObservationPage, observationTable, scienceFigure, sourceLink } from "./evidence-view.js";
 import { openImageDesk } from "./image-desk.js";
 import { icon } from "./icons.js";
@@ -27,7 +28,7 @@ function renderReport({ target, record, destination, catalog, figure, table, mea
   const position = destination.coordinates;
   const reportSources = sources([
     ...(target?.links || []), ...(record?.links || []), excerpt?.source,
-    table?.source, figure?.url && {url: figure.url, label: "Original figure"},
+    table?.source, figure?.url && {url: figure.url, label: figure.type === "field-chart" ? "Gaia reference positions" : "Original figure"},
     destination.image?.url && {url: destination.image.url, label: "Source image"},
     ...(measurements.flatMap(m => m.sources || [])), position?.source,
     report && {url: report.url, label: report.kind === "catalog" ? "Catalog entry" : "Research folder source"}, revision,
@@ -94,6 +95,7 @@ function addColumnControls(panel) {
 function inspectFigure(root, figure) {
   const dialog = document.createElement("dialog");
   dialog.className = "rfi-lightbox";
+  if (figure.type === "field-chart") dialog.classList.add("rfi-chart");
   dialog.setAttribute("aria-label", "Full-size source image");
   dialog.innerHTML = `<div class="rfi-light-tools"><button type="button" data-rfi-size aria-pressed="false">Actual pixels</button>
     <button type="button" data-rfi-close aria-label="Close full-size image">${icon("x")}</button></div>
@@ -121,7 +123,7 @@ export function mountResearchInstruments(host, { destination, record, target, pl
   const hasData = measurements.length || table?.rows?.length;
   const sections = [
     ...(hasData ? [["data", "Measurements", "pulse"]] : []),
-    ...(desk || figure || image ? [["images", id === "dwarf" ? "Radio images" : desk || image ? "Imagery" : "Figure", "focus"]] : []),
+    ...(desk || figure || image ? [["images", id === "dwarf" ? "Radio images" : desk || image ? "Imagery" : figure?.type === "field-chart" ? "Chart" : "Figure", "focus"]] : []),
     ["report", "Report", "book"],
   ];
   const prefix = "rfi-" + ++instrumentId;
@@ -135,6 +137,7 @@ export function mountResearchInstruments(host, { destination, record, target, pl
     aria-labelledby="${prefix}-${key}-tab" data-rfi-panel="${key}" hidden></div>`).join("");
   const metadata = [target?.instrument, target?.epoch].filter(Boolean).join(" · ") || record?.topic;
   root.innerHTML = `<h2 class="rfi-mobile-target">${esc(destination.name || target?.target || record?.title)}</h2>
+    ${dedication(record) ? `<a class="dedication-link" href="#scott-wesney">${icon("star")}${dedication(record)} ${icon("arrow")}</a>` : ""}
     <header class="rfi-meta">${record?.status ? badge(record.status) : ""}
     ${metadata ? `<span>${esc(metadata)}</span>` : ""}</header>
     <div class="rfi-tools" role="tablist" aria-label="Evidence views">${tabs}</div>${panels}`;
@@ -161,7 +164,7 @@ export function mountResearchInstruments(host, { destination, record, target, pl
       if (key === "report") panel.innerHTML = renderReport(context);
       if (key === "images") {
         if (desk) panel.append(openImageDesk(id, {[id]:plate}, {embedded:true}));
-        if (!desk && figure) panel.innerHTML = scienceFigure(figure, {inspect:true, label:target ? "Observation figure" : "Repository figure"});
+        if (!desk && figure) panel.innerHTML = scienceFigure(figure, {inspect:true, label:target ? "Observation figure" : figure.type === "field-chart" ? "Gaia reference field" : "Repository figure"});
         if (!desk && image && image.src !== figure?.src) panel.insertAdjacentHTML("afterbegin", scienceFigure(image, {inspect:true, label:"Source image"}));
       }
     }

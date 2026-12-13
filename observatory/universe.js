@@ -1,3 +1,4 @@
+import { simulatorIdentity, skyLayer } from "./simulator-ui.js";
 /* A deterministic, illustrative sky. The input seed and integer address define
    every galaxy, star and planet independently of the camera or frame rate. */
 const TAU = Math.PI * 2;
@@ -778,7 +779,7 @@ export function mountUniverse(container, { onClose, onResearch, locationSearch =
   modal.innerHTML = `
     <div class="osu-shell">
       <header class="osu-bar">
-        <div class="osu-brand"><span class="osu-logo">${icon("explore")}</span><span>Universe simulator</span></div>
+        ${simulatorIdentity("generated", Boolean(onResearch))}
         <nav class="osu-levels" aria-label="Simulation scale">
           <button type="button" data-level="sector">Sector</button><span>/</span>
           <button type="button" data-level="galaxy">Galaxy</button><span>/</span>
@@ -786,8 +787,7 @@ export function mountUniverse(container, { onClose, onResearch, locationSearch =
           <button type="button" data-level="world">World</button>
         </nav>
         <div class="osu-baractions">
-          ${onResearch ? '<button class="osu-atlas-toggle osu-research-switch" data-act="researchFlights" type="button">Research flights</button>' : ""}
-          <button class="osu-atlas-toggle" data-act="atlas" type="button" aria-expanded="false" aria-controls="osu-destination-atlas">${icon("layers")}<span>Atlas</span></button>
+          <button class="osu-atlas-toggle" data-act="atlas" type="button" aria-expanded="false" aria-controls="osu-destination-atlas">${icon("layers")}<span>Places</span></button>
           <button class="osu-icon" data-act="help" type="button" aria-expanded="false" aria-label="Navigation help" title="Navigation help">${icon("help")}</button>
           <button class="osu-icon" data-act="exit" type="button" aria-label="Close universe simulator" title="Back to observatory">${icon("close")}</button>
         </div>
@@ -808,8 +808,8 @@ export function mountUniverse(container, { onClose, onResearch, locationSearch =
           <button class="osu-icon" data-act="zoomOut" type="button" aria-label="Zoom out" title="Zoom out (−)">${icon("zoomOut")}</button>
           <button class="osu-icon" data-act="reset" type="button" aria-label="Reset camera" title="Reset camera (Home)">${icon("center")}</button>
         </div>
-        <aside class="osu-atlas" id="osu-destination-atlas" hidden aria-label="Destination atlas">
-          <div class="osu-atlas-head"><strong>Destination atlas</strong><button class="osu-icon" data-act="closeAtlas" type="button" aria-label="Close destination atlas">${icon("close")}</button></div>
+        <aside class="osu-atlas" id="osu-destination-atlas" hidden aria-label="Featured places">
+          <div class="osu-atlas-head"><strong>Featured places</strong><button class="osu-icon" data-act="closeAtlas" type="button" aria-label="Close featured places">${icon("close")}</button></div>
           <div class="osu-atlas-places">${atlasDestinations
             .map((d, i) => {
               const world = d.level === "world";
@@ -874,6 +874,7 @@ export function mountUniverse(container, { onClose, onResearch, locationSearch =
   ref("locationError").hidden = !!initial;
   let galaxy = level === "galaxy" ? makeGalaxy(galaxyId, !!ctx) : { config: galaxyProfile(galaxyId) },
     system = makeSystem(galaxyId, systemId);
+  const skyTexture = skyLayer(redraw, abort.signal);
   let backdrop = null,
     backdropId = -1;
   let photosphere = null,
@@ -1474,6 +1475,7 @@ export function mountUniverse(container, { onClose, onResearch, locationSearch =
     const bx = -28 + limit(panX * 0.025, -26, 26);
     const by = -28 + limit(panY * 0.025, -26, 26);
     ctx.drawImage(backdrop, bx, by, width + 56, height + 56);
+    skyTexture(ctx, width, height, level === "galaxy" ? 0.24 : 0.53);
     for (const [u, v, b, z] of sky) {
       const x = (((u * width + panX * z * 0.025) % width) + width) % width;
       const y = (((v * height + panY * z * 0.025) % height) + height) % height;

@@ -1,3 +1,5 @@
+import { groupFor, groupNames, mountAtlas } from "./atlas.js";
+import { dedication, linkStudy, renderDedication } from "./dedication.js";
 import { openImageDesk } from "./image-desk.js";
 import { archiveEntry, prepareArchiveIndex } from "./archive-view.js";
 import { hydrateIcons, icon } from "./icons.js";
@@ -17,20 +19,20 @@ let plates = {};
 let plateView = "context";
 const pageSize = 15;
 const searchIndex = new Map();
-let renderedArchiveHash;
+let atlas, renderedArchiveHash;
 let reflectArchiveFilters;
 let catalogFailed = false;
 let catalog,
   records = [],
   targets = [],
   slide = 0,
-  activeView = "deck";
+  activeView = "explore";
 let disposeUniverse,
   routeCounter = 0,
   dialogTrigger,
   lastEntryView,
   modalKey;
-const filters = { q: "", status: "", topic: "", sort: "recent", page: 1 };
+const filters = { group: "", q: "", status: "", topic: "", sort: "recent", page: 1 };
 
 function text(id, value) {
   document.getElementById(id).textContent = value;
@@ -44,63 +46,17 @@ function dateLabel(iso) {
     timeZone: "UTC",
   }).format(new Date(iso));
 }
-function starPlate() {
-  const canvas = $(".star-plate");
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  function draw() {
-    const { width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    let seed = 1807;
-    function rand() {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    }
-    const count = Math.max(100, (width * height) / 1390);
-    for (let i = 0; i < count; i++) {
-      const x = rand() * width,
-        y = rand() * height,
-        bright = rand();
-      const alpha = (0.23 + bright * 0.62) * (x < width * 0.4 ? 0.5 : 1);
-      context.fillStyle = `rgba(218,213,206,${alpha})`;
-      context.beginPath();
-      context.arc(x, y, 0.28 + bright * 0.82, 0, 2 * Math.PI);
-      context.fill();
-      if (bright > 0.979) {
-        context.fillStyle = `rgba(220,216,200,${alpha * 0.6})`;
-        context.fillRect(x - 2.7, y - 0.36, 5.4, 0.72);
-        context.fillRect(x - 0.36, y - 2.7, 0.72, 5.4);
-      }
-    }
-    context.strokeStyle = "#babcbd3c";
-    context.lineWidth = 0.65;
-    for (const [px, py] of [
-      [0.45, 0.17],
-      [0.5, 0.82],
-      [0.865, 0.81],
-      [0.94, 0.2],
-    ]) {
-      const x = width * px,
-        y = height * py;
-      context.beginPath();
-      context.moveTo(x - 4, y);
-      context.lineTo(x + 4, y);
-      context.moveTo(x, y - 4);
-      context.lineTo(x, y + 4);
-      context.stroke();
-    }
-  }
-  new ResizeObserver(draw).observe(canvas);
-}
 function showPlate(index) {
   if (!targets.length) return;
   slide = (index + targets.length) % targets.length;
+  $("#cards").innerHTML = targets
+    .filter((t) => t.id !== targets[slide].id)
+    .map(renderCard)
+    .join("");
   const target = targets[slide],
     plate = plates[target.id];
+  for (const [i, button] of $("#target-index").querySelectorAll("button").entries())
+    button.setAttribute("aria-pressed", String(i === slide));
   $(".hero").dataset.target = target.id;
   $("#hero-art").src = "./assets/" + plate.file;
   text("hero-metric-label", target.measurements[0].label);
@@ -147,33 +103,37 @@ function updatePlateView(target, plate) {
 function renderCard(target) {
   const p = plates[target.id];
   return `<a class="field-card" href="#target/${esc(target.id)}">
-    <div class="card-art" data-plate="${esc(target.id)}"><img src="./assets/${esc(p.file)}" alt="" width="1280" height="533"><span class="card-origin">${esc(p.kind)}</span><span class="card-type" style="--ch:${p.color}">${esc(p.field.toUpperCase())}</span></div>
-    <div class="card-copy"><div class="card-meta">${icon("antenna")}${esc(target.instrument)}</div><h3>${esc(target.title)}</h3><p>${esc(target.summary)}</p><div class="card-tail">${badge(target.status)}${icon("arrow")}</div></div></a>`;
+    <div class="card-art" data-plate="${esc(target.id)}"><img src="./assets/${esc(p.file)}" alt="" width="1280" height="533"><span class="card-origin">${esc(p.kind)}</span></div>
+    <div class="card-copy"><span class="card-type">${esc(p.field.toUpperCase())}</span><h3>${esc(target.title)}</h3><p>${esc(target.summary)}</p><div class="card-tail">${esc(target.instrument)}${badge(target.status)}${icon("arrow")}</div></div></a>`;
 }
 function newest(a, b) {
   return (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0) || a.title.localeCompare(b.title);
 }
-function resultRow(record, detail) {
+function recordHref(record) {
   const spotlight = targets.find((target) => target.recordId === record.id);
-  const url = spotlight ? "#target/" + spotlight.id : "#record/" + encodeURIComponent(record.id);
-  if (detail) return archiveEntry(record, url, dateLabel(record.updatedAt));
-  return `<a class="result-row" href="${esc(url)}"><span class="row-icon">${icon("book")}</span><div class="row-content"><small>${esc(record.topic)}</small><h3>${esc(record.title)}</h3></div>${badge(record.status)}<span class="row-date">${esc(dateLabel(record.updatedAt))}</span>${icon("right")}</a>`;
+  return spotlight ? "#target/" + spotlight.id : "#record/" + encodeURIComponent(record.id);
+}
+function matchingRecords(query) {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return records.filter((record) => words.every((word) => searchIndex.get(record.id).includes(word)));
 }
 function fillFilters(element, values) {
   for (const value of Array.from(new Set(values)).sort()) element.add(new Option(value, value));
 }
 function prepareCatalog() {
-  records = catalog.records;
+  records = [...catalog.records].sort(newest);
   targets = catalog.spotlights.filter((target) => Object.hasOwn(plates, target.id));
   for (const record of records) {
     const target = targets.find((item) => item.recordId === record.id);
     searchIndex.set(
       record.id,
       [
+        dedication(record),
         record.title,
         record.summary,
         record.status,
         record.topic,
+        groupNames.get(groupFor(record)),
         record.path,
         ...record.links.map((link) => link.label),
         target?.target,
@@ -185,16 +145,15 @@ function prepareCatalog() {
         .toLowerCase(),
     );
   }
+  linkStudy($("#scott-wesney"), catalog);
+  $("#target-index").innerHTML = targets
+    .map(
+      (target, i) =>
+        `<button type="button" data-index="${i}" aria-label="Show ${esc(plates[target.id].name)}" title="${esc(plates[target.id].name)}"><img alt="" src="./assets/${esc(plates[target.id].file)}"><span>${esc(plates[target.id].name)}</span></button>`,
+    )
+    .join("");
   showPlate(0);
-  $("#cards").innerHTML = targets
-    .filter((t) => t.id !== "mars")
-    .map(renderCard)
-    .join("");
-  $("#recent-list").innerHTML = [...records]
-    .sort(newest)
-    .slice(0, 4)
-    .map((r) => resultRow(r, false))
-    .join("");
+  atlas = mountAtlas({ records, href: recordHref, match: matchingRecords, navigate });
   fillFilters(
     $("#status-filter"),
     records.map((r) => r.status),
@@ -204,6 +163,7 @@ function prepareCatalog() {
     records.map((r) => r.topic),
   );
   reflectArchiveFilters = prepareArchiveIndex(records, (key, value) => {
+    if (key === "topic") filters.group = "";
     document.getElementById(key + "-filter").value = value;
     updateFilter();
   });
@@ -222,6 +182,7 @@ function archiveHash() {
 }
 function readFilters(search) {
   const params = new URLSearchParams(search);
+  filters.group = groupNames.has(params.get("group")) ? params.get("group") : "";
   filters.q = params.get("q") || "";
   for (const [key, id] of [
     ["status", "status-filter"],
@@ -238,15 +199,19 @@ function readFilters(search) {
   $("#sort").value = filters.sort;
 }
 function renderArchive() {
-  const words = filters.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const matchingText = words.length
-    ? records.filter(record => words.every(word => searchIndex.get(record.id).includes(word)))
-    : records;
+  const allTopics = matchingRecords(filters.q);
+  const matchingText = allTopics.filter((r) => !filters.group || groupFor(r) === filters.group);
+  $("#archive-group").hidden = !filters.group;
+  $("#archive-group").innerHTML = esc(groupNames.get(filters.group) || "") + icon("x");
   const found = matchingText
-    .filter(record => (!filters.status || record.status === filters.status) && (!filters.topic || record.topic === filters.topic))
+    .filter(
+      (record) =>
+        (!filters.status || record.status === filters.status) &&
+        (!filters.topic || record.topic === filters.topic),
+    )
     .sort(filters.sort === "title" ? (a, b) => a.title.localeCompare(b.title) : newest);
-  reflectArchiveFilters?.(matchingText, found, filters);
-  $("#clear-archive").hidden = !(filters.q || filters.status || filters.topic);
+  reflectArchiveFilters?.(matchingText, found, filters, allTopics);
+  $("#clear-archive").hidden = !(filters.group || filters.q || filters.status || filters.topic);
   const pages = Math.max(1, Math.ceil(found.length / pageSize));
   filters.page = Math.min(filters.page, pages);
   renderedArchiveHash = archiveHash();
@@ -260,7 +225,7 @@ function renderArchive() {
   $("#result-list").innerHTML = found.length
     ? found
         .slice(start, start + pageSize)
-        .map((r) => resultRow(r, true))
+        .map((r) => archiveEntry(r, recordHref(r), dateLabel(r.updatedAt)))
         .join("")
     : '<div class="empty">No investigations match these filters.<br><button type="button" id="reset-filters">Clear filters</button></div>';
   $("#pagination").innerHTML =
@@ -268,7 +233,8 @@ function renderArchive() {
       ? `<button class="pager" data-page="-1" ${filters.page === 1 ? "disabled" : ""}>Previous</button><span>Page ${filters.page} of ${pages}</span><button class="pager" data-page="1" ${filters.page === pages ? "disabled" : ""}>Next</button>`
       : "";
 }
-function updateFilter() {
+function updateFilter(event) {
+  if (event?.target.id === "topic-filter") filters.group = "";
   filters.q = $("#query").value;
   filters.status = $("#status-filter").value;
   filters.topic = $("#topic-filter").value;
@@ -276,39 +242,93 @@ function updateFilter() {
   filters.page = 1;
   history.replaceState(history.state, "", archiveHash());
   renderArchive();
+  const layout = $(".archive-layout");
+  if (layout.getBoundingClientRect().top < $(".masthead").getBoundingClientRect().bottom)
+    layout.scrollIntoView({ block: "start" });
 }
 function showView(view) {
   activeView = view;
+  $("#explore").hidden = view !== "explore";
   $("#deck").hidden = view !== "deck";
   $("#archive").hidden = view !== "archive";
+  $("#scott-wesney").hidden = view !== "scott-wesney";
   for (const a of document.querySelectorAll("[data-nav]")) {
     if (a.dataset.nav === view) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
   document.title =
-    (view === "archive" ? "Research archive" : "Observation deck") + " · Open Space Observatory";
+    (view === "explore"
+      ? "Research atlas"
+      : view === "archive"
+        ? "Research archive"
+        : view === "scott-wesney"
+          ? "In memory of Scott Wesney"
+          : "Observation deck") + " · Open Space Observatory";
 }
 function closeOverlay() {
   if (history.state?.fromDeckSite) history.back();
-  else location.hash = activeView === "archive" ? archiveHash() : "#deck";
+  else navigate(activeView === "archive" ? archiveHash() : "#" + activeView, true);
+}
+
+function readerSteps() {
+  const parent = history.state?.previous;
+  const selector =
+    parent === "explore" ? "#atlas-list article a" : parent === "archive" ? "#result-list .result-row" : null;
+  const links = selector ? [...document.querySelectorAll(selector)] : [];
+  const i = links.findIndex((a) => a.hash === location.hash);
+  const browse = i >= 0 && links.length > 1;
+  $("#reader-steps").hidden = !browse;
+  $("#reader-label").hidden = browse;
+  if (!browse) return;
+  text("reader-position", i + 1 + " / " + links.length);
+  for (const b of $("#reader-steps").querySelectorAll("button")) {
+    const next = links[i + Number(b.dataset.move)];
+    b.disabled = !next;
+    b.onclick = () => {
+      if (!next) return;
+      history.replaceState(history.state, "", next.hash);
+      dialogTrigger = next;
+      route();
+      if (!b.disabled) b.focus({ preventScroll: true });
+    };
+  }
 }
 function renderDossier(key, target, record) {
   const panel = $("#dossier");
   const body = $("#dossier-body");
-  if (panel.open && modalKey === key) return;
+  if (panel.open && modalKey === key) {
+    document.title = $("#dossier-title").textContent + " · Open Space Observatory";
+    return;
+  }
   modalKey = key;
+  readerSteps();
   const imageId = key.startsWith("plate/") ? key.slice(6) : "";
   const isImage = Object.hasOwn(plates, imageId);
+  atlas?.reader(target?.recordId || record?.id);
+  const previous = history.state?.previous || activeView;
+  $(".close-dialog span").textContent =
+    {
+      explore: "Atlas",
+      deck: "Observations",
+      archive: "Archive",
+      "scott-wesney": "For Scott",
+      plate: "Images",
+      target: "Investigation",
+      record: "Investigation",
+      universe: "Universe",
+    }[previous] || "Back";
   panel.classList.toggle("image-reader", isImage);
   text(
     "reader-label",
-    isImage ? "Image collection" : key === "credits"
-      ? "Observatory credits"
-      : key === "audit"
-        ? "Archive checks"
-        : target
-          ? "Featured investigation"
-          : "Archive record",
+    isImage
+      ? "Image collection"
+      : key === "credits"
+        ? "Observatory credits"
+        : key === "audit"
+          ? "Archive checks"
+          : target
+            ? "Featured investigation"
+            : "Archive record",
   );
   if (isImage) body.replaceChildren(openImageDesk(imageId, plates));
   else if (key === "credits") body.innerHTML = renderCredits(plates, catalog);
@@ -329,7 +349,7 @@ function renderDossier(key, target, record) {
   } else {
     const heading = $("#dossier-title");
     heading.tabIndex = -1;
-    heading.focus({preventScroll:true});
+    heading.focus({ preventScroll: true });
   }
   panel.scrollTop = 0;
   document.title = $("#dossier-title").textContent + " · Open Space Observatory";
@@ -338,7 +358,7 @@ async function route() {
   const generation = ++routeCounter;
   let restoreFocus;
   let [path, search] = location.hash.slice(1).split("?");
-  if (!path || path === "main") path = "deck";
+  if (!path || path === "main") path = "explore";
   if (disposeUniverse && path !== "universe") {
     disposeUniverse();
     disposeUniverse = null;
@@ -347,10 +367,11 @@ async function route() {
   if (
     !catalog &&
     !catalogFailed &&
-    ["universe", "archive", "target", "record", "plate", "audit", "credits"].includes(kind)
+    ["explore", "universe", "archive", "target", "record", "plate", "audit", "credits"].includes(kind)
   )
     return;
-  if (!["target", "record", "plate", "credits", "audit"].includes(kind) && $("#dossier").open) {
+  // Stack a flight over its report to preserve the plot cursor and reading position.
+  if (!["target", "record", "plate", "credits", "audit", "universe"].includes(kind) && $("#dossier").open) {
     $("#dossier").close();
     $("#dossier-body").replaceChildren();
     modalKey = null;
@@ -374,13 +395,22 @@ async function route() {
       }
       disposeUniverse = research
         ? module.mountResearchFlight($("#universe-host"), {
-            catalog, plates, requested: params.get("target"),
+            catalog,
+            plates,
+            requested: params.get("target"),
             onClose: closeOverlay,
-            onGenerated: researchTarget => changeMode(history.state?.generatedHash || "#universe?view=galaxy&at=G001-S00229", { researchTarget }),
+            onGenerated: (researchTarget) =>
+              changeMode(history.state?.generatedHash || "#universe?view=galaxy&at=G001-S00229", {
+                researchTarget,
+              }),
           })
         : module.mountUniverse($("#universe-host"), {
-            locationSearch: search, onClose: closeOverlay,
-            onResearch: generatedHash => changeMode("#universe?target=" + encodeURIComponent(history.state?.researchTarget || "mars"), { generatedHash }),
+            locationSearch: search,
+            onClose: closeOverlay,
+            onResearch: (generatedHash) =>
+              changeMode("#universe?target=" + encodeURIComponent(history.state?.researchTarget || "mars"), {
+                generatedHash,
+              }),
           });
     } catch (error) {
       showNotice("The universe simulator could not open.", error);
@@ -395,14 +425,20 @@ async function route() {
     renderDossier(path, target, record);
     return;
   }
-  const view = kind === "archive" ? "archive" : "deck";
+  const view = ["archive", "deck", "scott-wesney"].includes(kind) ? kind : "explore";
   showView(view);
+  if (view === "explore") atlas?.show(search);
   if (view === "archive") {
     readFilters(search);
     if (renderedArchiveHash !== archiveHash()) renderArchive();
   }
-  if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
-  if (lastEntryView !== view) window.scrollTo(0, 0);
+  if (lastEntryView !== view) {
+    window.scrollTo(0, history.state?.offset || 0);
+    if (lastEntryView) $("#main").focus({ preventScroll: true });
+  } else if (restoreFocus?.isConnected) {
+    restoreFocus.focus({ preventScroll: true });
+    if (restoreFocus.closest(".atlas-entry,.index-entry")) restoreFocus.scrollIntoView({ block: "nearest" });
+  } else if (restoreFocus) $("#main").focus({ preventScroll: true });
   lastEntryView = view;
 }
 function showNotice(message, error) {
@@ -417,17 +453,53 @@ function showNotice(message, error) {
   console.error(message, error);
 }
 hydrateIcons();
-showView("deck");
-starPlate();
+renderDedication($("#scott-wesney"));
+const initial = location.hash.slice(1).split(/[/?]/)[0];
+showView(["archive", "deck", "scott-wesney"].includes(initial) ? initial : "explore");
+function navigate(hash, replace = false) {
+  if (!replace && location.hash === hash) return;
+  const previous = location.hash.slice(1).split(/[/?]/)[0] || "explore";
+  if (replace) history.replaceState(null, "", hash);
+  else {
+    history.replaceState({ ...history.state, offset: window.scrollY }, "");
+    history.pushState({ fromDeckSite: true, previous }, "", hash);
+  }
+  route();
+}
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key !== "/" ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.metaKey ||
+    disposeUniverse ||
+    document.querySelector("dialog[open]") ||
+    event.target.closest("input,textarea,select,[contenteditable]")
+  )
+    return;
+  event.preventDefault();
+  if (!["archive", "explore"].includes(activeView)) navigate("#explore");
+  $(activeView === "archive" ? "#query" : "#atlas-search").focus();
+});
+
 $(".plate-controls").addEventListener("click", (event) => {
   const button = event.target.closest("[data-plate-view]");
   if (!button || !targets.length) return;
   plateView = button.dataset.plateView;
   updatePlateView(targets[slide], plates[targets[slide].id]);
 });
+$("#target-index").onclick = (event) => {
+  const button = event.target.closest("[data-index]");
+  if (button) showPlate(Number(button.dataset.index));
+};
 $("#previous").onclick = () => showPlate(slide - 1);
 $("#next").onclick = () => showPlate(slide + 1);
+$("#archive-group").onclick = () => {
+  filters.group = "";
+  updateFilter();
+};
 $("#clear-archive").onclick = () => {
+  filters.group = "";
   $("#query").value = "";
   $("#status-filter").value = "";
   $("#topic-filter").value = "";
@@ -446,11 +518,10 @@ $("#pagination").addEventListener("click", (e) => {
   const nextPage = filters.page + Number(button.dataset.page);
   const params = new URLSearchParams(archiveHash().split("?")[1]);
   params.set("page", nextPage);
-  history.pushState({ fromDeckSite: true }, "", "#archive?" + params);
-  route();
+  navigate("#archive?" + params);
   $("#results-count").setAttribute("tabindex", "-1");
   $("#results-count").focus({ preventScroll: true });
-  $(".archive-toolbar").scrollIntoView({ block: "start" });
+  $(".archive-layout").scrollIntoView({ block: "start" });
 });
 $("#result-list").addEventListener("click", (e) => {
   if (e.target.id === "reset-filters") {
@@ -480,17 +551,20 @@ document.addEventListener("click", (e) => {
     return;
   }
   e.preventDefault();
-  if (location.hash === hash) return;
-  if (/^#(?:target\/|record\/|plate\/|audit$|credits$|universe$)/.test(hash)) a.focus({ preventScroll: true });
+  if (/^#(?:target\/|record\/|plate\/|audit$|credits$|universe(?:\?|$))/.test(hash))
+    a.focus({ preventScroll: true });
   if (hash.startsWith("#plate/") && location.hash.startsWith("#plate/")) {
     history.replaceState(history.state, "", hash);
     route();
     const current = document.querySelector(".desk-plates [aria-current]");
-    if (current) current.focus({preventScroll:true});
+    if (current) current.focus({ preventScroll: true });
     return;
   }
-  history.pushState({ fromDeckSite: true }, "", hash);
-  route();
+  navigate(hash);
+  if (a.closest(".mast-inner") && !hash.startsWith("#universe")) {
+    window.scrollTo(0, 0);
+    if (hash === "#explore") $("#atlas-list").scrollTop = 0;
+  }
 });
 window.addEventListener("hashchange", route);
 async function start() {
@@ -513,14 +587,3 @@ async function start() {
   }
 }
 start();
-
-import("./universe.js")
-  .then(({ drawUniversePreview, universeSize }) => {
-    drawUniversePreview($("#universe-preview"));
-    const total = (universeSize.galaxies * universeSize.systemsPerGalaxy).toLocaleString("en-US");
-    text(
-      "sim-scale",
-      `Fly to a research target and open its observations in flight. The generated universe also holds ${total} model star systems.`,
-    );
-  })
-  .catch((error) => console.warn("Universe preview unavailable", error));
