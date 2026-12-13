@@ -4,7 +4,7 @@ The [public observatory](https://dovvnloading.github.io/Open-Space/) pairs an ev
 
 ## In memory of Scott Wesney
 
-[For Scott](https://dovvnloading.github.io/Open-Space/#scott-wesney) follows the [star and quasar](../results/star-quasar-alignments/README.md) that may almost align in June 2109. The [printable chart](assets/scott-wesney.svg) shows the study's 197 Gaia reference sources at J2016.0. Search for Scott Wesney in the research archive or the flight destination list to open the same investigation.
+[For Scott](https://dovvnloading.github.io/Open-Space/#scott-wesney) follows the [star and quasar](../results/star-quasar-alignments/README.md) that may almost align in June 2109. The [printable chart](assets/scott-wesney.svg) marks 197 Gaia positions at J2016.0 on a Pan-STARRS1 mosaic. Select the circular close-up above Scott’s name to inspect the two objects. Switch to **Full field** for the surrounding sky. Drag or use the arrow keys to pan and use the plus and minus controls to zoom. Search for Scott Wesney in the research archive or the flight destination list to open the same investigation.
 
 The motion plot follows the tangent plane in [forecast.py](../results/star-quasar-alignments/forecast.py) using [Gaia DR3 astrometry](../results/star-quasar-alignments/gaia-2109.csv) and a fixed quasar. The slider evaluates the linear sky motion in whole Julian years at the Solar System barycenter. The geocentric June forecast in the text includes annual parallax. See [image credits](assets/CREDITS.md) for chart construction and regeneration.
 

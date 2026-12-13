@@ -1,4 +1,4 @@
-/* An illustrated pair of lights, independent of the angular plot below. */
+/* Survey field and a 16-arcsecond crop from the same mosaic. */
 .dedication-strip,
 .remembrance {
   position: relative;
@@ -13,7 +13,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--sky) center/cover;
 }
 .dedication-strip {
   display: block;
@@ -22,7 +21,7 @@
 .dedication-strip::before {
   background:
     linear-gradient(90deg, #0a1019 1%, #0a101977 26%, transparent 50%, #0a101944 66%, #0a1019f5 99%),
-    var(--sky) 50% 49% / cover;
+    url("./assets/scott-sky.webp") 50% 49% / cover;
   transition: transform 1.2s;
 }
 .dedication-strip:hover::before {
@@ -97,10 +96,11 @@ a.dedication-link:hover {
   padding: 4vh var(--gutter) 9vh;
 }
 .remembrance::before {
+  inset: -54% 0 -4%;
   background:
-    linear-gradient(0deg, var(--bg) 0%, #060a12ba 26%, transparent 71%, #0c112040),
-    radial-gradient(ellipse at 50% 60%, #070a11ac, transparent 55%),
-    var(--sky) center 76% / cover;
+    linear-gradient(0deg, var(--bg) 4%, #060a12ba 24%, #060a1245 49%, #0c11207a),
+    radial-gradient(ellipse at 50% 76%, #070a11de, transparent 38%),
+    url("./assets/scott-sky.webp") center 50% / cover;
 }
 .remembrance p {
   position: relative;
@@ -133,23 +133,41 @@ a.dedication-link:hover {
 .ornament::after {
   transform: scaleX(-1);
 }
-.lights {
+.lens {
   position: relative;
-  width: 1px;
-  height: 1px;
-  color: #ffc388;
+  flex: none;
+  width: clamp(144px, 23svh, 244px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #e8c78aa3;
+  padding: 0;
+  background: #070d17 url("./assets/scott-pair.png") center/cover;
+  box-shadow: 0 0 0 6px #0b1423aa, 0 0 0 7px #e1bc815c, 0 0 42px #000c;
 }
-.dedication-strip .lights {
+.lens::before, .lens::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 10%;
+  top: -5%;
+  background: var(--gold);
+  left: 50%;
+}
+.lens::after {top: 95%}
+.remembrance .lens {
+  margin: 12px auto clamp(30px, 5svh, 72px);
+  cursor: zoom-in;
+  transition: transform .4s;
+}
+.remembrance .lens:hover {transform: scale(1.05)}
+.dedication-strip .lens {
   position: absolute;
   left: 50%;
   top: 50%;
-  font-size: clamp(10px, 1.15vw, 20px);
+  transform: translate(-50%, -50%);
+  width: clamp(90px, 8.8vw, 162px);
 }
-.remembrance .lights {
-  margin: clamp(106px, 15vh, 178px) auto clamp(112px, 16vh, 184px);
-  font-size: clamp(15px, 1.45vw, 23px);
-}
-.lights i,
+.keepsake .btn.primary {margin: 9px 12px 18px 0}
 .moving-star,
 .fixed-quasar {
   position: absolute;
@@ -163,46 +181,6 @@ a.dedication-link:hover {
     0 0 0.15em 0.1em white,
     0 0 0.5em 0.16em currentColor,
     0 0 1em 0.35em currentColor;
-}
-.lights i:first-child {
-  left: -3.2em;
-  top: 1.25em;
-}
-.lights i + i {
-  left: 4.5em;
-  top: -1.95em;
-  color: #9dcaff;
-  font-size: 0.71em;
-}
-.lights i::before,
-.lights i::after {
-  position: absolute;
-  content: "";
-  width: 11em;
-  height: 11em;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(8deg);
-  pointer-events: none;
-}
-.lights i::before {
-  transform: translate(-50%, -50%) scale(2);
-  opacity: 0.65;
-  background:
-    radial-gradient(closest-side, white 2%, currentColor 4%, transparent 15%),
-    radial-gradient(
-      closest-side,
-      currentColor 1%,
-      color-mix(in srgb, currentColor 20%, transparent) 25%,
-      transparent 79%
-    );
-}
-.lights i::after {
-  background:
-    radial-gradient(ellipse 50% 0.46% at center, white 1%, currentColor 13%, transparent),
-    radial-gradient(ellipse 0.46% 50% at center, white 1%, currentColor 13%, transparent),
-    radial-gradient(ellipse 32% 1.6% at center, white 1%, transparent),
-    radial-gradient(ellipse 1.6% 32% at center, white 1%, transparent);
 }
 .alignment {
   display: grid;
@@ -352,9 +330,9 @@ a.dedication-link:hover {
     padding-block: 23px;
     min-height: 135px;
   }
-  .dedication-strip .lights {
-    left: 70%;
-    font-size: clamp(7px, 2.3vw, 10px);
+  .dedication-strip .lens {
+    left: 71%;
+    width: clamp(54px, 16vw, 82px);
   }
   .tribute-title strong {
     font-size: clamp(35px, 8.4vw, 44px);
@@ -378,7 +356,7 @@ a.dedication-link:hover {
     font-size: clamp(53px, 16.6vw, 97px);
   }
   .remembrance::before {
-    background-position: 43% center;
+    background-position: center center;
   }
   .chart-head output {
     font-size: 12px;
@@ -413,13 +391,14 @@ a.dedication-link:hover {
   height: auto;
   box-shadow: 0 24px 75px #0008;
 }
-.keepsake .btn {
+.keepsake .btn.secondary {
   margin: 9px 20px 18px 0;
   color: var(--gold);
   border-color: #f3d3a466;
 }
 .keepsake .text-link {
   min-height: 40px;
+  margin-right: 18px;
 }
 @media (max-width: 740px) {
   .keepsake {
@@ -430,4 +409,65 @@ a.dedication-link:hover {
     max-width: 400px;
     margin: auto;
   }
+}
+
+body:has(.sky-view[open]) {overflow: hidden}
+.sky-view {
+  background: #090f18;
+  color: var(--text);
+  width: min(96vw, max(388px, 96dvh - 260px), 1140px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  border: 1px solid #99866988;
+  border-radius: 8px;
+  overscroll-behavior: contain;
+}
+.sky-view::backdrop { background: #020509ec; }
+.sky-view header, .sky-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 14px;
+}
+.sky-view h2 {font: 30px/1 var(--display); color: #fff6e8}
+.sky-view button {
+  border: 1px solid #ffffff40;
+  background: #101927;
+  border-radius: 5px;
+  min-width: 38px;
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+.sky-view button:not(:disabled):hover {color: var(--gold);border-color: currentColor}
+.sky-view button:disabled {opacity: .42}
+.sky-tools button:nth-child(-n+2) {flex:1; font-size: 14px}
+.sky-view p, .sky-view a {margin: 0 16px 6px; font-size: 13px;line-height: 1.45;color: var(--muted)}
+.sky-view a {margin-bottom: 15px; color: var(--gold)}
+.sky-window {position: relative; overflow:hidden; background:#040912; aspect-ratio:1; isolation:isolate}
+.sky-window canvas {width:100%; height:100%; display: block; touch-action:none; cursor:grab}
+.sky-window canvas:active {cursor:grabbing}
+.sky-window canvas:focus-visible {outline-offset:-3px}
+.sky-window span {
+  position: absolute;
+  font: 12px/1.4 var(--mono);
+  pointer-events:none;
+  text-align: center;
+  color:#fff6e8;
+  text-shadow:0 1px 4px #000, 0 1px 2px #000;
+}
+.sky-marker, .sky-label {
+  transform: translate(-50%, -50%);
+  min-width: 24px;
+}
+.sky-marker {border: 1px solid var(--gold); border-radius: 50%;aspect-ratio:1}
+.sky-label, .sky-direction {background: #050b14ad; padding: 4px 6px; border-radius: 2px}
+.sky-scale {bottom: 16px; right: 16px; border-bottom:1px solid; padding-bottom:3px}
+.sky-direction {bottom: 12px; left: 12px}
+.sky-error {inset:45% 0 auto}
+@media(max-width:375px) {
+  .dedication-strip .lens {display:none}
 }

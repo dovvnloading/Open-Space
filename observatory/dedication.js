@@ -1,3 +1,4 @@
+import { attachPhotograph } from "./field-viewer.js";
 import { icon } from "./icons.js";
 
 const study = "results/star-quasar-alignments/README.md";
@@ -5,10 +6,10 @@ const study = "results/star-quasar-alignments/README.md";
 export function fieldChart(record) {
   return {
     src: "assets/gaia-field.svg",
-    alt: "Gaia field around the 2109 pair, with north up and east left.",
+    alt: "Pan-STARRS1 photograph of the field around the pair with Gaia reference rings.",
     caption:
-      "The central ring marks the star and the quasar at J2016.0. Dotted circles mark 2, 4 and 6 arcminutes. Symbol sizes and colors are illustrative.",
-    credit: "Gaia DR3 · Open Space",
+      "The gold circle marks the pair. Small rings show Gaia positions at J2016.0. North is up and east is left. The photograph combines i, r and g exposures from several years.",
+    credit: "Pan-STARRS1 Surveys · STScI · Gaia DR3",
     url: new URL("plate-reference.csv", record.url).href,
     type: "field-chart",
   };
@@ -97,7 +98,7 @@ export function linkStudy(section, catalog) {
 export function renderDedication(section) {
   section.innerHTML = `
     <header class="remembrance">
-      <div class="lights" aria-hidden="true"><i></i><i></i></div>
+      <button type="button" class="lens" data-photo="pair" aria-haspopup="dialog" aria-label="Inspect the star and quasar in the survey photograph"></button>
       <p>In memory of my brother</p>
       <h1 id="dedication-name">Scott Wesney</h1>
       <div class="ornament" aria-hidden="true">${icon("star")}</div>
@@ -126,16 +127,19 @@ export function renderDedication(section) {
     </article>
     <section class="shell keepsake" aria-labelledby="sky-title">
       <a href="./assets/scott-wesney.svg" target="_blank" rel="noopener" aria-label="Open Scott Wesney’s full-size chart">
-        <img width="1440" height="1920" src="./assets/scott-wesney.svg" loading="lazy" alt="Scott Wesney’s dedication above a circular chart of the Gaia field">
+        <img width="1440" height="1920" src="./assets/scott-wesney.svg" loading="lazy" alt="Scott Wesney’s chart with the sky photographed by Pan-STARRS1 and an enlarged view of the two lights">
       </a>
       <div class="story">
-        <div class="eyebrow">Gaia DR3 · J2016.0</div>
+        <div class="eyebrow">Pan-STARRS1 · Gaia DR3</div>
         <h2 id="sky-title">The sky around the pair</h2>
-        <p>This chart is for Scott. It places each of the 197 sources in the study’s reference field at its catalog position. At the very center, inside the small gold ring, are the two lights.</p>
-        <p>North is up and east is left. The dotted circles mark distances of 2, 4 and 6 arcminutes from the quasar. Colors and sizes are illustrative.</p>
+        <p>This is the sky around the two lights, photographed by Pan-STARRS1. The detail above Scott’s name and at the foot of his chart shows the blue quasar on the left and the warmer star on the right.</p>
+        <p>The small rings mark 197 Gaia positions at J2016.0. The dotted circles are 2, 4 and 6 arcminutes from the quasar. North is up and east is left.</p>
+        <button class="btn primary" data-photo="field" aria-haspopup="dialog">Explore photograph ${icon("focus")}</button>
         <a class="btn secondary" href="./assets/scott-wesney.svg" download="Scott-Wesney.svg">Download the star chart ${icon("download")}</a>
-        <a class="text-link" data-study="positions" hidden target="_blank" rel="noopener">Reference positions ${icon("external")}</a>
+        <a class="text-link" data-study="positions" hidden target="_blank" rel="noopener">Gaia positions ${icon("external")}</a>
+        <a class="text-link" href="./assets/scott-field.json" target="_blank" rel="noopener">Survey files ${icon("external")}</a>
       </div>
     </section>`;
   connectChart(section);
+  attachPhotograph(section);
 }

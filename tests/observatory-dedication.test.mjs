@@ -68,3 +68,25 @@ test("both field renderings preserve all reference sources, north up and east le
     assert.equal(Math.hypot(...sources.get("2124576942438079872")), 0);
   }
 });
+
+test("the charts embed the full survey mosaic and the same close-up used on the page", () => {
+  const asset = (name) => readFileSync(new URL("../observatory/assets/" + name, import.meta.url));
+  const field = asset("scott-field.jpg").toString("base64");
+  const detail = asset("scott-pair.png").toString("base64");
+  for (const file of ["gaia-field.svg", "scott-wesney.svg"]) {
+    const svg = asset(file).toString();
+    assert.ok(svg.includes('href="data:image/jpeg;base64,' + field + '"'));
+    if (file === "scott-wesney.svg") assert.ok(svg.includes('href="data:image/png;base64,' + detail + '"'));
+  }
+  const receipts = JSON.parse(asset("scott-field.json"));
+  for (const tile of ["049", "059"]) {
+    for (const band of "gri") {
+      const input = receipts[tile + "-" + band];
+      const url = new URL(input.url);
+      assert.equal(Number(url.searchParams.get("ra")), background.ra);
+      assert.equal(Number(url.searchParams.get("dec")), background.dec);
+      assert.ok(url.searchParams.get("red").endsWith("2335." + tile + ".stk." + band + ".unconv.fits"));
+      assert.match(input.pixels_sha256, /^[a-f0-9]{64}$/);
+    }
+  }
+});

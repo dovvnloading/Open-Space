@@ -1,4 +1,5 @@
 """Draw the dedication's two vector charts. Run with fonttools[woff] installed."""
+import base64
 import csv
 import math
 from pathlib import Path
@@ -34,6 +35,12 @@ def lettering(text, baseline, size, face="instrument-serif", tracking=0):
             + "".join(paths) + "</g>")
 
 
+def photo(filename):
+    mime = 'png' if filename.endswith('.png') else 'jpeg'
+    payload = base64.b64encode((ASSETS / filename).read_bytes()).decode('ascii')
+    return f"data:image/{mime};base64,{payload}"
+
+
 def plate():
     """Gnomonic projection about the quasar. North up, east left, 80 units per arcminute."""
     with SOURCES.open(encoding="utf8", newline="") as handle:
@@ -49,65 +56,76 @@ def plate():
         x = -scale * math.cos(dec) * math.sin(da) / z
         y = -scale * (math.cos(dec0) * math.sin(dec) - math.sin(dec0) * math.cos(dec) * math.cos(da)) / z
         assert math.hypot(x, y) < 500
-        r = 1.7 + (19 - float(row["phot_g_mean_mag"])) ** 1.32 * 0.36
-        color = PAPER if float(row["bp_rp"] or 1) > 0.85 else "#b5d9ff"
+        radius = 3.8 + max(0, 18 - float(row["phot_g_mean_mag"])) * 0.87
         if identifier in (STAR, QUASAR):
-            r, color = 2.4, GOLD if identifier == STAR else "#b5d9ff"
-        flare = ""
-        if r > 3.7:
-            flare = f'<use href="#flare" transform="scale({r:.3f})"/>'
-        stars.append(f'<g id="gaia-{identifier}" transform="translate({x:.3f} {y:.3f})" fill="{color}">'
-                     f'{flare}<circle r="{r:.3f}"/></g>')
+            radius = 2.3
+        stars.append(f'<g id="gaia-{identifier}" transform="translate({x:.3f} {y:.3f})">'
+                     f'<circle r="{radius:.2f}"/></g>')
     ticks = []
     for degree in range(360):
-        tip = 535 if degree % 30 == 0 else 525 if degree % 5 == 0 else 516
+        tip = 534 if degree % 30 == 0 else 525 if degree % 5 == 0 else 516
         ticks.append(f'<path transform="rotate({degree})" d="M0 -509V-{tip}"/>')
     return f"""<defs>
-    <radialGradient id="ink"><stop stop-color="#20334d"/><stop offset="1" stop-color="#080f1b"/></radialGradient>
-    <radialGradient id="bloom"><stop stop-color="#ffdeae" stop-opacity=".63"/><stop offset=".35" stop-color="#ffdda4" stop-opacity=".12"/><stop offset="1" stop-color="#ffc790" stop-opacity="0"/></radialGradient>
-    <g id="flare"><circle r="6" fill="url(#bloom)"/><path d="M0 -4L.2 -.2 4 0 .2 .2 0 4 -.2 .2 -4 0 -.2 -.2Z"/></g>
+      <clipPath id="aperture"><circle r="500"/></clipPath>
+      <radialGradient id="bezel"><stop offset=".9" stop-color="#162435"/><stop offset="1" stop-color="#080e18"/></radialGradient>
     </defs>
-    <circle r="547" fill="url(#ink)" stroke="#977855"/>
+    <circle r="548" fill="url(#bezel)" stroke="#977855"/>
+    <image x="-500" y="-500" width="1000" height="1000" clip-path="url(#aperture)" href="{photo('scott-field.jpg')}"/>
     <g fill="none" stroke="{GOLD}">
-      <circle r="540"/><circle r="500" stroke-opacity=".5"/>
-      <g stroke-opacity=".72">{''.join(ticks)}</g>
-      <g stroke-opacity=".2" stroke-dasharray="3 7">
+      <circle r="540"/><circle r="500" stroke-opacity=".6"/>
+      <g stroke-opacity=".76">{''.join(ticks)}</g>
+      <g stroke-opacity=".42" stroke-dasharray="2 6" stroke-width=".9">
         <circle r="160"/><circle r="320"/><circle r="480"/>
-        <path d="M0 -500V500M-500 0H500M-354 -354L354 354M-354 354L354 -354"/>
       </g>
-      <circle r="21" fill="url(#bloom)"/><path d="M0 -35V-17M0 35V17M-35 0H-17M35 0H17"/>
+      <g stroke-opacity=".38" stroke-width=".62">
+        {chr(10).join(stars)}
+      </g>
+      <circle r="17" stroke-width="1.4"/>
+      <path d="M0 -32V-13M0 32V13M-32 0H-13M32 0H13"/>
     </g>
     <g font-family="Georgia,serif" font-size="26" text-anchor="middle" fill="{GOLD}">
-      <text y="-568">N</text><text y="586">S</text><text x="-576" y="9">E</text><text x="576" y="9">W</text>
-    </g>
-    {chr(10).join(stars)}"""
+      <text y="-564">N</text><text y="583">S</text><text x="-574" y="9">E</text><text x="574" y="9">W</text>
+    </g>"""
 
 
 def render():
     field = plate()
     title = "<title>Scott Wesney · A star and a quasar</title>"
-    desc = ("<desc>Gaia DR3 reference field at J2016.0. North up, east left. The central reticle "
-            "marks the foreground star and background quasar. Dotted circles at 2, 4 and 6 arcminutes.</desc>")
-    chart = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="-600 -600 1200 1200" width="1200" height="1200">
+    desc = ("<desc>Pan-STARRS1 i, r, g survey mosaic with 197 Gaia DR3 positions at J2016.0. "
+            "North up, east left. Rings at 2, 4 and 6 arcminutes. The central circle marks the pair.</desc>")
+    chart = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="-600 -600 1200 1200" width="3600" height="3600">
     {title}{desc}
     {field}
 </svg>
 """
-    poster = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920" width="1440" height="1920">
+    poster = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1920" width="4320" height="5760">
     {title}{desc}
     <rect width="1440" height="1920" fill="#080e18"/>
     <g fill="none" stroke="#ab8a60"><rect x="40" y="40" width="1360" height="1840"/>
       <rect x="49" y="49" width="1342" height="1822" stroke-opacity=".46"/>
-      <path d="M573 116H678M762 116H867M573 1748H867"/>
+      <path d="M573 100H678M762 100H867M500 1740H940"/>
     </g>
     <g fill="{GOLD}">
-      <path d="M720 88Q722 114 745 116Q722 118 720 144Q718 118 695 116Q718 114 720 88Z"/>
-      {lettering("IN MEMORY OF MY BROTHER", 204, 22, "plex-mono", 7)}
-      <g fill="{PAPER}">{lettering("Scott Wesney", 343, 149)}</g>
-      <g transform="translate(720 985)">{field}</g>
-      {lettering("A star and a quasar", 1665, 56)}
-      <g fill="{PAPER}">{lettering("GAIA DR3   /   J2016.0   /   RINGS AT 2, 4, 6 ARCMIN", 1715, 18, "plex-mono", 2)}</g>
-      {lettering("OPEN SPACE OBSERVATORY", 1818, 19, "plex-mono", 6)}
+      <path d="M720 73Q722 98 745 100Q722 102 720 127Q718 102 695 100Q718 98 720 73Z"/>
+      {lettering("IN MEMORY OF MY BROTHER", 161, 21, "plex-mono", 7)}
+      <g fill="{PAPER}">{lettering("Scott Wesney", 287, 139)}</g>
+      <g transform="translate(720 908)">{field}</g>
+      <clipPath id="detail"><circle cx="720" cy="1612" r="100"/></clipPath>
+      <image href="{photo('scott-pair.png')}" x="620" y="1512" width="200" height="200" clip-path="url(#detail)"/>
+      <g fill="none" stroke="{GOLD}">
+        <circle cx="720" cy="1612" r="100"/><circle cx="720" cy="1612" r="106" opacity=".35"/>
+        <path d="M538 1612H645M795 1612H902"/>
+      </g>
+      <g transform="translate(-317 0)">
+        {lettering("BACKGROUND", 1599, 16, "plex-mono", 4)}
+        <g fill="{PAPER}">{lettering("Quasar", 1654, 57)}</g>
+      </g>
+      <g transform="translate(317 0)">
+        {lettering("FOREGROUND", 1599, 16, "plex-mono", 4)}
+        <g fill="{PAPER}">{lettering("Star", 1654, 57)}</g>
+      </g>
+      <g fill="{PAPER}">{lettering("PAN-STARRS1   /   GAIA DR3   /   DETAIL 16 ARCSEC", 1789, 18, "plex-mono", 2)}</g>
+      {lettering("OPEN SPACE OBSERVATORY", 1839, 17, "plex-mono", 6)}
     </g>
 </svg>
 """

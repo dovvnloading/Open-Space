@@ -175,6 +175,22 @@ def check_dedication(page, url):
     expect(page).to_have_url(url + "#scott-wesney")
     expect(page.get_by_role("heading", name="Scott Wesney", exact=True)).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.get_by_role("button", name="Inspect the star and quasar in the survey photograph").click()
+    viewer = page.get_by_role("dialog", name="A star and a quasar", exact=True)
+    expect(viewer.locator(".sky-label").first).to_be_visible()
+    expect(viewer.locator(".sky-scale")).to_have_text("2″")
+    viewer.get_by_role("button", name="Full field", exact=True).click()
+    expect(viewer.locator(".sky-marker")).to_be_visible()
+    expect(viewer.locator(".sky-scale")).to_have_text("2′")
+    viewer.get_by_role("button", name="Zoom in", exact=True).click()
+    expect(viewer.locator(".sky-scale")).to_have_text("1′")
+    viewer.get_by_role("button", name="The pair", exact=True).click()
+    label = viewer.locator(".sky-label").first
+    before = label.bounding_box()["x"]
+    viewer.locator("canvas").press("ArrowRight")
+    assert label.bounding_box()["x"] < before
+    page.keyboard.press("Escape")
+    expect(viewer).to_be_hidden()
     page.get_by_role("button", name="2030", exact=True).click()
     expect(page.locator(".alignment-figure output")).to_contain_text("3.317″")
     year = page.get_by_role("slider", name="Year of projection")

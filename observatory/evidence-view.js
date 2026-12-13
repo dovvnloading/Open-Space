@@ -223,7 +223,7 @@ export function renderCredits(plates, catalog) {
   return `<article class="dialog-padding credits-reader"><div class="eyebrow"><span class="small-line"></span>IMAGE PROVENANCE</div>
     <h2 id="dossier-title">Image &amp; data credits</h2><p>The deck pairs credited images with an illustrated sky. The Mars cover adds shading and a schematic orbit. Inspect the image to see the unaltered mosaic. Choose <b>Measured data</b> on a target to inspect its observation figure.</p>
     <ul class="credit-list">${images}</ul><h3>Simulation and type</h3>
-    <p>The memorial chart plots the Gaia reference sources at J2016.0. The surrounding night sky and orbital arc are illustrations. The simulator generates its sky and planetary systems from integer addresses. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License.</p>
+    <p>Scott Wesney’s chart uses Pan-STARRS1 i, r and g stacks from STScI with Gaia DR3 positions at J2016.0. The two lights are a detail from those same exposures. The general deck background and orbital arc are illustrations. The simulator generates its sky and planetary systems from integer addresses. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License.</p>
     ${
       catalog
         ? sourceList([
