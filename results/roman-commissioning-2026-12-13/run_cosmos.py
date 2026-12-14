@@ -32,6 +32,7 @@ SOURCE = Path(__file__).resolve().parent
 EXPECTED_PRODUCTS = 910
 EXPECTED_BYTES = 443_158_665
 TRANSFER_LIMIT = 1_000_000_000
+MAX_WORKERS = 12
 PACKET_LIMIT = 256 * 1024
 MAX_CANDIDATES = 25
 
@@ -144,8 +145,11 @@ def module(name):
 
 
 def download(acquire, plan, cache, workers):
+    if type(workers) is not int or not 1 <= workers <= MAX_WORKERS:
+        raise ValueError("COSMOS acquisition workers must be between 1 and 12")
     results = []
     cache.mkdir(parents=True, exist_ok=True)
+    print(f"COSMOS acquisition workers={workers}; catalogs={len(plan['products'])}", flush=True)
     # Keep only one worker batch outstanding, so an archive failure aborts early.
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for offset in range(0, len(plan["products"]), workers):
@@ -158,7 +162,7 @@ def download(acquire, plan, cache, workers):
             })
             if complete != len(results):
                 raise RuntimeError("Frozen product acquisition failed; no photometry screened")
-            if len(results) % 100 == 0 or len(results) == len(plan["products"]):
+            if offset // 100 != len(results) // 100 or len(results) == len(plan["products"]):
                 print(f"COSMOS acquired {complete}/{len(plan['products'])}", flush=True)
     return results
 
@@ -227,16 +231,19 @@ def preserve_metadata(state, evidence):
         shutil.copytree(state / "receipts", evidence / "receipts", dirs_exist_ok=True)
 
 
-def run(run_dir, publish_dir, workers=4):
+def run(run_dir, publish_dir, workers=MAX_WORKERS):
     run_dir, publish_dir = run_dir.resolve(), publish_dir.resolve()
     status = {"status": "running", "stage": "preflight", "started_utc": now()}
     save(publish_dir / "status.json", status)
     budget = TransferBudget()
     try:
+        if type(workers) is not int or not 1 <= workers <= MAX_WORKERS:
+            raise ValueError("COSMOS acquisition workers must be between 1 and 12")
         plan = frozen_plan()
         revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=SOURCE,
                                   capture_output=True, text=True, check=False)
         identity = {"plan_sha256": sha(SOURCE / "cosmos_catalog_plan.json"),
+                    "acquisition_workers": workers,
                     "config_sha256": sha(SOURCE / "cosmos_config.json"),
                     "code_sha256": {name: sha(SOURCE / name) for name in
                                     ("acquire.py", "cosmos_screen.py", "run_cosmos.py")}}
@@ -300,7 +307,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--publish-dir", type=Path, required=True)
-    parser.add_argument("--workers", type=int, choices=range(1, 5), default=4)
+    parser.add_argument("--workers", type=int, choices=range(1, MAX_WORKERS + 1), default=MAX_WORKERS)
     args = parser.parse_args()
     raise SystemExit(run(args.run_dir, args.publish_dir, args.workers))
 

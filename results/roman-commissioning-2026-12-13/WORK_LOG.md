@@ -44,6 +44,36 @@ Workflow `49296563914` restored all LMC inputs (938,986,239 bytes, matching the 
 
 Workflow `49298423389` diagnosed the LMC schema from 62,461 footer/trailer bytes, without column data. Its record is `diagnostics/lmc-schema-49298423389.json`. The reader now handles the measured unit representation. COSMOS records unavailable quality flags as unknown and excludes affected rows while retaining product/source accounting. Regression tests cover both observed failures; a corrected execution follows.
 
-## Scientific status pending corrected execution
+## Checkpoint 6 — measured LMC result and bounded counterpart review
 
-**Screening remains pending; the eligible-source and candidate counts are not established.** No completed source-screening outputs are committed in this PR. Software verification is separate from observational validation. The reviewable deliverable is an acquisition and software checkpoint with explicit missing evidence, not a completed discovery campaign. Update scientific counts only from saved, reproducible measurements.
+Workflow `49299739145` completed LMC screening at code revision
+`42acafdd16493fc628fa853faa3373274d18c684`. All 20 original input checksums
+verified. Of 97,092 reference sources, 25,945 were photometrically eligible,
+25,943 were assessed, and 24 produced provisional variability leads. Two
+eligible sources lack local calibration, so the whole-scope candidate count
+remains null. The stricter zero-jump check repeats 13 primary leads; 3 fail to
+repeat and 8 are inconclusive. All 16 conditional controls produced zero
+triggers; these do not calibrate a false-alarm probability.
+
+The workflow committed the compact LMC result under
+`execution/49299739145-1/lmc/`. Its full source, measurement and calibration
+ledgers are in the named derived-evidence artifact. No bulk dataset was opened
+in chat. COSMOS timed out during acquisition after reporting at least 800 of
+910 products; that track did not reach projection or screening. Its explicit
+failure is preserved. A COSMOS-only retry increases bounded transfer concurrency
+and the runner time allowance while retaining the frozen selection and 1 GB
+transfer budget.
+
+Source-specific VSX and Gaia variability queries are preserved in
+`followup/49302377658-1/`, `followup/49305684335-1/`, and
+`followup/49308684155-1/`. The first pass had backend failures; the primary CDS
+attempt returned HTTP 404; the final one-worker CfA retry queried only the nine
+incomplete sources. [The composed review](LMC_REVIEW.csv) combines successful
+per-catalog results without overwriting success with a later failure. It
+establishes 70 of 72 required lookups, 22 fully queried sources, 21 complete
+empty searches, one possible known-variable counterpart and two incomplete
+sources. No association is automatically accepted; novelty is not established.
+Exact source hashes and attempt history are in [review_summary.json](review_summary.json).
+
+The historical `checkpoint.json` and its verifier continue to describe the
+initial metadata recovery; they are not the current scientific status.

@@ -13,6 +13,15 @@ on:
       - 'results/roman-commissioning-2026-12-13/lmc/acquire_lmc.py'
       - 'results/roman-commissioning-2026-12-13/requirements-execution.txt'
   workflow_dispatch:
+    inputs:
+      tracks:
+        description: Frozen tracks to execute
+        type: choice
+        default: '["lmc","cosmos"]'
+        options:
+          - '["lmc","cosmos"]'
+          - '["cosmos"]'
+          - '["lmc"]'
 
 permissions:
   contents: read
@@ -47,11 +56,13 @@ jobs:
   measure:
     needs: software
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        track: [lmc, cosmos]
+        # A documented commit marker can resume COSMOS without downloading the
+        # already completed, hash-verified LMC selection again.
+        track: ${{ fromJSON(inputs.tracks || (contains(github.event.head_commit.message, '[cosmos-only]') && '["cosmos"]' || '["lmc","cosmos"]')) }}
     env:
       ROMAN_TRACK: ${{ matrix.track }}
       ROMAN_RUN_DIR: runs/roman-${{ github.run_id }}-${{ github.run_attempt }}/${{ matrix.track }}
@@ -103,6 +114,7 @@ jobs:
       contents: write
     env:
       ROMAN_RECORD_ROOT: results/roman-commissioning-2026-12-13/execution/${{ github.run_id }}-${{ github.run_attempt }}
+      ROMAN_REQUESTED_TRACKS: ${{ inputs.tracks || (contains(github.event.head_commit.message, '[cosmos-only]') && '["cosmos"]' || '["lmc","cosmos"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -120,7 +132,10 @@ jobs:
           import json, os, shutil
           from pathlib import Path
           root = Path(os.environ['ROMAN_RECORD_ROOT'])
-          for track in ('lmc', 'cosmos'):
+          tracks = json.loads(os.environ['ROMAN_REQUESTED_TRACKS'])
+          if not tracks or len(set(tracks)) != len(tracks) or any(track not in ('lmc', 'cosmos') for track in tracks):
+              raise SystemExit('Invalid requested track selection')
+          for track in tracks:
               source = Path('compact-results') / f'roman-{track}-compact'
               files = list(source.rglob('*')) if source.exists() else []
               if any(p.is_symlink() for p in files):

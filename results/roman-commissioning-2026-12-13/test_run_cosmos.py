@@ -1,5 +1,6 @@
 """Tiny synthetic runner tests; no archive calls or observational files."""
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
 import io
@@ -55,6 +56,30 @@ class CosmosRunnerTests(unittest.TestCase):
         self.assertEqual(body, b"1234")
         self.assertTrue(receipt["complete"])
         self.assertEqual(budget.reserved_bytes, 4)
+
+    def test_twelve_workers_keep_the_shared_budget_and_reject_a_thirteenth(self):
+        acquire = types.SimpleNamespace(ROOT=self.root, download_one=lambda *args: None)
+        with self.assertRaisesRegex(ValueError, "between 1 and 12"):
+            runner.download(acquire, {"products": []}, self.root / "unused", workers=13)
+        self.assertFalse((self.root / "unused").exists())
+        budget = runner.TransferBudget(limit=60)
+
+        def retrieve(_):
+            try:
+                return budget.fetch("https://example.invalid/product", expected_size=4)[1]["complete"]
+            except RuntimeError as exc:
+                self.assertIn("budget exhausted", str(exc))
+                return False
+
+        with patch.object(runner, "urlopen", side_effect=lambda *args, **kwargs: Response(b"1234")):
+            with ThreadPoolExecutor(max_workers=runner.MAX_WORKERS) as pool:
+                outcomes = list(pool.map(retrieve, range(24)))
+        self.assertEqual(runner.MAX_WORKERS, 12)
+        self.assertTrue(any(outcomes))
+        self.assertFalse(all(outcomes))
+        self.assertEqual(budget.read_bytes, 4 * sum(outcomes))
+        self.assertLessEqual(budget.read_bytes, budget.reserved_bytes)
+        self.assertLessEqual(budget.reserved_bytes, 60)
 
     def test_failed_acquisition_stops_after_one_worker_batch(self):
         requested = []
