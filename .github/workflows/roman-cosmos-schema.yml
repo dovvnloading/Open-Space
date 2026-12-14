@@ -1,0 +1,53 @@
+name: Roman bounded COSMOS schema diagnostic
+on:
+  push:
+    branches: [research/roman-commissioning-2026-12-13]
+    paths:
+      - '.github/workflows/roman-cosmos-schema.yml'
+      - 'results/roman-commissioning-2026-12-13/probe_cosmos_schema.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ROMAN_COSMOS_DIAGNOSTIC: results/roman-commissioning-2026-12-13/diagnostics/cosmos-schema-${{ github.run_id }}.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/roman-commissioning-2026-12-13
+          filter: blob:none
+          sparse-checkout: results/roman-commissioning-2026-12-13
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - name: Read only the fixed product footer
+        id: probe
+        continue-on-error: true
+        run: |
+          python results/roman-commissioning-2026-12-13/probe_cosmos_schema.py \
+            --output "$ROMAN_COSMOS_DIAGNOSTIC"
+      - name: Record only the small diagnostic
+        if: always()
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path(os.environ['ROMAN_COSMOS_DIAGNOSTIC'])
+          if not p.is_file() or p.stat().st_size > 8 * 1024:
+              raise SystemExit('Expected bounded COSMOS schema diagnostic')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$ROMAN_COSMOS_DIAGNOSTIC"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record bounded COSMOS schema diagnostic $GITHUB_RUN_ID"
+            git pull --rebase origin research/roman-commissioning-2026-12-13
+            git push origin HEAD:research/roman-commissioning-2026-12-13
+          fi
+      - name: Propagate failed probe
+        if: steps.probe.outcome != 'success'
+        run: exit 1
