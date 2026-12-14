@@ -30,6 +30,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/manuscript-audit"
           python3 -B papers/methodology/openspace_audit_v2.py --self-test
           python3 -B papers/methodology/openspace_audit_v2.py . --output "$RUNNER_TEMP/manuscript-audit/audit.json"
+          python3 -B papers/methodology/check_nicer_sample.py . > "$RUNNER_TEMP/manuscript-audit/nicer-sample.json"
           git rev-parse HEAD > "$RUNNER_TEMP/manuscript-audit/checker-revision.txt"
       - uses: actions/upload-artifact@v4
         with:
@@ -50,13 +51,14 @@ jobs:
       - name: Install TeX and PDF inspection tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
-      - name: Compile twice and check references
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-fonts-recommended lmodern poppler-utils
+      - name: Compile and check references
         working-directory: papers/methodology
         run: |
           set -euo pipefail
           output="$RUNNER_TEMP/methodology-pdf"
           mkdir -p "$output"
+          pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" Open-Space_Manuscript_Revised.tex
           pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" Open-Space_Manuscript_Revised.tex
           pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" Open-Space_Manuscript_Revised.tex
           if grep -Ei 'undefined (references|citations)|Citation .* undefined|Reference .* undefined' "$output/Open-Space_Manuscript_Revised.log"; then
