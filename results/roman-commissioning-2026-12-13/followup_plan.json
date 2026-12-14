@@ -15,7 +15,24 @@
   ],
   "associations": "proposals_only",
   "novelty": "not_established",
-  "retry_of": 49302377658,
-  "retry_cause": "CfA returned STDB_ERR / unavailable metaviz@CFA backend responses and three timeouts. Preserve the first query packet and repeat the identical candidate selection on CDS.",
-  "mirror": "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"
+  "retry_of": [
+    49302377658,
+    49305684335
+  ],
+  "retry_cause": "The first CfA attempt completed 15 sources but left nine incomplete after backend errors and timeouts. The CDS attempt returned HTTP 404 for all queries. Preserve both attempts; retry only the nine incomplete first-attempt sources on CfA with one worker.",
+  "mirror": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+  "query_rows": 9,
+  "workers": 1,
+  "retry_ids": [
+    "ROMAN-LMC-0059127",
+    "ROMAN-LMC-0028045",
+    "ROMAN-LMC-0014392",
+    "ROMAN-LMC-0053185",
+    "ROMAN-LMC-0064433",
+    "ROMAN-LMC-0074258",
+    "ROMAN-LMC-0063695",
+    "ROMAN-LMC-0063789",
+    "ROMAN-LMC-0035157"
+  ],
+  "query_selection": "One targeted retry of the nine incomplete first-attempt source records. The 15 completed sources are not queried again; the original 24-source measurement selection is unchanged."
 }

@@ -309,6 +309,7 @@ def candidate_run(args, output, recorder):
         "input_candidates": len(all_candidates),
         "start": args.start,
         "limit": args.limit,
+        "workers": args.workers,
         "selected_candidates": len(selected),
         "radius_arcsec": RADIUS_ARCSEC,
         "vizier_url": vc.VIZIER,

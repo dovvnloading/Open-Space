@@ -45,39 +45,32 @@ jobs:
       - name: Verify the frozen candidate selection before any query
         run: |
           python - <<'PY'
-          import csv, hashlib, io, json
+          import json, sys
           from pathlib import Path
+          sys.path.insert(0, 'results/roman-commissioning-2026-12-13')
+          from run_vetting import filter_retry_input
           plan_path = Path('results/roman-commissioning-2026-12-13/followup_plan.json')
           if plan_path.stat().st_size > 16 * 1024:
               raise SystemExit('Follow-up plan exceeds metadata cap')
           plan = json.loads(plan_path.read_bytes())
           if plan['source_run_id'] != 49299739145 or plan['source_artifact'] != 'roman-lmc-compact':
               raise SystemExit('Follow-up artifact differs from the frozen source run')
-          if plan.get('mirror') != 'https://vizier.cds.unistra.fr/viz-bin/asu-tsv':
-              raise SystemExit('Follow-up mirror differs from the explicit CDS retry')
-          path = Path('candidate-input/candidates.csv')
-          if path.is_symlink() or path.stat().st_size > 256 * 1024:
-              raise SystemExit('Candidate input exceeds the bounded file contract')
-          with path.open('rb') as stream:
-              raw = stream.read(256 * 1024 + 1)
-          if len(raw) > 256 * 1024 or hashlib.sha256(raw).hexdigest() != plan['candidate_file_sha256']:
-              raise SystemExit('Measured candidate CSV checksum mismatch')
-          reader = csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
-          if not {'candidate_id', 'ra_deg', 'dec_deg'}.issubset(reader.fieldnames or []):
-              raise SystemExit('Candidate CSV schema mismatch')
-          rows = list(reader)
-          if len(rows) != plan['candidate_rows'] or len(rows) != 24 or len(rows) > 25:
-              raise SystemExit('Measured candidate row count changed')
-          print(json.dumps({'verified_candidate_rows': len(rows), 'input_sha256': plan['candidate_file_sha256']}))
+          if plan.get('mirror') != 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv':
+              raise SystemExit('Follow-up mirror differs from the explicit CfA retry')
+          if plan['candidate_rows'] != 24 or plan['query_rows'] != 9 or plan['workers'] != 1:
+              raise SystemExit('Retry must preserve 24 original candidates and query only nine with one worker')
+          selection = filter_retry_input(Path('candidate-input/candidates.csv'), plan,
+                                         Path('candidate-input/query-input.csv'))
+          print(json.dumps(selection))
           PY
       - name: Query only the bounded source-specific counterpart catalogs
         id: vetting
         continue-on-error: true
         run: |
           python results/roman-commissioning-2026-12-13/run_vetting.py \
-            --input candidate-input/candidates.csv \
+            --input candidate-input/query-input.csv \
             --run-dir "$ROMAN_RUN_DIR" --publish-dir "$ROMAN_PACKET_DIR" \
-            --vizier-url https://vizier.cds.unistra.fr/viz-bin/asu-tsv
+            --vizier-url https://vizier.cfa.harvard.edu/viz-bin/asu-tsv --workers 1
       - name: Preserve full bounded query evidence
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,5 +1,6 @@
 """Synthetic bounded-vetting tests; no real counterparts or network queries."""
 import csv
+import hashlib
 import importlib.util
 import io
 import json
@@ -49,6 +50,30 @@ class VettingRunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "at most 25"):
             runner.validate_input(path, vet)
         vet.vc.search.assert_not_called()
+
+    def test_retry_filter_preserves_values_and_selects_only_pinned_ids(self):
+        source = self.root / "original.csv"
+        source.write_text("candidate_id,ra_deg,dec_deg\nsynthetic-a,10.1,20.1\nsynthetic-b,10.2,20.2\nsynthetic-c,10.3,20.3\n")
+        plan = {"candidate_file_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                "candidate_rows": 3, "query_rows": 2, "retry_ids": ["synthetic-c", "synthetic-a"]}
+        destination = self.root / "retry.csv"
+        report = runner.filter_retry_input(source, plan, destination)
+        with destination.open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([row["candidate_id"] for row in rows], plan["retry_ids"])
+        self.assertEqual(rows[0]["ra_deg"], "10.3")
+        self.assertEqual(report["source_candidate_rows"], 3)
+        self.assertEqual(report["query_rows"], 2)
+        for invalid in (["synthetic-a", "missing"], ["synthetic-a", "synthetic-a"]):
+            with self.assertRaisesRegex(ValueError, "distinct measured"):
+                runner.filter_retry_input(source, {**plan, "retry_ids": invalid}, destination)
+
+    def test_worker_limit_is_enforced_before_helper_loading(self):
+        with patch.object(runner, "load_vet", side_effect=AssertionError("Helper must not load")) as load:
+            self.assertEqual(runner.run(self.root / "unused.csv", self.root / "run", self.root / "packet", workers=4), 1)
+        load.assert_not_called()
+        status = json.loads((self.root / "packet" / "status.json").read_text())
+        self.assertIn("worker limit", status["error"])
 
     def test_http_error_body_obeys_query_and_global_byte_caps(self):
         error = HTTPError("https://example.invalid", 503, "unavailable", {}, io.BytesIO(b"abcdefgh"))
@@ -149,9 +174,11 @@ class VettingRunnerTests(unittest.TestCase):
         output, run = self.root / "packet", self.root / "run"
         with patch.object(runner, "load_vet", return_value=vet), \
                 patch.object(vet, "git_revision", return_value="synthetic"):
-            self.assertEqual(runner.run(input_path, run, output), 0)
+            self.assertEqual(runner.run(input_path, run, output, workers=1), 0)
         self.assertEqual(opener.call_count, 3)
         provenance = json.loads((output / "provenance.json").read_text())
+        self.assertEqual(provenance["workers"], 1)
+        self.assertEqual(json.loads((run / "evidence" / "configuration.json").read_text())["workers"], 1)
         self.assertEqual(provenance["response_bytes_read"], 3 * len(body))
         self.assertEqual(provenance["requests_started"], 3)
         with (output / "counterpart_proposals.csv").open(newline="") as stream:

@@ -87,6 +87,41 @@ def validate_input(path, vet):
     return raw, rows
 
 
+def filter_retry_input(source, plan, destination):
+    """Verify the original candidate packet, then select exactly the pinned IDs."""
+    if source.is_symlink() or source.resolve() == destination.resolve():
+        raise ValueError("Preserve the original candidate packet as a separate ordinary file")
+    raw = bounded_bytes(source, INPUT_LIMIT)
+    if hashlib.sha256(raw).hexdigest() != plan["candidate_file_sha256"]:
+        raise ValueError("Measured candidate CSV checksum mismatch")
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    if not {"candidate_id", "ra_deg", "dec_deg"}.issubset(reader.fieldnames or []):
+        raise ValueError("Candidate CSV schema mismatch")
+    rows = list(reader)
+    if len(rows) != plan["candidate_rows"] or len(rows) > MAX_CANDIDATES:
+        raise ValueError("Measured candidate row count changed")
+    if any(None in row or not row["candidate_id"] for row in rows):
+        raise ValueError("Malformed measured candidate row")
+    by_id = {row["candidate_id"]: row for row in rows}
+    ids = plan["retry_ids"]
+    if (len(by_id) != len(rows) or not isinstance(ids, list)
+            or len(ids) != plan["query_rows"] or not 1 <= len(ids) <= MAX_CANDIDATES
+            or len(set(ids)) != len(ids) or any(candidate_id not in by_id for candidate_id in ids)):
+        raise ValueError("Retry selection must contain distinct measured candidate IDs")
+    text = io.StringIO(newline="")
+    writer = csv.DictWriter(text, fieldnames=reader.fieldnames)
+    writer.writeheader()
+    writer.writerows(by_id[candidate_id] for candidate_id in ids)
+    selected = text.getvalue().encode()
+    if len(selected) > INPUT_LIMIT:
+        raise ValueError("Retry candidate input exceeds 256 KiB")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(selected)
+    return {"source_candidate_rows": len(rows), "query_rows": len(ids),
+            "source_sha256": hashlib.sha256(raw).hexdigest(),
+            "query_sha256": hashlib.sha256(selected).hexdigest()}
+
+
 class QueryBudget:
     """Reserve before opening; count HTTP-error bodies and uncertain failed reads."""
 
@@ -230,13 +265,14 @@ def publish(evidence, destination, provenance, status):
         (destination / name).write_bytes(body)
 
 
-def run(input_path, run_dir, publish_dir, vizier_url=VIZIER_CFA):
+def run(input_path, run_dir, publish_dir, vizier_url=VIZIER_CFA, workers=3):
     if run_dir.exists() or publish_dir.exists():
         raise ValueError("Use new run and publication directories; prior query evidence is immutable")
     evidence = run_dir / "evidence"
     evidence.mkdir(parents=True)
     publish_dir.mkdir(parents=True)
     status = {"state": "running", "stage": "preflight", "started_utc": now(), "vizier_url": vizier_url,
+              "workers": workers,
               "novelty_status": "not_established", "associations_accepted": 0}
     save(publish_dir / "status.json", status)
     budget = None
@@ -244,6 +280,8 @@ def run(input_path, run_dir, publish_dir, vizier_url=VIZIER_CFA):
     try:
         if vizier_url not in VIZIER_URLS:
             raise ValueError("Only the explicit CfA and CDS VizieR endpoints are supported")
+        if type(workers) is not int or workers not in (1, 2, 3):
+            raise ValueError("Vetting worker limit must be 1, 2 or 3")
         vet = load_vet()
         if set(vet.CORE) != CATALOGS:
             raise ValueError("Catalog scope changed from the three frozen cone catalogs")
@@ -259,7 +297,7 @@ def run(input_path, run_dir, publish_dir, vizier_url=VIZIER_CFA):
                       "radius_arcsec": vet.RADIUS_ARCSEC, "catalogs": sorted(CATALOGS),
                       "vizier_url": vizier_url,
                       "max_response_read_bytes": QUERY_LIMIT, "total_response_budget_bytes": TOTAL_LIMIT,
-                      "workers": 3, "timeout_seconds": 20, "bulk_catalogs_disabled": True,
+                      "workers": workers, "timeout_seconds": 20, "bulk_catalogs_disabled": True,
                       "limitation": vet.LIMITATION}
         save(publish_dir / "provenance.json", provenance)
         budget = QueryBudget(vet.urlopen)
@@ -269,7 +307,7 @@ def run(input_path, run_dir, publish_dir, vizier_url=VIZIER_CFA):
         def no_bulk_catalog(*args, **kwargs):
             raise ValueError("Bulk TIC-indexed catalogs are disabled in this bounded run")
 
-        args = types.SimpleNamespace(input=evidence / "input_candidates.csv", start=0, limit=None, workers=3)
+        args = types.SimpleNamespace(input=evidence / "input_candidates.csv", start=0, limit=None, workers=workers)
         try:
             vet.vc.retrieve, vet.urlopen = recorder.retrieve, budget.open
             vet.vc.VIZIER = vizier_url
@@ -315,5 +353,6 @@ if __name__ == "__main__":
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--publish-dir", type=Path, required=True)
     parser.add_argument("--vizier-url", choices=VIZIER_URLS, default=VIZIER_CFA)
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
     args = parser.parse_args()
-    raise SystemExit(run(args.input.resolve(), args.run_dir.resolve(), args.publish_dir.resolve(), args.vizier_url))
+    raise SystemExit(run(args.input.resolve(), args.run_dir.resolve(), args.publish_dir.resolve(), args.vizier_url, args.workers))
