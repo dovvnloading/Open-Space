@@ -159,6 +159,15 @@ The full-artifact candidate-table hash in the provenance refers to the LF file;
 the compact CSV uses CRLF. Normalizing line endings reproduces the full-table
 hash. The follow-up plan and review manifest pin the actual compact bytes.
 
+Historical source hashes now reference their exact immutable Git commits rather
+than ambiguous current-checkout paths. All original hashes and execution
+revisions are unchanged. The five source digests that differed from today's
+files were independently verified against the bytes at their recorded commits;
+21 source references were qualified across the existing LMC and query records.
+The repository verifier and its integrity checks were not weakened. These
+commit-qualified references describe external historical source receipts, not
+checksums of today's files.
+
 The first execution's schema failures remain under `execution/49296563914-1/`.
 A separate metadata-only probe read 62,461 footer/trailer bytes and established
 the LMC coordinate-unit serialization; its result is

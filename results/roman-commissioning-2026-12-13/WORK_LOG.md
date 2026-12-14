@@ -95,3 +95,14 @@ measurement until the corrected numerical job completes.
 
 All 83 campaign tests passed after the empty-catalog correction, including the
 existing projection tests with truthful synthetic footer and table row counts.
+
+## Checkpoint 8 — historical provenance scope
+
+Repository checks found five source digests being incorrectly compared against
+the current checkout, although they describe earlier execution revisions. Each
+of those five historical source blobs was fetched by its exact recorded commit
+and verified against its unchanged SHA-256. The two LMC execution records and
+three query records now qualify all 21 source references with immutable commit
+URLs. Original hashes, run revisions, input receipts and every other provenance
+field are unchanged. The unmodified resolver/JSON collector retains all 21
+digest assertions; no verifier rule was disabled or weakened.
