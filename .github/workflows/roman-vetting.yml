@@ -1,0 +1,130 @@
+name: Roman measured-candidate counterpart queries
+
+on:
+  push:
+    branches: [research/roman-commissioning-2026-12-13]
+    paths:
+      - '.github/workflows/roman-vetting.yml'
+      - 'results/roman-commissioning-2026-12-13/run_vetting.py'
+      - 'results/roman-commissioning-2026-12-13/followup_plan.json'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: roman-vetting-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ROMAN_RUN_DIR: runs/roman-vet-${{ github.run_id }}-${{ github.run_attempt }}
+      ROMAN_PACKET_DIR: results/roman-commissioning-2026-12-13/followup/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            results/roman-commissioning-2026-12-13
+            open_space
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify bounded wrapper with synthetic inputs
+        run: python -m unittest discover -s results/roman-commissioning-2026-12-13 -p 'test_run_vetting.py' -v
+      - name: Retrieve only the measured LMC candidate packet
+        uses: actions/download-artifact@v4
+        with:
+          name: roman-lmc-compact
+          run-id: 49299739145
+          github-token: ${{ github.token }}
+          path: candidate-input
+      - name: Verify the frozen candidate selection before any query
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'results/roman-commissioning-2026-12-13')
+          from run_vetting import filter_retry_input
+          plan_path = Path('results/roman-commissioning-2026-12-13/followup_plan.json')
+          if plan_path.stat().st_size > 16 * 1024:
+              raise SystemExit('Follow-up plan exceeds metadata cap')
+          plan = json.loads(plan_path.read_bytes())
+          if plan['source_run_id'] != 49299739145 or plan['source_artifact'] != 'roman-lmc-compact':
+              raise SystemExit('Follow-up artifact differs from the frozen source run')
+          if plan.get('mirror') != 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv':
+              raise SystemExit('Follow-up mirror differs from the explicit CfA retry')
+          if plan['candidate_rows'] != 24 or plan['query_rows'] != 9 or plan['workers'] != 1:
+              raise SystemExit('Retry must preserve 24 original candidates and query only nine with one worker')
+          selection = filter_retry_input(Path('candidate-input/candidates.csv'), plan,
+                                         Path('candidate-input/query-input.csv'))
+          print(json.dumps(selection))
+          PY
+      - name: Query only the bounded source-specific counterpart catalogs
+        id: vetting
+        continue-on-error: true
+        run: |
+          python results/roman-commissioning-2026-12-13/run_vetting.py \
+            --input candidate-input/query-input.csv \
+            --run-dir "$ROMAN_RUN_DIR" --publish-dir "$ROMAN_PACKET_DIR" \
+            --vizier-url https://vizier.cfa.harvard.edu/viz-bin/asu-tsv --workers 1
+      - name: Preserve full bounded query evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roman-candidate-vetting-evidence
+          path: ${{ env.ROMAN_RUN_DIR }}/evidence/
+          retention-days: 90
+          compression-level: 9
+          if-no-files-found: warn
+      - name: Verify the compact packet and preserve an explicit failure
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          packet = Path(os.environ['ROMAN_PACKET_DIR'])
+          packet.mkdir(parents=True, exist_ok=True)
+          if not (packet / 'status.json').is_file():
+              (packet / 'status.json').write_text(json.dumps({
+                  'state': 'failed', 'stage': 'workflow', 'novelty_status': 'not_established',
+                  'associations_accepted': 0, 'source_run_id': 49299739145,
+                  'error': 'Workflow did not produce a bounded counterpart-query packet',
+                  'run_id': os.environ['GITHUB_RUN_ID'],
+                  'code_revision': os.environ['GITHUB_SHA']
+              }, indent=2) + '\n')
+          files = list(packet.rglob('*'))
+          if any(path.is_symlink() for path in files):
+              raise SystemExit('Unexpected symlink in compact packet')
+          if sum(path.stat().st_size for path in files if path.is_file()) > 256 * 1024:
+              raise SystemExit('Counterpart packet exceeds 256 KiB cap')
+          if (packet / 'status.json').stat().st_size > 16 * 1024:
+              raise SystemExit('Counterpart status exceeds metadata cap')
+          json.loads((packet / 'status.json').read_bytes())
+          PY
+      - name: Commit only the bounded follow-up packet to the research branch
+        if: always()
+        run: |
+          test -f "$ROMAN_PACKET_DIR/status.json"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          paths = list(Path(os.environ['ROMAN_PACKET_DIR']).rglob('*'))
+          if any(path.is_symlink() for path in paths) or sum(path.stat().st_size for path in paths if path.is_file()) > 256 * 1024:
+              raise SystemExit('Refusing an invalid compact packet')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c roman-vetting-record
+          git add -- "$ROMAN_PACKET_DIR"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record bounded Roman counterpart queries $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            git pull --rebase origin research/roman-commissioning-2026-12-13
+            git push origin HEAD:research/roman-commissioning-2026-12-13
+          fi
+      - name: Propagate incomplete counterpart vetting
+        if: always() && steps.vetting.outcome != 'success'
+        run: exit 1

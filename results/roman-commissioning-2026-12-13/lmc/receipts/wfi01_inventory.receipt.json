@@ -1,0 +1,46 @@
+{
+  "method": "POST",
+  "url": "https://mast.stsci.edu/search/roman_wfi/api/v0.1/search",
+  "payload": {
+    "limit": 5000,
+    "offset": 0,
+    "conditions": [
+      {
+        "program": 1018
+      },
+      {
+        "dataset_category": "detector"
+      },
+      {
+        "detector": "WFI01"
+      }
+    ],
+    "skip_count": false,
+    "select_cols": [
+      "fileSetName",
+      "dataset_category",
+      "productLevel",
+      "optical_element",
+      "detector",
+      "program",
+      "visit_id",
+      "exposure_start_time",
+      "exposure_end_time",
+      "exposure_time",
+      "ra",
+      "dec",
+      "program_category",
+      "calibration_software_version",
+      "exposure_data_problem",
+      "engineering_quality",
+      "hga_move",
+      "product_type",
+      "ArchiveFileID",
+      "s_region"
+    ]
+  },
+  "status": 200,
+  "retrieved_utc": "2026-12-14T02:52:10.091274+00:00",
+  "raw_sha256": "774d1e5d0163b5255df6edde502c1ab62b4be40ca4348399856a070f5026a6a6",
+  "bytes": 731406
+}

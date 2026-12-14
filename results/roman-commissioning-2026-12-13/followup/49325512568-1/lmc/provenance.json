@@ -1,0 +1,34 @@
+{
+  "bulk_catalogs_disabled": true,
+  "catalogs": [
+    "gaia_classification",
+    "gaia_summary",
+    "vsx"
+  ],
+  "code_sha256": {
+    "https://github.com/dovvnloading/Open-Space/blob/f7d363450b77d5b45df7059557263acfea47c890/open_space/variable_catalog.py": "6bf3caef82ebfb0932a8d7076d13b30d21f5cb7c533193c24c24b42f567257d3",
+    "https://github.com/dovvnloading/Open-Space/blob/f7d363450b77d5b45df7059557263acfea47c890/results/roman-commissioning-2026-12-13/run_vetting.py": "30aeb0381a5806c2d9ff653712996533a9faee96ef880235fa95d6e8a92a3588",
+    "https://github.com/dovvnloading/Open-Space/blob/f7d363450b77d5b45df7059557263acfea47c890/results/roman-commissioning-2026-12-13/vet_catalogs.py": "6f9f85f21e4c2896f4c3616ab4ee43875ea1c6431d2eac4b85c170ba886eb3f3"
+  },
+  "configuration_sha256": "b42ce276d3e3f88c9b94ddb095443e4f21df149cfe157d340dc4bdb8f38964ad",
+  "execution_revision": "f7d363450b77d5b45df7059557263acfea47c890",
+  "input_candidates": 2,
+  "input_filename": "query-input.csv",
+  "input_sha256": "3cf81a12a8cc97bd5b48fbb0380a2e77b27bcd2e1b70cb83bdf646bb64d8d274",
+  "limitation": "Coordinate-only counterpart proposals within 2 arcsec; Gaia proper motions not propagated to Roman epoch. OGLE, TNS, literature, completeness and pixel-level validation remain separate checks.",
+  "max_response_read_bytes": 1048576,
+  "radius_arcsec": 2.0,
+  "requests_started": 6,
+  "response_bytes_read": 13820,
+  "response_reserved_upper_bound_bytes": 13820,
+  "schema": "open-space/roman-bounded-vetting/1",
+  "source_evidence_sha256": {
+    "sources/3e4f96952155aa9f2810c585eb2d2d91b8e2a1f772e71fa1b8289b54f3e5e2a4.json": "9b1b2aeee4d4b7c00ee0ee660f58184da629cbb0a8730c4d7cd70fec24a65b5a",
+    "sources/c501f9b7ce87c1b331327b166761551eaee2a5c502c1b20e64d837b717c07e7a.json": "5f0107b23861f45ad4c39b6decba02e46054b4cd99bac6c1f6d49de4e34274e6"
+  },
+  "timeout_seconds": 20,
+  "total_response_budget_bytes": 26214400,
+  "vizier_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+  "workers": 1,
+  "workflow_run_id": "49325512568"
+}

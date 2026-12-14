@@ -1,0 +1,38 @@
+{
+  "schema": "open-space/roman-candidate-followup/1",
+  "source_run_id": 49299739145,
+  "source_artifact": "roman-lmc-compact",
+  "source_code_revision": "42acafdd16493fc628fa853faa3373274d18c684",
+  "track": "lmc",
+  "candidate_file_sha256": "bb899dc771d6381a6018fd23d795424b2d4ccda487e87190b9266499206bbaa7",
+  "candidate_rows": 24,
+  "selection": "All24 produced LMC candidate records, ordered by held-out score; no additional source selection.",
+  "radius_arcsec": 2.0,
+  "catalogs": [
+    "vsx",
+    "gaia_summary",
+    "gaia_classification"
+  ],
+  "associations": "proposals_only",
+  "novelty": "not_established",
+  "retry_of": [
+    49302377658,
+    49305684335
+  ],
+  "retry_cause": "The first CfA attempt completed 15 sources but left nine incomplete after backend errors and timeouts. The CDS attempt returned HTTP 404 for all queries. Preserve both attempts; retry only the nine incomplete first-attempt sources on CfA with one worker.",
+  "mirror": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+  "query_rows": 9,
+  "workers": 1,
+  "retry_ids": [
+    "ROMAN-LMC-0059127",
+    "ROMAN-LMC-0028045",
+    "ROMAN-LMC-0014392",
+    "ROMAN-LMC-0053185",
+    "ROMAN-LMC-0064433",
+    "ROMAN-LMC-0074258",
+    "ROMAN-LMC-0063695",
+    "ROMAN-LMC-0063789",
+    "ROMAN-LMC-0035157"
+  ],
+  "query_selection": "One targeted retry of the nine incomplete first-attempt source records. The 15 completed sources are not queried again; the original 24-source measurement selection is unchanged."
+}
