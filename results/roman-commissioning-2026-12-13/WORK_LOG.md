@@ -18,6 +18,20 @@ Which sources in newly public Roman commissioning observations have repeatable v
 - The [curated commissioning collection](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets) includes repeated COSMOS imaging (program 1049), LMC time series (1018), and an ecliptic moving-object sequence within program 1083. Dataset-specific visit lists must constrain selection when programs contain unrelated observations.
 - Current task: verify live archive access and product schemas, freeze a bounded selection, execute the screening and preserve candidate and rejection evidence.
 
+## Checkpoint 2 — preserved acquisition work
+
+The three original PR commits culminated in `10bbc4da3ace638365c4838044c1fdac38064cee`. They preserved source and novelty review, COSMOS inventories/plans and screening code, an LMC selection and acquisition receipts, and field-reference query metadata. The original opening description above is historical; it did not reflect this later acquisition work.
+
+The COSMOS summary records 1,774 datasets and 910 skycell catalogs advertised at 443,158,665 bytes. The LMC summary records 20 selected, 20 retrieved, zero failures and 938,986,239 bytes. These are recorded prior acquisition facts, not observational measurements independently reproduced during recovery. The LMC curated visit-list mismatch and flag amendment remain in `lmc/SELECTION.md`.
+
+## Checkpoint 3 — bounded recovery, 2026-12-14
+
+Recovered the PR from small documents, source files, summaries/configuration and file listings. No large inventory, raw archive response, source catalog or original observation was opened, and no replacement observational data was downloaded. The original cached catalogs are unavailable in this workspace.
+
+Added [the consolidated checkpoint](CHECKPOINT.md), a compact [machine-readable status](checkpoint.json), and `verify_checkpoint.py`, which reads only seven capped metadata files. The status preserves unknown scientific counts as `null`. It records the missing Gaia field-reference CSV and response, the absent COSMOS screening outputs, and the absent LMC screening implementation.
+
+Fixed acquisition receipt preservation and restoration checks, empty COSMOS coverage handling, and candidate/field-query resume edge cases. All 23 focused offline synthetic tests passed, Python compilation passed, and the six pinned metadata hashes verified. Commands, scope and remaining work are in `CHECKPOINT.md`. Thresholds, frozen selections and existing observational evidence were not changed.
+
 ## Current scientific status
 
-No candidate measurements have yet been made in this campaign. Counts and dispositions will be updated only from saved, reproducible archive analysis.
+**Screening remains pending; the eligible-source and candidate counts are not established.** No completed source-screening outputs are committed in this PR. Software verification is separate from observational validation. The reviewable deliverable is an acquisition and software checkpoint with explicit missing evidence, not a completed discovery campaign. Update scientific counts only from saved, reproducible measurements.

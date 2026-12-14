@@ -189,6 +189,8 @@ def read_candidates(path):
     seen = set()
     candidates = []
     for index, row in enumerate(reader):
+        if None in row or any(row[key] is None for key in required):
+            raise ValueError(f"Malformed candidate CSV at row {index + 2}")
         candidate_id = row["candidate_id"].strip()
         if not candidate_id or candidate_id in seen:
             raise ValueError(f"Empty or duplicate candidate_id at row {index + 2}")
@@ -196,7 +198,7 @@ def read_candidates(path):
         ra, dec = float(row["ra_deg"]), float(row["dec_deg"])
         if not (math.isfinite(ra) and math.isfinite(dec) and 0 <= ra < 360 and -90 <= dec <= 90):
             raise ValueError(f"Invalid coordinates for {candidate_id}")
-        value = row.get("period_days", "").strip()
+        value = (row.get("period_days") or "").strip()
         period = float(value) if value else None
         if period is not None and not (math.isfinite(period) and period > 0):
             raise ValueError(f"Invalid period_days for {candidate_id}")
@@ -298,8 +300,8 @@ def write_summary(output, results, selected_count):
 def candidate_run(args, output, recorder):
     raw, all_candidates = read_candidates(args.input)
     selected = all_candidates[args.start:None if args.limit is None else args.start + args.limit]
-    if not selected:
-        raise ValueError("Candidate selection is empty")
+    if not selected and (all_candidates or args.start):
+        raise ValueError("Candidate selection is empty; check start and limit")
     config = {
         "schema_version": SCHEMA_VERSION,
         "input_sha256": digest(raw),
@@ -328,6 +330,12 @@ def candidate_run(args, output, recorder):
     config_hash = digest(json_bytes(config))
     save_json(config_path, config)
     results = []
+    # A completed screen may legitimately produce a header-only candidates.csv.
+    # Preserve that result without querying catalogs or implying a novelty test.
+    if not selected:
+        write_summary(output, results, 0)
+        print(json.dumps({"selected": 0, "completed": 0, "status": "no_candidates"}), flush=True)
+        return 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = [pool.submit(vet_one, c, output, recorder, config_hash) for c in selected]
         for future in as_completed(futures):
@@ -368,6 +376,25 @@ def field_run(output, recorder):
     previous_path = output / "field_reference.json"
     if previous_path.exists():
         previous = json.loads(previous_path.read_bytes())
+        # Do not replace an archived success with a new error (or a fresh live
+        # response) when its evidence files were lost between sessions.
+        for name, entry in previous.get("catalogs", {}).items():
+            if entry.get("status") not in {"ok", "possibly_truncated"}:
+                continue
+            transport = entry.get("transport", {})
+            files = {"rows_file": entry.get("rows_file"),
+                     "receipt_file": transport.get("receipt_file"),
+                     "response_file": transport.get("response_file")}
+            missing = [key for key, path in files.items() if not path or not (output / path).is_file()]
+            if missing:
+                raise ValueError(
+                    f"Preserved field evidence incomplete for {name}: {', '.join(missing)}; "
+                    "restore the archived files or use a new output directory"
+                )
+        # Incremental writes must retain entries not yet revisited in this run.
+        report["catalogs"] = dict(previous.get("catalogs", {}))
+        if previous.get("retry_failures"):
+            report["retry_failures"] = list(previous["retry_failures"])
         prior = previous.get("prior_query_outcomes", [])
         for name, entry in previous.get("catalogs", {}).items():
             if entry.get("status") != "ok":
@@ -375,6 +402,8 @@ def field_run(output, recorder):
         if prior:
             report["prior_query_outcomes"] = prior
     cache = output / "receipts"
+    failed = False
+    report["last_attempt_status"] = "in_progress"
     for key, (table, columns) in field_tables.items():
         url = query_url(table, columns, 150.21, 2.28, 1800.0, 10000)
         entry = {"table": table, "query_url": url}
@@ -396,11 +425,21 @@ def field_run(output, recorder):
         except (OSError, URLError, ValueError) as exc:
             entry.update({"status": "error", "error": str(exc)})
         entry["transport"] = recorder.receipt(url, cache)
-        report["catalogs"][key] = entry
+        failed |= entry["status"] != "ok"
+        previous_entry = report["catalogs"].get(key, {})
+        if entry["status"] == "error" and previous_entry.get("status") in {"ok", "possibly_truncated"}:
+            report.setdefault("retry_failures", []).append({
+                "catalog": key, "failed_at_utc": utcnow(), **entry,
+            })
+        else:
+            report["catalogs"][key] = entry
         report["updated_at_utc"] = utcnow()
         save_json(output / "field_reference.json", report)
         print(json.dumps({"catalog": key, "status": entry["status"], "rows": entry.get("rows")}), flush=True)
-    return 2 if any(x["status"] != "ok" for x in report["catalogs"].values()) else 0
+    incomplete = failed or any(x["status"] != "ok" for x in report["catalogs"].values())
+    report["last_attempt_status"] = "incomplete" if incomplete else "complete"
+    save_json(previous_path, report)
+    return 2 if incomplete else 0
 
 
 def main():

@@ -26,6 +26,13 @@ FIELDS = ["label", "ra", "dec", "x_centroid", "y_centroid", "fwhm",
           "nn_distance", "is_extended", "warning_flags", "image_flags",
           "image_flags2", "psf_flags", "psf_gof", "psf_flux", "psf_flux_err",
           "aper04_flux", "aper04_flux_err", "aper08_flux", "aper08_flux_err"]
+MEASUREMENT_COLUMNS = ["reference_row", "filter", "visit_index", "visit", "product", "label",
+                       "aperture", "flux_njy", "flux_err_njy", "raw_mag", "calibrated_mag",
+                       "total_mag_err", "ra_deg", "dec_deg", "match_sep_arcsec", "skycell",
+                       "nn_distance_arcsec", "fwhm_arcsec", "time_first", "time_last"]
+CALIBRATION_COLUMNS = ["visit_index", "skycell", "offset_mag", "empirical_pair_scatter_mag",
+                       "error_floor_mag", "offset_error_mag", "n_calibrators", "global_fallback",
+                       "filter", "aperture"]
 
 
 def digest(path):
@@ -175,6 +182,10 @@ def associate(frames, radius):
     indices = [np.arange(len(base))]
     distances = [np.zeros(len(base))]
     for frame in frames[1:]:
+        if not len(frame):
+            indices.append(np.full(len(base), -1, dtype=int))
+            distances.append(np.full(len(base), np.inf))
+            continue
         fxyz = xyz(frame.ra, frame.dec)
         ft = cKDTree(fxyz)
         dist, idx = ft.query(bxyz, k=2)
@@ -292,7 +303,17 @@ def screen(out):
         keep = idx[clean]
         aa = [f.loc[clean].reset_index(drop=True) for f in aligned]
         if not len(keep):
-            raise ValueError(f"No eligible {filt} sources; do not silently relax cuts")
+            # Preserve the denominator and rejection reasons without relaxing cuts.
+            # No eligible photometry is not a measured zero-candidate result.
+            summaries.append({"filter": filt, "reference_detections": len(base),
+                              "matched_four_visits": int(matched.sum()), "eligible": 0,
+                              "calibrators": 0, "screen_pass": None,
+                              "screen_status": "not_assessed_no_eligible_sources",
+                              "same_epoch_control_pairs": 0, "same_epoch_large_change_pairs": None,
+                              "eligibility_outcomes": ledger.status.value_counts().to_dict()})
+            ledgers.append(ledger)
+            print(f"{filt}: {len(base)} reference sources; no eligible sources; screening not assessed", flush=True)
+            continue
         cells = base.iloc[keep].skycell.to_numpy()
         cal = np.ones(len(keep), dtype=bool)
         for f in aa:
@@ -336,6 +357,7 @@ def screen(out):
         ctrl = (np.abs(p["within_delta"]) >= config["minimum_change_mag"]) & (p["within_z"] >= config["minimum_combined_z"])
         summaries.append({"filter": filt, "reference_detections": len(base), "matched_four_visits": int(matched.sum()),
                           "eligible": len(keep), "calibrators": int(cal.sum()), "screen_pass": int(passed.sum()),
+                          "screen_status": "screened",
                           "same_epoch_control_pairs": 2 * len(keep), "same_epoch_large_change_pairs": int(ctrl.sum()),
                           "eligibility_outcomes": ledger.status.value_counts().to_dict()})
         ledgers.append(ledger)
@@ -369,17 +391,26 @@ def screen(out):
         objects.append(obj)
     out.mkdir(parents=True, exist_ok=True)
     write_csv_gz(out / "source_ledger.csv.gz", ledger)
-    write_csv_gz(out / "eligible_measurements.csv.gz", pd.concat(measurements, ignore_index=True))
+    write_csv_gz(out / "eligible_measurements.csv.gz", pd.concat(measurements, ignore_index=True)
+                 if measurements else pd.DataFrame(columns=MEASUREMENT_COLUMNS))
     selected.to_csv(out / "candidate_filter_evidence.csv", index=False, float_format="%.12g")
     candidates = pd.DataFrame(objects)
     if not len(candidates):
         candidates = pd.DataFrame(columns=["candidate_id", "ra_deg", "dec_deg", "filters_passing", "n_filters_passing"])
     candidates.to_csv(out / "candidates.csv", index=False, float_format="%.12g")
-    pd.DataFrame(calibration).to_csv(out / "calibration.csv", index=False, float_format="%.12g")
+    pd.DataFrame(calibration, columns=CALIBRATION_COLUMNS).to_csv(out / "calibration.csv", index=False, float_format="%.12g")
+    screened_filters = [row["filter"] for row in summaries if row["screen_status"] == "screened"]
+    unassessed_filters = [row["filter"] for row in summaries if row["screen_status"] != "screened"]
+    scientific_status = "exploratory screening; novelty and pixels unverified; no confirmed discovery"
+    if not screened_filters:
+        scientific_status = "not assessed: no eligible sources under frozen cuts; candidate count not established"
+    elif unassessed_filters:
+        scientific_status = "partial " + scientific_status
     write_json(out / "summary.json", {"config_sha256": digest(ROOT / "cosmos_config.json"),
-               "tracks": summaries, "unique_candidates": len(objects),
-               "two_filter_candidates": sum(x["n_filters_passing"] == 2 for x in objects),
-               "scientific_status": "exploratory screening; novelty and pixels unverified; no confirmed discovery",
+               "tracks": summaries, "unique_candidates": None if unassessed_filters else len(objects),
+               "two_filter_candidates": None if unassessed_filters else sum(x["n_filters_passing"] == 2 for x in objects),
+               "candidate_records": len(objects), "screened_filters": screened_filters,
+               "unassessed_filters": unassessed_filters, "scientific_status": scientific_status,
                "reference_selection_limit": "Only sources detected in the first visit and unambiguously matched in all four same-filter visits; one-epoch transients are outside this screen.",
                "control_limit": "Same-epoch pairs diagnose instability but are not a calibrated false-discovery rate for the cross-epoch selection.",
                "projection_manifest_sha256": digest(ROOT / "cosmos_projection_manifest.json")})

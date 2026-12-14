@@ -1,0 +1,43 @@
+{
+  "schema": "open-space/roman-recovery-checkpoint/1",
+  "date": "2026-12-14",
+  "source_evidence_revision": "10bbc4da3ace638365c4838044c1fdac38064cee",
+  "checkpoint_scope": "Preserved acquisition metadata and offline software verification; observational screening remains pending.",
+  "scientific_status": "screening_pending",
+  "observational_counts": {
+    "eligible_sources": null,
+    "candidate_sources": null,
+    "confirmed_discoveries": null
+  },
+  "recorded_acquisition": {
+    "cosmos_inventory_datasets": 1774,
+    "cosmos_skycell_catalogs": 910,
+    "cosmos_skycell_advertised_bytes": 443158665,
+    "lmc_selected": 20,
+    "lmc_retrieved": 20,
+    "lmc_failed": 0,
+    "lmc_bytes": 938986239
+  },
+  "recorded_acquisition_independently_reproduced": false,
+  "metadata_sha256": {
+    "acquisition_summary.json": "9f24402865795487dc29299909e3c9bafdaab9e621d59c849f5d9e418443b0d1",
+    "cosmos_config.json": "6c69735d23317b3fa37ba9695d1c3407112efb5c83aa3f8a47cf784e4786518d",
+    "lmc/acquisition_summary.json": "c086812709d2a21de5dc57d425e4fed0a2579a454ae5087e8bfd66cd539515fd",
+    "lmc/screen_config.initial.json": "4f085162895f7e7070658f04ae663e4649d8df144e1ffa3afb544933a14e139c",
+    "lmc/screen_config.json": "55bd94611ffbf6dd9f2bb1aabebb0ca45de71f117b900a4d941cf0eb4b0996fa",
+    "cosmos-catalog-reference/field_reference.json": "af397d57d5c54a1869b260f55b294db682adbfaaa0079f53d351fc1a3b9181ba"
+  },
+  "missing_committed_field_evidence": [
+    "cosmos-catalog-reference/gaia_sources.csv",
+    "cosmos-catalog-reference/receipts/a8419ea77024ba43c0dc9f3b8bf9d68b8f378964ce74e6cfa01b738c0ce16c57.response"
+  ],
+  "blockers": [
+    "No committed COSMOS projection or screening outputs",
+    "LMC screening implementation and outputs absent",
+    "Original observational caches unavailable in this workspace",
+    "Gaia field-reference CSV and one response absent from the PR",
+    "Image checks, independent repetition, controls and source-specific novelty review not completed"
+  ],
+  "safe_entry_point": "python results/roman-commissioning-2026-12-13/verify_checkpoint.py",
+  "scope_limit": "Metadata consistency does not validate original archive bytes or prove zero candidates."
+}

@@ -11,6 +11,7 @@ import datetime as dt
 import hashlib
 import json
 import pathlib
+import re
 import urllib.parse
 import urllib.request
 
@@ -22,15 +23,24 @@ API = "https://mast.stsci.edu/search/roman_wfi/api/v0.1/retrieve_product"
 def fetch(row, destination):
     product = row["product"]
     name = product["filename"]
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", name) or ".." in name:
+        raise ValueError(f"Unsafe product filename: {name}")
     path = destination / name
     receipt_path = ROOT / "receipts" / (name + ".json")
-    if path.exists() and receipt_path.exists():
-        receipt = json.loads(receipt_path.read_text())
-        if (receipt.get("status") == 200 and path.stat().st_size == receipt["bytes"]
-                and hashlib.sha256(path.read_bytes()).hexdigest() == receipt["raw_sha256"]):
-            print("cached", name, flush=True)
-            return receipt
     url = API + "?" + urllib.parse.urlencode({"product_name": name})
+    previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else None
+    pinned = previous if previous and previous.get("outcome") == "retrieved" else None
+    if pinned and any(pinned.get(k) != v for k, v in {
+        "product_name": name, "dataset": row["fileSetName"], "url": url,
+        "expected_bytes": product["size"], "bytes": product["size"], "status": 200,
+    }.items()):
+        raise RuntimeError(f"Frozen product receipt mismatch: {name}; use a new campaign for changed inputs")
+    if path.exists() and pinned:
+        if (path.stat().st_size == pinned["bytes"] and
+                hashlib.sha256(path.read_bytes()).hexdigest() == pinned["raw_sha256"]):
+            print("cached", name, flush=True)
+            return pinned
+        raise RuntimeError(f"Cached product failed its pinned checksum: {name}")
     receipt = {"product_name": name, "dataset": row["fileSetName"],
                "url": url, "expected_bytes": product["size"],
                "started_utc": dt.datetime.now(dt.timezone.utc).isoformat()}
@@ -42,6 +52,8 @@ def fetch(row, destination):
         count = 0
         with urllib.request.urlopen(request, timeout=55) as response, temporary.open("wb") as output:
             receipt["status"] = response.status
+            if response.status != 200:
+                raise ValueError(f"Unexpected HTTP status: {response.status}")
             while True:
                 block = response.read(1024 * 1024)
                 if not block:
@@ -59,14 +71,23 @@ def fetch(row, destination):
             content.seek(-4, 2)
             if content.read(4) != b"PAR1":
                 raise ValueError("Parquet footer missing")
+        receipt.update(bytes=count, raw_sha256=digest.hexdigest())
+        if pinned and digest.hexdigest() != pinned["raw_sha256"]:
+            receipt["pinned_sha256"] = pinned["raw_sha256"]
+            raise ValueError("Archive bytes differ from the frozen receipt")
         temporary.replace(path)
-        receipt.update(bytes=count, raw_sha256=digest.hexdigest(), outcome="retrieved")
+        receipt["outcome"] = "retrieved"
     except Exception as exc:
         receipt.update(outcome="failed", error=repr(exc))
         if temporary.exists():
             temporary.unlink()
     receipt["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
-    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    # Preserve a successful frozen receipt even when a later restoration fails.
+    output_receipt = receipt_path.with_suffix(".retry.json") if pinned else receipt_path
+    temporary_receipt = output_receipt.with_suffix(output_receipt.suffix + ".partial")
+    temporary_receipt.write_text(json.dumps(receipt, indent=2) + "\n")
+    temporary_receipt.replace(output_receipt)
     print(receipt["outcome"], name, receipt.get("bytes", 0), receipt.get("error", ""), flush=True)
     return receipt
 
@@ -88,7 +109,7 @@ def main():
         receipts = list(pool.map(lambda row: fetch(row, args.cache), rows))
     summary = {"selected": len(rows), "retrieved": sum(r.get("outcome") == "retrieved" for r in receipts),
                "failed": sum(r.get("outcome") != "retrieved" for r in receipts),
-               "bytes": sum(r.get("bytes", 0) for r in receipts)}
+               "bytes": sum(r.get("bytes", 0) for r in receipts if r.get("outcome") == "retrieved")}
     (ROOT / "acquisition_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
     if summary["failed"]:

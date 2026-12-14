@@ -99,10 +99,15 @@ def query(name, endpoint, payload):
     if raw_path.exists() and receipt_path.exists():
         receipt = json.loads(receipt_path.read_text())
         body = raw_path.read_bytes()
-        if (receipt.get("complete") and receipt["url"] == url and
-                receipt["payload"] == payload and receipt["sha256"] == digest(body)):
+        if (receipt["url"] != url or receipt["payload"] != payload or
+                receipt["sha256"] != digest(body)):
+            raise RuntimeError(f"Frozen query receipt mismatch: {name}; use a new campaign for changed inputs")
+        if receipt.get("complete"):
             return json.loads(body)
-        raise RuntimeError(f"Frozen query receipt mismatch: {name}; use a new campaign for changed inputs")
+        # An interrupted/failed transport is retryable, but its evidence survives.
+        failed = f"{name}.failed-{receipt['sha256']}"
+        atomic(raw_path.with_name(failed + ".response.json"), body)
+        write_json(receipt_path.with_name(failed + ".receipt.json"), receipt)
     body, receipt = fetch_bytes(url, payload)
     write_json(receipt_path, receipt)
     atomic(raw_path, body)
@@ -181,20 +186,34 @@ def download_one(product, cache):
         raise ValueError(f"Unsafe product filename: {name}")
     path = cache / name
     receipt_path = ROOT / "receipts" / "catalogs" / (name + ".json")
-    if path.exists() and receipt_path.exists():
-        old = json.loads(receipt_path.read_text())
-        if old.get("complete") and digest(path.read_bytes()) == old["sha256"]:
+    url = API + "retrieve_product?" + urllib.parse.urlencode({"product_name": name})
+    old = json.loads(receipt_path.read_text()) if receipt_path.exists() else None
+    pinned = old if old and old.get("complete") else None
+    if pinned and any(pinned.get(k) != v for k, v in {
+        "filename": name, "dataset": product["dataset"], "url": url,
+        "expected_bytes": int(product["size"]), "bytes": int(product["size"]),
+    }.items()):
+        raise RuntimeError(f"Frozen product receipt mismatch: {name}; use a new campaign for changed inputs")
+    if path.exists() and pinned:
+        if path.stat().st_size == int(product["size"]) and digest(path.read_bytes()) == pinned["sha256"]:
             return old
         raise RuntimeError(f"Cached product failed its pinned checksum: {name}")
-    url = API + "retrieve_product?" + urllib.parse.urlencode({"product_name": name})
     body, receipt = fetch_bytes(url, expected_size=int(product["size"]))
+    try:
+        local_path = str(path.resolve().relative_to(ROOT.parents[1]))
+    except ValueError:
+        local_path = str(path.resolve())
     receipt.update(filename=name, dataset=product["dataset"], expected_bytes=int(product["size"]),
-                   local_path=str(path.relative_to(ROOT.parents[1])))
+                   local_path=local_path)
     if receipt["complete"] and (body[:4] != b"PAR1" or body[-4:] != b"PAR1"):
         receipt.update(complete=False, format_error="Missing Parquet framing")
+    if receipt["complete"] and pinned and receipt["sha256"] != pinned["sha256"]:
+        receipt.update(complete=False, pinned_sha256=pinned["sha256"],
+                       checksum_error="Archive bytes differ from the frozen receipt")
     if receipt["complete"]:
         atomic(path, body)
-    write_json(receipt_path, receipt)
+    # A failed restoration must never replace the checksum that pinned the input.
+    write_json(receipt_path.with_suffix(".retry.json") if pinned else receipt_path, receipt)
     return receipt
 
 
