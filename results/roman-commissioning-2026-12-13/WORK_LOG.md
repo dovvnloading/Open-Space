@@ -32,6 +32,12 @@ Added [the consolidated checkpoint](CHECKPOINT.md), a compact [machine-readable 
 
 Fixed acquisition receipt preservation and restoration checks, empty COSMOS coverage handling, and candidate/field-query resume edge cases. All 23 focused offline synthetic tests passed, Python compilation passed, and the six pinned metadata hashes verified. Commands, scope and remaining work are in `CHECKPOINT.md`. Thresholds, frozen selections and existing observational evidence were not changed.
 
-## Current scientific status
+## Checkpoint 4 — executable frozen analysis, 2026-12-14
+
+Implemented the missing LMC numerical screen and documented its algorithm choices in [lmc/METHOD.md](lmc/METHOD.md) before opening observational photometry. Added independent held-out, aperture, sign-flip and zero-jump tests with full source accounting. Hardened COSMOS projection to process one narrow product/visit at a time and preserve inconclusive calibration outcomes.
+
+All 51 focused synthetic tests passed before execution. New bounded runners enforce the existing product selections, original receipt checks and per-track 1,000,000,000-byte transfer budgets. A branch-local GitHub workflow runs software checks first, executes both selections outside chat, retains full derived ledgers as artifacts and commits only capped compact packets under `execution/<run>-<attempt>/`. Raw catalogs stay out of chat and published artifacts. No threshold or selection was changed.
+
+## Current scientific status before the first workflow execution
 
 **Screening remains pending; the eligible-source and candidate counts are not established.** No completed source-screening outputs are committed in this PR. Software verification is separate from observational validation. The reviewable deliverable is an acquisition and software checkpoint with explicit missing evidence, not a completed discovery campaign. Update scientific counts only from saved, reproducible measurements.

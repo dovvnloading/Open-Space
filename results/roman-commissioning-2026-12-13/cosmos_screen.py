@@ -36,7 +36,11 @@ CALIBRATION_COLUMNS = ["visit_index", "skycell", "offset_mag", "empirical_pair_s
 
 
 def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    value = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            value.update(chunk)
+    return value.hexdigest()
 
 
 def write_json(path, value):
@@ -47,10 +51,10 @@ def write_json(path, value):
 def write_csv_gz(path, frame):
     path.parent.mkdir(parents=True, exist_ok=True)
     # Stable gzip header, full float precision; this is a projection, not a fit.
-    text = frame.to_csv(index=False, float_format="%.17g")
     with path.open("wb") as f:
         with gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) as g:
-            g.write(text.encode())
+            with io.TextIOWrapper(g, encoding="utf-8", newline="") as text:
+                frame.to_csv(text, index=False, float_format="%.17g")
 
 
 def xyz(ra, dec):
@@ -91,7 +95,7 @@ def deduplicate(frame, radius):
         a, b = find(a), find(b)
         if a != b:
             parent[max(a, b)] = min(a, b)
-    roots = np.array([find(i) for i in range(len(frame))])
+    roots = np.array([find(i) for i in range(len(frame))], dtype=int)
     kept = np.flatnonzero(roots == np.arange(len(frame)))
     result = frame.iloc[kept].copy()
     result["duplicate_copies"] = np.bincount(roots, minlength=len(frame))[kept]
@@ -103,6 +107,11 @@ def project(cache, output):
 
     config = json.loads((ROOT / "cosmos_config.json").read_text())
     plan = json.loads((ROOT / "cosmos_catalog_plan.json").read_text())
+    # Stage one narrow product at a time, then reduce one visit at a time.
+    # The complete selection must not remain resident as 910 DataFrames.
+    output = output.resolve()
+    staging = output / ".product-projections"
+    staging.mkdir(parents=True, exist_ok=True)
     groups, products = {}, []
     for number, product in enumerate(plan["products"], 1):
         name = product["filename"]
@@ -143,7 +152,9 @@ def project(cache, output):
         frame["filter"] = filt
         frame["time_first"] = first
         frame["time_last"] = meta["roman.meta.coadd_info.time_last"]
-        groups.setdefault((filt, visit), []).append(frame)
+        staged = staging / (name + ".csv.gz")
+        write_csv_gz(staged, frame)
+        groups.setdefault((filt, visit), []).append(staged)
         products.append({"product": name, "archive_sha256": receipt["sha256"],
                          "rows": table.num_rows, "finite_positions": int(finite.sum()),
                          "filter": filt, "visit": visit, "time_first": first,
@@ -154,24 +165,34 @@ def project(cache, output):
             print(f"Projecting {number}/{len(plan['products'])}", flush=True)
     visits = []
     parent_sets = {}
-    for (filt, visit), frames in sorted(groups.items()):
-        frame = pd.concat(frames, ignore_index=True)
+    for (filt, visit), paths in sorted(groups.items()):
+        frame = pd.concat((pd.read_csv(path) for path in paths), ignore_index=True)
         raw_count = len(frame)
         frame = deduplicate(frame, config["duplicate_radius_arcsec"])
         path = output / f"{filt}_{visit}.csv.gz"
         write_csv_gz(path, frame)
-        pset = set(p for row in products if row["visit"] == visit for p in row["parents"])
+        visit_products = [row for row in products if row["visit"] == visit and row["filter"] == filt]
+        pset = set(p for row in visit_products for p in row["parents"])
         for other_visit, other_set in parent_sets.items():
             if pset & other_set:
                 raise ValueError(f"Visits share parent exposures: {visit}, {other_visit}")
-        parent_sets[visit] = pset
-        visits.append({"file": str(path.relative_to(ROOT)), "sha256": digest(path), "filter": filt,
+        parent_sets[(filt, visit)] = pset
+        try:
+            projection_path = str(path.relative_to(ROOT.resolve()))
+        except ValueError:
+            projection_path = str(path)
+        visits.append({"file": projection_path, "sha256": digest(path), "filter": filt,
                        "visit": visit, "raw_rows": raw_count, "deduplicated_rows": len(frame),
-                       "time_first": frame.time_first.min(), "time_last": frame.time_last.max(),
+                       "time_first": min(row["time_first"] for row in visit_products),
+                       "time_last": max(row["time_last"] for row in visit_products),
                        "parent_exposures": sorted(pset)})
         print(f"Projected {filt} {visit}: {raw_count} rows -> {len(frame)} distinct detections", flush=True)
+        for staged in paths:
+            staged.unlink()
+    staging.rmdir()
     write_json(ROOT / "cosmos_projection_manifest.json", {"products": products, "visits": visits,
-               "config_sha256": digest(ROOT / "cosmos_config.json"), "input_product_count": len(products)})
+               "config_sha256": digest(ROOT / "cosmos_config.json"),
+               "screen_code_sha256": digest(Path(__file__)), "input_product_count": len(products)})
 
 
 def associate(frames, radius):
@@ -320,24 +341,44 @@ def screen(out):
             cal &= (f.aper04_flux / f.aper04_flux_err).to_numpy() >= config["calibrator_minimum_snr"]
             cal &= f.nn_distance.to_numpy() >= config["calibrator_minimum_neighbor_arcsec"]
         met = {}
-        for aperture in ("aper04", "aper08"):
-            flux = np.column_stack([f[aperture + "_flux"] for f in aa])
-            error = np.column_stack([f[aperture + "_flux_err"] for f in aa])
-            mags = 31.4 - 2.5 * np.log10(flux)
-            formal = (2.5 / np.log(10)) * error / flux
-            corrected, total_error, cal_rows = calibrate(mags, formal, cal, cells, config)
-            calibration.extend(dict(row, filter=filt, aperture=aperture) for row in cal_rows)
-            met[aperture] = metrics(corrected, total_error)
-            for j, f in enumerate(aa):
-                rows = pd.DataFrame({"reference_row": keep, "filter": filt, "visit_index": j,
-                                     "visit": vv[j]["visit"], "product": f["product"], "label": f.label,
-                                     "aperture": aperture, "flux_njy": flux[:, j], "flux_err_njy": error[:, j],
-                                     "raw_mag": mags[:, j], "calibrated_mag": corrected[:, j],
-                                     "total_mag_err": total_error[:, j], "ra_deg": f.ra, "dec_deg": f.dec,
-                                     "match_sep_arcsec": sep[keep, j], "skycell": f.skycell,
-                                     "nn_distance_arcsec": f.nn_distance, "fwhm_arcsec": f.fwhm,
-                                     "time_first": f.time_first, "time_last": f.time_last})
-                measurements.append(rows)
+        # Commit a filter's measurements only after both aperture calibrations
+        # succeed. An inadequate comparison population is missing evidence.
+        track_calibration, track_measurements = [], []
+        try:
+            for aperture in ("aper04", "aper08"):
+                flux = np.column_stack([f[aperture + "_flux"] for f in aa])
+                error = np.column_stack([f[aperture + "_flux_err"] for f in aa])
+                mags = 31.4 - 2.5 * np.log10(flux)
+                formal = (2.5 / np.log(10)) * error / flux
+                corrected, total_error, cal_rows = calibrate(mags, formal, cal, cells, config)
+                track_calibration.extend(dict(row, filter=filt, aperture=aperture) for row in cal_rows)
+                met[aperture] = metrics(corrected, total_error)
+                for j, f in enumerate(aa):
+                    rows = pd.DataFrame({"reference_row": keep, "filter": filt, "visit_index": j,
+                                         "visit": vv[j]["visit"], "product": f["product"], "label": f.label,
+                                         "aperture": aperture, "flux_njy": flux[:, j], "flux_err_njy": error[:, j],
+                                         "raw_mag": mags[:, j], "calibrated_mag": corrected[:, j],
+                                         "total_mag_err": total_error[:, j], "ra_deg": f.ra, "dec_deg": f.dec,
+                                         "match_sep_arcsec": sep[keep, j], "skycell": f.skycell,
+                                         "nn_distance_arcsec": f.nn_distance, "fwhm_arcsec": f.fwhm,
+                                         "time_first": f.time_first, "time_last": f.time_last})
+                    track_measurements.append(rows)
+        except ValueError as exc:
+            if str(exc) not in ("No finite calibration measurements", "Insufficient global calibration population"):
+                raise
+            ledger.loc[keep, "eligible"] = True
+            ledger.loc[keep, "status"] = "insufficient_global_calibrators"
+            summaries.append({"filter": filt, "reference_detections": len(base),
+                              "matched_four_visits": int(matched.sum()), "eligible": len(keep),
+                              "calibrators": int(cal.sum()), "screen_pass": None,
+                              "screen_status": "not_assessed_insufficient_calibrators",
+                              "same_epoch_control_pairs": 0, "same_epoch_large_change_pairs": None,
+                              "eligibility_outcomes": ledger.status.value_counts().to_dict()})
+            ledgers.append(ledger)
+            print(f"{filt}: {len(keep)} eligible sources; insufficient calibrators; screening not assessed", flush=True)
+            continue
+        calibration.extend(track_calibration)
+        measurements.extend(track_measurements)
         p, q = met["aper04"], met["aper08"]
         passed = ((np.abs(p["delta_mag"]) >= config["minimum_change_mag"]) &
                   (p["z"] >= config["minimum_combined_z"]) &
@@ -403,7 +444,7 @@ def screen(out):
     unassessed_filters = [row["filter"] for row in summaries if row["screen_status"] != "screened"]
     scientific_status = "exploratory screening; novelty and pixels unverified; no confirmed discovery"
     if not screened_filters:
-        scientific_status = "not assessed: no eligible sources under frozen cuts; candidate count not established"
+        scientific_status = "not assessed under frozen coverage or calibration requirements; candidate count not established"
     elif unassessed_filters:
         scientific_status = "partial " + scientific_status
     write_json(out / "summary.json", {"config_sha256": digest(ROOT / "cosmos_config.json"),

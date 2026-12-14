@@ -1,0 +1,152 @@
+name: Roman commissioning frozen analysis
+
+on:
+  push:
+    branches: [research/roman-commissioning-2026-12-13]
+    paths:
+      - '.github/workflows/roman-commissioning.yml'
+      - 'results/roman-commissioning-2026-12-13/run_cosmos.py'
+      - 'results/roman-commissioning-2026-12-13/run_lmc.py'
+      - 'results/roman-commissioning-2026-12-13/cosmos_screen.py'
+      - 'results/roman-commissioning-2026-12-13/lmc/screen.py'
+      - 'results/roman-commissioning-2026-12-13/acquire.py'
+      - 'results/roman-commissioning-2026-12-13/lmc/acquire_lmc.py'
+      - 'results/roman-commissioning-2026-12-13/requirements-execution.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roman-commissioning-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  software:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            results/roman-commissioning-2026-12-13
+            open_space
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r results/roman-commissioning-2026-12-13/requirements-execution.txt
+      - name: Verify software with synthetic inputs before observations
+        run: python -m unittest discover -s results/roman-commissioning-2026-12-13 -p 'test_*.py' -v
+
+  measure:
+    needs: software
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [lmc, cosmos]
+    env:
+      ROMAN_TRACK: ${{ matrix.track }}
+      ROMAN_RUN_DIR: runs/roman-${{ github.run_id }}-${{ github.run_attempt }}/${{ matrix.track }}
+      ROMAN_PACKET_DIR: compact/${{ matrix.track }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            results/roman-commissioning-2026-12-13
+            open_space
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r results/roman-commissioning-2026-12-13/requirements-execution.txt
+      - name: Execute the frozen selection under its original budget
+        id: measurement
+        continue-on-error: true
+        run: |
+          python "results/roman-commissioning-2026-12-13/run_${ROMAN_TRACK}.py" \
+            --run-dir "$ROMAN_RUN_DIR" --publish-dir "$ROMAN_PACKET_DIR"
+      - name: Preserve compact results and explicit failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roman-${{ matrix.track }}-compact
+          path: ${{ env.ROMAN_PACKET_DIR }}/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Preserve full derived ledgers and provenance, without original catalogs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roman-${{ matrix.track }}-evidence
+          path: ${{ env.ROMAN_RUN_DIR }}/evidence/
+          retention-days: 30
+          compression-level: 9
+          if-no-files-found: warn
+      - name: Propagate incomplete execution
+        if: steps.measurement.outcome != 'success'
+        run: exit 1
+
+  record:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      ROMAN_RECORD_ROOT: results/roman-commissioning-2026-12-13/execution/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/roman-commissioning-2026-12-13
+          filter: blob:none
+          sparse-checkout: |
+            results/roman-commissioning-2026-12-13
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roman-*-compact
+          path: compact-results
+      - name: Validate packet limits before recording results
+        run: |
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          root = Path(os.environ['ROMAN_RECORD_ROOT'])
+          for track in ('lmc', 'cosmos'):
+              source = Path('compact-results') / f'roman-{track}-compact'
+              files = list(source.rglob('*')) if source.exists() else []
+              if any(p.is_symlink() for p in files):
+                  raise SystemExit('Unexpected symlink in compact result')
+              if sum(p.stat().st_size for p in files if p.is_file()) > 256 * 1024:
+                  raise SystemExit('Compact result exceeds256KiB cap')
+              destination = root / track
+              if not (source / 'status.json').is_file():
+                  destination.mkdir(parents=True, exist_ok=True)
+                  (destination / 'status.json').write_text(json.dumps({
+                      'state': 'failed', 'stage': 'workflow', 'track': track,
+                      'scientific_status': 'not_assessed',
+                      'error': 'Numerical job did not produce a compact packet',
+                      'run_id': os.environ['GITHUB_RUN_ID'],
+                      'code_revision': os.environ['GITHUB_SHA']
+                  }, indent=2) + '\n')
+              else:
+                  shutil.copytree(source, destination)
+          PY
+      - name: Commit only bounded numerical results to the existing research branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$ROMAN_RECORD_ROOT"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record bounded Roman execution $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            git pull --rebase origin research/roman-commissioning-2026-12-13
+            git push origin HEAD:research/roman-commissioning-2026-12-13
+          fi

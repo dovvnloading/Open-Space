@@ -32,7 +32,7 @@ class EmptyCoverageTests(unittest.TestCase):
         self.assertEqual(distances.shape, (0, 2))
         self.assertEqual(matched.shape, (0,))
 
-    def run_screen(self, root, rejected_filters):
+    def run_screen(self, root, rejected_filters, uncalibrated_filters=()):
         config = json.loads((HERE / "cosmos_config.json").read_text())
         SCREEN.write_json(root / "cosmos_config.json", config)
         visits = []
@@ -53,6 +53,9 @@ class EmptyCoverageTests(unittest.TestCase):
                     frame.loc[12:22, "aper04_flux_err"] = 200.0
                     if j == 3:
                         frame = frame.iloc[:23]  # One source lacks four-visit coverage.
+                if filt in uncalibrated_filters:
+                    # SNR 20 is eligible but below the frozen SNR 30 calibrator cut.
+                    frame.loc[:, "aper04_flux_err"] = 50.0
                 path = root / f"synthetic-{filt}-{j}.csv.gz"
                 SCREEN.write_csv_gz(path, frame)
                 visits.append({"filter": filt, "visit": f"synthetic-{filt}-{j}",
@@ -105,6 +108,46 @@ class EmptyCoverageTests(unittest.TestCase):
             self.assertIsNone(summary["unique_candidates"])
             self.assertEqual(summary["candidate_records"], 0)
             self.assertTrue(summary["scientific_status"].startswith("partial "))
+
+    def test_missing_calibrators_preserves_eligible_sources_and_unknown_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            summary = self.run_screen(root, set(), {"F158"})
+            self.assertEqual(summary["screened_filters"], ["F062"])
+            self.assertEqual(summary["unassessed_filters"], ["F158"])
+            self.assertIsNone(summary["unique_candidates"])
+            track = next(row for row in summary["tracks"] if row["filter"] == "F158")
+            self.assertEqual(track["eligible"], 24)
+            self.assertEqual(track["calibrators"], 0)
+            self.assertIsNone(track["screen_pass"])
+            self.assertIsNone(track["same_epoch_large_change_pairs"])
+            self.assertEqual(track["screen_status"], "not_assessed_insufficient_calibrators")
+            ledger = pd.read_csv(root / "out" / "source_ledger.csv.gz")
+            unassessed = ledger[ledger["filter"] == "F158"]
+            self.assertEqual(len(unassessed), 24)
+            self.assertTrue(unassessed.eligible.all())
+            self.assertEqual(set(unassessed.status), {"insufficient_global_calibrators"})
+            measurements = pd.read_csv(root / "out" / "eligible_measurements.csv.gz")
+            self.assertEqual(set(measurements["filter"]), {"F062"})
+
+    def test_late_calibration_failure_does_not_publish_partial_measurements(self):
+        original = SCREEN.calibrate
+
+        def fail_second_aperture(*args):
+            if call_count[0] % 2:
+                call_count[0] += 1
+                raise ValueError("Insufficient global calibration population")
+            call_count[0] += 1
+            return original(*args)
+
+        call_count = [0]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(SCREEN, "calibrate", fail_second_aperture):
+            root = Path(tmp)
+            summary = self.run_screen(root, set())
+            self.assertIsNone(summary["unique_candidates"])
+            self.assertEqual(summary["screened_filters"], [])
+            self.assertTrue(pd.read_csv(root / "out" / "eligible_measurements.csv.gz").empty)
+            self.assertTrue(pd.read_csv(root / "out" / "calibration.csv").empty)
 
 
 if __name__ == "__main__":
