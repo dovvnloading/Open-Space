@@ -65,6 +65,8 @@ def verify(root=ROOT):
     ):
         raise ValueError("This metadata-only checkpoint cannot establish observational counts")
     return {
+        "snapshot_scope": "historical metadata recovery, not current observational status",
+        "current_result_report": "RESULTS.md",
         "metadata_consistent": True,
         "metadata_files_verified": len(EVIDENCE_FILES),
         "scientific_status": checkpoint["scientific_status"],

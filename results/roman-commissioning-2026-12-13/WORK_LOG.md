@@ -77,3 +77,21 @@ Exact source hashes and attempt history are in [review_summary.json](review_summ
 
 The historical `checkpoint.json` and its verifier continue to describe the
 initial metadata recovery; they are not the current scientific status.
+
+## Checkpoint 7 — empty COSMOS catalog diagnosis
+
+COSMOS-only workflow `49310384590` retrieved all 910 selected catalogs within
+the 443,158,665-byte advertised total, then stopped because one skycell omitted
+the required aperture columns. A metadata-only diagnostic in workflow
+`49313008098` read 35,974 footer/trailer bytes, no column data, and proved that
+this product has zero rows. The diagnostic is committed under `diagnostics/`.
+
+The minimal correction permits missing aperture columns only in footer-proven
+empty catalogs, preserves explicit empty-product provenance and visit coverage,
+and still rejects nonempty products without required measurements. The frozen
+photometric rules and byte budget remain unchanged. [RESULTS.md](RESULTS.md) is
+now the report entry point; its COSMOS section remains explicit about pending
+measurement until the corrected numerical job completes.
+
+All 83 campaign tests passed after the empty-catalog correction, including the
+existing projection tests with truthful synthetic footer and table row counts.

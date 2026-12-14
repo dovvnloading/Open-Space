@@ -55,9 +55,10 @@ class ProjectionTests(unittest.TestCase):
                     names=list(frame.columns),
                     metadata={key.encode(): value.encode() for key, value in metadata.items()},
                     field=lambda name: types.SimpleNamespace(metadata={b"unit": b"nJy"}))
-                table = types.SimpleNamespace(schema=schema, num_rows=2, to_pandas=lambda: frame.copy())
+                table = types.SimpleNamespace(schema=schema, num_rows=len(frame), to_pandas=lambda: frame.copy())
                 parquet = types.ModuleType("pyarrow.parquet")
                 parquet.read_schema = lambda path: schema
+                parquet.read_metadata = lambda path: types.SimpleNamespace(num_rows=len(frame))
                 parquet.read_table = lambda path, columns: table if columns == screen.FIELDS else None
                 arrow = types.ModuleType("pyarrow")
                 arrow.parquet = parquet
@@ -111,9 +112,10 @@ class ProjectionTests(unittest.TestCase):
                 schema = types.SimpleNamespace(
                     names=list(frame.columns), metadata={k.encode(): v.encode() for k, v in meta.items()},
                     field=lambda field: types.SimpleNamespace(metadata={b"unit": b"nJy"}))
-                tables[name] = types.SimpleNamespace(schema=schema, num_rows=1, to_pandas=lambda f=frame: f.copy())
+                tables[name] = types.SimpleNamespace(schema=schema, num_rows=len(frame), to_pandas=lambda f=frame: f.copy())
             parquet, arrow = types.ModuleType("pyarrow.parquet"), types.ModuleType("pyarrow")
             parquet.read_schema = lambda path: tables[path.name].schema
+            parquet.read_metadata = lambda path: types.SimpleNamespace(num_rows=tables[path.name].num_rows)
 
             def read_table(path, columns):
                 table = tables[path.name]

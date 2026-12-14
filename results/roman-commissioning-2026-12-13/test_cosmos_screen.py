@@ -4,7 +4,9 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
+from types import ModuleType, SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -15,6 +17,84 @@ HERE = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("cosmos_screen", HERE / "cosmos_screen.py")
 SCREEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(SCREEN)
+
+
+class ProjectionSchemaTests(unittest.TestCase):
+    def catalog(self, root, rows, missing, unit=b"nJy"):
+        """Mock only the Parquet reader; exercise projection and its saved manifest."""
+        metadata = {"roman.meta.telescope": "ROMAN", "roman.meta.program.category": "COM",
+                    "roman.meta.model_type": "MosaicSourceCatalogModel",
+                    "roman.meta.coadd_info.time_first": "2026-10-24",
+                    "roman.meta.coadd_info.time_last": "2026-10-24",
+                    "roman.meta.instrument.optical_element": "F158",
+                    "roman.meta.observation.exposure_grouping": "synthetic-visit",
+                    "roman.meta.wcsinfo.image_shape.1": "4000",
+                    "roman.meta.wcsinfo.image_shape.0": "4000",
+                    "roman.meta.wcsinfo.skycell_name": "synthetic-cell",
+                    "roman.meta.resample.members.0": "synthetic-parent"}
+        fields = [name for name in SCREEN.FIELDS if name not in missing]
+        schema = SimpleNamespace(names=fields, metadata={k.encode(): v.encode() for k, v in metadata.items()},
+                                 field=lambda name: SimpleNamespace(metadata={b"unit": unit}
+                                       if name in SCREEN.APERTURE_FIELDS else {}))
+        frame = pd.DataFrame({name: np.zeros(rows, dtype=float) for name in fields})
+        table = SimpleNamespace(num_rows=rows, to_pandas=lambda: frame.copy())
+        arrow, parquet = ModuleType("pyarrow"), ModuleType("pyarrow.parquet")
+        parquet.read_schema = lambda path: schema
+        parquet.read_metadata = lambda path: SimpleNamespace(num_rows=rows)
+        parquet.read_table = lambda path, columns: table
+        arrow.parquet = parquet
+        cache = root / "cache"
+        cache.mkdir()
+        path = cache / "synthetic.parquet"
+        path.write_bytes(b"synthetic catalog for mocked Parquet reader")
+        SCREEN.write_json(root / "cosmos_config.json", {"filters": ["F158"], "duplicate_radius_arcsec": 0.1})
+        SCREEN.write_json(root / "cosmos_catalog_plan.json", {"products": [{"filename": path.name}]})
+        SCREEN.write_json(root / "receipts" / "catalogs" / (path.name + ".json"),
+                          {"complete": True, "sha256": SCREEN.digest(path)})
+        return cache, path, {"pyarrow": arrow, "pyarrow.parquet": parquet}
+
+    def test_empty_catalog_missing_apertures_preserves_product_and_visit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache, path, modules = self.catalog(root, 0, SCREEN.APERTURE_FIELDS)
+            staged_dtypes = []
+            original = SCREEN.write_csv_gz
+
+            def save(destination, frame):
+                if destination.parent.name == ".product-projections":
+                    staged_dtypes.extend(str(frame[field].dtype) for field in SCREEN.APERTURE_FIELDS)
+                original(destination, frame)
+
+            with patch.object(SCREEN, "ROOT", root), patch.object(SCREEN, "write_csv_gz", save), patch.dict(sys.modules, modules), contextlib.redirect_stdout(io.StringIO()):
+                SCREEN.project(cache, root / "out")
+            manifest = json.loads((root / "cosmos_projection_manifest.json").read_text())
+            self.assertEqual(manifest["input_product_count"], 1)
+            product = manifest["products"][0]
+            self.assertEqual(product["disposition"], "empty_catalog")
+            self.assertEqual(product["rows"], 0)
+            self.assertEqual(product["archive_sha256"], SCREEN.digest(path))
+            self.assertEqual(set(product["missing_columns"]), set(SCREEN.APERTURE_FIELDS))
+            self.assertEqual(staged_dtypes, ["float64"] * 4)
+            visit = manifest["visits"][0]
+            self.assertEqual(visit["visit"], "synthetic-visit")
+            self.assertEqual(visit["parent_exposures"], ["synthetic-parent"])
+            self.assertEqual(visit["raw_rows"], 0)
+            self.assertTrue(pd.read_csv(root / visit["file"]).empty)
+
+    def test_nonempty_catalog_missing_apertures_still_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache, _, modules = self.catalog(root, 1, SCREEN.APERTURE_FIELDS)
+            with patch.object(SCREEN, "ROOT", root), patch.dict(sys.modules, modules), self.assertRaisesRegex(ValueError, "Missing required source columns"):
+                SCREEN.project(cache, root / "out")
+            self.assertFalse((root / "cosmos_projection_manifest.json").exists())
+
+    def test_empty_catalog_present_aperture_still_requires_njy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache, _, modules = self.catalog(root, 0, SCREEN.APERTURE_FIELDS[1:], unit=b"Jy")
+            with patch.object(SCREEN, "ROOT", root), patch.dict(sys.modules, modules), self.assertRaisesRegex(ValueError, "Unexpected flux unit"):
+                SCREEN.project(cache, root / "out")
 
 
 class EmptyCoverageTests(unittest.TestCase):

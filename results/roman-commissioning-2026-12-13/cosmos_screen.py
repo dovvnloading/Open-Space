@@ -28,6 +28,7 @@ FIELDS = ["label", "ra", "dec", "x_centroid", "y_centroid", "fwhm",
           "aper04_flux", "aper04_flux_err", "aper08_flux", "aper08_flux_err"]
 QUALITY_FLAGS = ("warning_flags", "image_flags", "image_flags2")
 OPTIONAL_PSF_FIELDS = ("psf_flags", "psf_gof", "psf_flux", "psf_flux_err")
+APERTURE_FIELDS = ("aper04_flux", "aper04_flux_err", "aper08_flux", "aper08_flux_err")
 MEASUREMENT_COLUMNS = ["reference_row", "filter", "visit_index", "visit", "product", "label",
                        "aperture", "flux_njy", "flux_err_njy", "raw_mag", "calibrated_mag",
                        "total_mag_err", "ra_deg", "dec_deg", "match_sep_arcsec", "skycell",
@@ -123,11 +124,14 @@ def project(cache, output):
             raise ValueError(f"Original product checksum failure: {name}")
         try:
             schema = pq.read_schema(path)
+            source_rows = pq.read_metadata(path).num_rows
             missing = [field for field in FIELDS if field not in schema.names]
             meta = {k.decode(): v.decode() for k, v in (schema.metadata or {}).items()}
         except Exception as exc:
             raise ValueError(f"Invalid catalog schema: {name} ({type(exc).__name__})") from exc
-        required_missing = [field for field in missing if field not in QUALITY_FLAGS + OPTIONAL_PSF_FIELDS]
+        required_missing = [field for field in missing
+                            if field not in QUALITY_FLAGS + OPTIONAL_PSF_FIELDS
+                            and not (source_rows == 0 and field in APERTURE_FIELDS)]
         if required_missing:
             raise ValueError(f"Missing required source columns: {name}: {', '.join(required_missing)}")
         required_meta = ("roman.meta.coadd_info.time_first", "roman.meta.coadd_info.time_last",
@@ -151,7 +155,9 @@ def project(cache, output):
             raise ValueError(f"Repeated parent exposure in {name}")
         if filt not in config["filters"]:
             raise ValueError(f"Unfrozen filter: {name}: {filt}")
-        for field in ("aper04_flux", "aper04_flux_err", "aper08_flux", "aper08_flux_err"):
+        for field in APERTURE_FIELDS:
+            if field in missing:  # Only a footer-confirmed empty catalog can omit measurements.
+                continue
             if (schema.field(field).metadata or {}).get(b"unit") != b"nJy":
                 raise ValueError(f"Unexpected flux unit: {name}: {field}")
         try:
@@ -163,11 +169,16 @@ def project(cache, output):
             table = pq.read_table(path, columns=[field for field in FIELDS if field not in missing])
         except Exception as exc:
             raise ValueError(f"Cannot read selected source columns: {name} ({type(exc).__name__})") from exc
+        if table.num_rows != source_rows:
+            raise ValueError(f"Catalog row count changed during projection: {name}")
         frame = table.to_pandas()
         # Unknown quality must never be confused with an observed zero bitmask.
         # PSF columns are unused diagnostics in this aperture-based screen.
         for field in missing:
-            frame[field] = -1 if field in QUALITY_FLAGS else np.nan
+            if field in APERTURE_FIELDS:
+                frame[field] = pd.Series(index=frame.index, dtype="float64")
+            else:
+                frame[field] = -1 if field in QUALITY_FLAGS else np.nan
         known_quality = np.ones(len(frame), dtype=bool)
         for field in QUALITY_FLAGS:
             values = pd.to_numeric(frame[field], errors="coerce")
@@ -191,6 +202,7 @@ def project(cache, output):
         groups.setdefault((filt, visit), []).append(staged)
         products.append({"product": name, "archive_sha256": receipt["sha256"],
                          "rows": table.num_rows, "finite_positions": int(finite.sum()),
+                         "disposition": "empty_catalog" if source_rows == 0 else "projected",
                          "missing_columns": missing,
                          "missing_quality_columns": [field for field in missing if field in QUALITY_FLAGS],
                          "unknown_quality_rows": int((~known_quality).sum()),
@@ -231,7 +243,7 @@ def project(cache, output):
     write_json(ROOT / "cosmos_projection_manifest.json", {"products": products, "visits": visits,
                "config_sha256": digest(ROOT / "cosmos_config.json"),
                "screen_code_sha256": digest(Path(__file__)), "input_product_count": len(products),
-               "schema_policy": "Absent/null quality flags are unknown (-1), never zero; unknown-quality rows are ineligible. Missing unused PSF diagnostics are NaN. Required measurement columns must exist."})
+               "schema_policy": "Absent/null quality flags are unknown (-1), never zero; unknown-quality rows are ineligible. Missing unused PSF diagnostics are NaN. Footer-confirmed empty catalogs may omit aperture measurement columns; nonempty catalogs must contain them."})
 
 
 def associate(frames, radius):

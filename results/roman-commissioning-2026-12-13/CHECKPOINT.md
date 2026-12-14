@@ -1,14 +1,15 @@
 # Roman commissioning recovery checkpoint
 
-**Historical recovery snapshot:** the missing LMC implementation described below
-has since been completed and tested. See [the current work log](WORK_LOG.md) and
-[the frozen LMC implementation](lmc/METHOD.md) for the execution stage. The
-metadata-only `checkpoint.json` remains a record of the initial recovery, not a
-live substitute for measured workflow results.
+**Historical recovery snapshot — superseded for current status.** Start with
+[the measured results](RESULTS.md), [the complete 24-row LMC review](LMC_REVIEW.csv),
+and [the current work log](WORK_LOG.md). LMC implementation and screening have
+since been completed, with measured coverage gaps stated in the results. The
+metadata-only `checkpoint.json` and its verifier preserve the initial recovery
+state; their pending statuses and blockers below are historical.
 
-**Observational screening is unfinished. The number of eligible sources and
-candidate sources is not established.** This PR preserves acquisition work and
-tested screening utilities; it does not contain a completed discovery result.
+**Status at the initial recovery:** observational screening was unfinished and
+eligible/candidate source counts were not established. The snapshot preserved
+acquisition work and tested utilities without a completed discovery result.
 The recovery on 2026-12-14 examined small documents, source code, configuration,
 acquisition summaries and file listings. It did not open the large inventories,
 raw responses, source catalogs or original observations, or download replacements.
