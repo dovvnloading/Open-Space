@@ -4,8 +4,7 @@
   "candidate_records": 24,
   "catalog_coverage": {
     "gaia_classification": {
-      "empty_success": 22,
-      "error": 1,
+      "empty_success": 23,
       "matches": 1
     },
     "gaia_summary": {
@@ -13,14 +12,12 @@
       "matches": 1
     },
     "vsx": {
-      "empty_success": 22,
-      "error": 1,
+      "empty_success": 23,
       "matches": 1
     }
   },
   "catalog_disposition_counts": {
-    "incomplete_queries": 2,
-    "no_match_in_completed_queries": 21,
+    "no_match_in_completed_queries": 23,
     "possible_known_variable_counterparts": 1
   },
   "catalogs": [
@@ -28,9 +25,9 @@
     "gaia_summary",
     "vsx"
   ],
-  "complete_catalog_sources": 22,
+  "complete_catalog_sources": 24,
   "coverage_limit": "Completed lookup coverage applies only to the supplied catalog queries. OGLE, literature, image vetting and survey completeness remain unestablished.",
-  "incomplete_catalog_sources": 2,
+  "incomplete_catalog_sources": 0,
   "merge_policy": "Latest successful per-candidate per-catalog lookup; later failures remain visible without erasing earlier success.",
   "novelty_status": "not_established",
   "quality_tier_counts": {
@@ -40,7 +37,7 @@
   },
   "reference_sources": 97092,
   "required_catalog_queries": 72,
-  "review_csv_sha256": "ec04edca3190b82c4431a2ad4106eb4aeab5cae0eb9531e4c3b489ab43580c77",
+  "review_csv_sha256": "ad8375b38c7e81ae6116820bd06dda1c00f6d9084d989420e2314bf6667a98ff",
   "schema": "open-space/roman-lmc-review/1",
   "screened_sources": 25943,
   "source_campaign_candidate_count": null,
@@ -111,8 +108,25 @@
       "selected_candidates": 9,
       "source_id": "vetting_3",
       "updated_at_utc": "2026-12-14T14:29:16+00:00"
+    },
+    {
+      "completed_source_records": 2,
+      "files": {
+        "catalog_triage.csv": {
+          "bytes": 720,
+          "sha256": "2845c32c7aeb9934fd48aafbdebfae8cf7313d7064c03848423f96f4fa8d7f22"
+        },
+        "summary.json": {
+          "bytes": 767,
+          "sha256": "5b0e55deaafd6ce601a95eee83d6d9366ff7573081f578699749154ebdfef739"
+        }
+      },
+      "run_path": "followup/49325512568-1/lmc",
+      "selected_candidates": 2,
+      "source_id": "vetting_4",
+      "updated_at_utc": "2026-12-14T15:44:23+00:00"
     }
   ],
-  "successful_catalog_queries": 70,
-  "successful_queries_preserved_after_later_failure": 48
+  "successful_catalog_queries": 72,
+  "successful_queries_preserved_after_later_failure": 46
 }

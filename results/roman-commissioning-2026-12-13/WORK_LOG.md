@@ -106,3 +106,45 @@ three query records now qualify all 21 source references with immutable commit
 URLs. Original hashes, run revisions, input receipts and every other provenance
 field are unchanged. The unmodified resolver/JSON collector retains all 21
 digest assertions; no verifier rule was disabled or weakened.
+
+## Checkpoint 9 — both frozen numerical tracks completed
+
+COSMOS workflow `49313934431` completed successfully at code revision
+`0714dd0e42add34a24bc1ff4a8391a4a35affad6`. It retrieved all 910 catalogs,
+read 443,158,665 response bytes, and reserved 444,645,099 bytes conservatively,
+within the original 1 GB transfer budget. Both filters were assessed: F062 has
+190 eligible sources and one provisional pass; F158 has 247 eligible sources and
+zero passes. Source counts are per-filter assessments, not a combined unique
+sky census. Association yields one candidate group and zero two-filter groups.
+Same-epoch controls show 6/380 and 4/494 large-change pairs; these do not calibrate
+a false-discovery rate.
+
+The retained source `RMC-COS-00001` fades by 0.222604 ± 0.044312 mag in F062,
+with ranking score 5.023568. Its score is near the frozen threshold and lacks
+cross-filter confirmation. Full measured coverage and limitations are in
+[RESULTS.md](RESULTS.md); the complete candidate table is one row.
+
+## Checkpoint 10 — final limited-catalog review and closeout
+
+Workflow `49325512568` queried only the two unresolved LMC sources and the one
+COSMOS lead, sequentially with one worker and the existing three-table scope.
+All nine requests succeeded, reading 20,736 response bytes. The final LMC review
+now has 24/24 complete sources and 72/72 successful lookups, with 23 empty results
+and one possible Cepheid counterpart. COSMOS has three successful empty lookups.
+Across the 25 retained leads, all 75 required lookups are complete; no association
+is automatically accepted and novelty remains unestablished.
+
+The regenerated LMC review preserves every original ID, coordinate, photometric
+measurement, ranking, selected pair and sensitivity tier. It retains all prior
+attempts and their failures. Source digests in the new records are qualified by
+their immutable execution commits. COSMOS provenance distinguishes full-evidence
+member hashes from the compact CSV line endings and summary publication fields;
+both original candidate/summary hashes were reproduced exactly, and exact
+compact-file hashes were added without changing any measurement or verifier.
+
+The final [current-status index](current_status.json) is 4,109 bytes and pins
+seven small result/review files. Start there or in the report without opening
+inventories, ledgers or bulk catalogs. All 83 focused campaign tests pass;
+both numerical jobs and the final counterpart job succeeded. Image validation,
+independent observations, OGLE/TNS/literature review, period searches and moving
+objects remain outside the completed claim scope.

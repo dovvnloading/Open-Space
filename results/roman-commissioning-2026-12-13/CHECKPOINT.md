@@ -1,7 +1,8 @@
 # Roman commissioning recovery checkpoint
 
 **Historical recovery snapshot — superseded for current status.** Start with
-[the measured results](RESULTS.md), [the complete 24-row LMC review](LMC_REVIEW.csv),
+[the 4 KiB current status](current_status.json), [the measured results](RESULTS.md),
+[the complete 24-row LMC review](LMC_REVIEW.csv),
 and [the current work log](WORK_LOG.md). LMC implementation and screening have
 since been completed, with measured coverage gaps stated in the results. The
 metadata-only `checkpoint.json` and its verifier preserve the initial recovery

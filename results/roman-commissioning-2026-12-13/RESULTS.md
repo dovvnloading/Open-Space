@@ -1,10 +1,13 @@
 # Roman commissioning: measured screening results
 
-This report replaces the historical recovery checkpoint as the current entry
-point. The frozen LMC screen produced **24 provisional variability leads among
-25,943 assessed sources**. **13 of the 24** repeat under the stricter zero-jump
-quality check. These are catalog-level leads; no new variable, period, motion or
-confirmed discovery is claimed.
+Both frozen tracks have now executed. The LMC screen produced **24 provisional
+variability leads among 25,943 assessed sources**, with **13 of the 24** repeating
+under the stricter zero-jump check. COSMOS produced **one provisional F062 lead**
+and **no F158 passes**, with both filters assessed. These are catalog-level
+leads; no new variable, period, motion or confirmed discovery is claimed.
+This report is the current entry point; the recovery checkpoint is historical.
+The [4 KiB current-status index](current_status.json) contains the final counts,
+claim limits and hashes of seven small result files for a bounded resume.
 
 The complete, compact review is [LMC_REVIEW.csv](LMC_REVIEW.csv), with accounting
 and input hashes in [review_summary.json](review_summary.json). It preserves all
@@ -88,23 +91,25 @@ review CSV.
 
 ## Source-specific catalog follow-up
 
-The review combines three preserved attempts in chronological order, keeping
+The LMC review combines four preserved attempts in chronological order, keeping
 the latest successful result for each source and catalog. A subsequent failure
-cannot erase a valid earlier result. There are **70 successful lookups out of
-72 required**, covering **22 of 24 sources completely** in VSX and the two Gaia
-variability tables. Of those 22, **21 have no returned match** and one has the
-possible counterpart described below. The remaining gaps are
-`ROMAN-LMC-0014392` in Gaia classification and `ROMAN-LMC-0053185` in VSX.
+cannot erase a valid earlier result. There are **72 successful lookups out of
+72 required**, covering **all 24 LMC leads** in VSX and the two Gaia variability
+tables. **23 have no returned match** in those tables and one has the possible
+counterpart described below. The final targeted pass completed the two
+previously unresolved sources without changing the photometric selection.
 
 | Attempt | Scope and outcome |
 | --- | --- |
 | [49302377658](followup/49302377658-1/summary.json) | All 24 sources, CfA endpoint: 15 complete, 9 incomplete because of database errors or timeouts; one possible counterpart. |
 | [49305684335](followup/49305684335-1/summary.json) | All 24 sources, CDS endpoint: all 72 requests returned HTTP 404; no successful coverage added. |
-| [49308684155](followup/49308684155-1/summary.json) | Only the nine incomplete first-pass sources, one worker on CfA: six fully complete in that attempt, three with a failed query. Combining prior successes recovers seven of the nine and leaves two incomplete overall. |
+| [49308684155](followup/49308684155-1/summary.json) | Only the nine incomplete first-pass sources, one worker on CfA: six fully complete in that attempt, three with a failed query. Combining prior successes recovers seven of the nine and leaves two incomplete at that stage. |
+| [49325512568](followup/49325512568-1/lmc/summary.json) | Only the two remaining incomplete LMC sources: both completed successfully. The same bounded workflow also completed all three lookups for the single COSMOS lead. |
 
-Each query used the same 2-arcsec radius. The final review retains 48 earlier
+Each query used the same 2-arcsec radius. The final LMC review retains 46 earlier
 successful lookups despite a later failed attempt. Exact selected query sources
-and every attempt's statuses are recorded per row in the review CSV. The two remaining gaps retain their explicit incomplete status.
+and every attempt's statuses are recorded per row in the review CSV. All earlier
+failures remain visible in the attempt history.
 
 The first pass proposed a counterpart for **ROMAN-LMC-0076940**: VSX names Gaia
 DR3 **4657987350829299328** with class **CEP**, and both queried Gaia variability
@@ -121,33 +126,76 @@ OGLE, TNS and source-specific literature checks remain unperformed; catalog
 absence does not establish novelty. Each reviewed row therefore retains
 `novelty_status: not_established`.
 
-## COSMOS
+## COSMOS: completed screening
 
-The frozen COSMOS selection has 910 skycell catalogs advertised at
-443,158,665 bytes. The first corrected numerical attempt
-([49299739145](https://github.com/dovvnloading/Open-Space/actions/runs/49299739145))
-hit the 45-minute runner limit during acquisition after reporting at least 800
-products. It never reached screening. The COSMOS-only continuation
-([49310384590](https://github.com/dovvnloading/Open-Space/actions/runs/49310384590))
-retrieved all 910 products with 12 bounded workers, then stopped in projection
-because one catalog omitted aperture columns.
+[Execution 49313934431](https://github.com/dovvnloading/Open-Space/actions/runs/49313934431)
+completed at code revision `0714dd0e42add34a24bc1ff4a8391a4a35affad6`.
+All 910 selected catalogs were retrieved: 443,158,665 response bytes, with a
+conservative transfer reservation of 444,645,099 bytes, within the unchanged
+1,000,000,000-byte budget. The frozen discovery selection uses October 24 and
+November 12, 2026 visit coadds in F062 and F158. Numerical execution and result
+publication both succeeded.
 
-The [single-product metadata diagnostic](diagnostics/cosmos-schema-49313008098.json)
-read only 35,974 footer/trailer bytes and established that the named catalog has
-**zero rows**. The reader now preserves such a catalog as an explicit
-`empty_catalog`, using typed empty columns only when the footer proves zero
-rows. Nonempty products missing required measurements still fail, and units
-are validated for every aperture column present. No aperture substitute or
-scientific cut was introduced.
+The [compact summary](execution/49313934431-1/cosmos/summary.json) establishes
+**one associated candidate group, zero two-filter candidates, and no unassessed
+filters**. Counts in the table below are per-filter source assessments; adding
+the columns does not produce a unique sky-object census.
 
-The next COSMOS-only execution is pending. No eligible-source count, candidate
-count or null result is claimed for this track until a saved screening result
-establishes it. Previous failure packets remain under their execution IDs.
+| Measure | F062 | F158 |
+| --- | ---: | ---: |
+| Reference detections in the first visit | 69,477 | 107,468 |
+| Unambiguously matched in all four visits | 1,665 | 3,487 |
+| Eligible after the frozen quality cuts | 190 | 247 |
+| Calibration sources | 112 | 144 |
+| Provisional filter passes | **1** | **0** |
+| Same-epoch large-change control pairs | 6 / 380 | 4 / 494 |
+
+Both filters have `screen_status: screened`, so the F158 zero is an assessed
+zero within its eligible population. Coverage is narrow: 67,812 F062 and
+103,981 F158 reference detections lack an unambiguous four-visit association.
+The screen excludes missing-reference and one-epoch transients. Same-epoch
+control pairs diagnose instability; their counts are not a calibrated
+false-discovery rate for cross-epoch selection.
+
+### The retained COSMOS lead
+
+The [complete one-row candidate table](execution/49313934431-1/cosmos/candidates.csv)
+contains **RMC-COS-00001**, at **RA 150.305692101 deg, Dec +2.11854929589 deg**.
+Its F062 magnitude changes from **19.1261** to **19.3487**: a fading of
+**+0.2226 ± 0.0443 mag**, with ranking score **5.024**. This score is close to the
+frozen threshold of 5 and is not a calibrated discovery significance. There is
+no established cross-filter confirmation. Image-level checks, independent
+photometry, and prior-report review remain necessary.
+
+The [source-specific catalog packet](followup/49325512568-1/cosmos/summary.json)
+records **three successful empty lookups** in VSX and the two Gaia variability
+tables, with zero accepted associations. Across both tracks, the final review
+therefore covers **all 25 retained leads and all 75 required lookups**. There are
+24 complete empty searches and one possible known-variable counterpart. These
+are limited table searches, not a general claim that the objects are unknown.
+OGLE, TNS and literature review remain separate, unperformed checks; novelty
+is `not_established`.
+
+### Preserved execution failures and their correction
+
+The preceding corrected run timed out during acquisition after reporting at
+least 800 of 910 products. The next acquired all products but stopped because
+one catalog omitted aperture columns. A
+[single-product metadata diagnostic](diagnostics/cosmos-schema-49313008098.json)
+read only 35,974 footer/trailer bytes and proved that catalog has zero rows.
+The reader now preserves such products as explicit `empty_catalog` entries,
+using typed empty columns only when the footer proves zero rows. Nonempty
+products missing required measurements still fail, and units are validated for
+every aperture column present. No aperture substitute, source-selection change,
+or relaxed photometric threshold was introduced. Earlier failure packets remain
+saved under their original execution IDs.
 
 ## Reproducibility and preserved evidence
 
 The numerical workflow stores compact packets under `execution/<run>-<attempt>/`
-and full derived ledgers in its named evidence artifacts. Original catalogs are
+and full derived ledgers in its named evidence artifacts (30-day retention; the
+COSMOS artifact expires January 13, 2027). The reports, all retained candidate
+tables, compact results, hashes and reproduction code are committed. Original catalogs are
 excluded from those artifacts and were never loaded into chat. The complete
 LMC source ledger is in `roman-lmc-evidence`, together with candidate exposure
 measurements, registration, calibration, manifests and receipt evidence.
@@ -163,10 +211,18 @@ Historical source hashes now reference their exact immutable Git commits rather
 than ambiguous current-checkout paths. All original hashes and execution
 revisions are unchanged. The five source digests that differed from today's
 files were independently verified against the bytes at their recorded commits;
-21 source references were qualified across the existing LMC and query records.
+source references are qualified across the LMC, COSMOS and query records.
 The repository verifier and its integrity checks were not weakened. These
 commit-qualified references describe external historical source receipts, not
 checksums of today's files.
+
+COSMOS provenance also separates full-evidence artifact-member hashes from
+compact-packet hashes. Its full candidate file uses LF line endings, while the
+compact CSV uses CRLF; the compact summary adds only publication row-count and
+truncation fields. Both original hashes were reproduced from the compact files
+by reversing those packaging changes. Original derived-file hashes are retained
+with explicit artifact-member scope, and the exact compact candidate, summary
+and status bytes have separate hashes. No measurement was changed.
 
 The first execution's schema failures remain under `execution/49296563914-1/`.
 A separate metadata-only probe read 62,461 footer/trailer bytes and established
@@ -207,19 +263,21 @@ python results/roman-commissioning-2026-12-13/review_lmc.py \
   --vetting results/roman-commissioning-2026-12-13/followup/49302377658-1 \
   --vetting results/roman-commissioning-2026-12-13/followup/49305684335-1 \
   --vetting results/roman-commissioning-2026-12-13/followup/49308684155-1 \
+  --vetting results/roman-commissioning-2026-12-13/followup/49325512568-1/lmc \
   --output results/roman-commissioning-2026-12-13
 ```
 
-This reads only four summaries and four small tables, each subject to explicit
+This reads only five summaries and five small tables, each subject to explicit
 size and row limits. The full measurement ledger is unnecessary for this review.
 
 ## What the result supports, and the next scientific test
 
-This PR now contains measured LMC screening evidence and a complete review of
-its 24 retained leads. The strongest next test is image-level inspection of the
-13 strict survivors and comparison stars across the November 17 and November
-29–30 epochs, followed by proper-motion-aware catalog association and independent
-photometry. No pixels, independent observations, period search or moving-object
-screen have been examined in this bounded run. Those evidence gaps limit the
-scientific claim; they do not erase the measured leads or turn failed queries
-into empty results.
+This PR now contains measured screening evidence for both frozen tracks, a
+complete 24-row LMC review, the single retained COSMOS lead, and completed
+lookups in the three specified variability tables for all 25 leads. The strongest
+next test is image-level inspection of the 13 strict LMC survivors and comparison
+stars across the November 17 and November
+29–30 epochs, alongside image checks and independent December exposure photometry
+for the COSMOS lead. Proper-motion-aware association and independent photometry
+are required before stronger claims. Pixel inspection, independent observational
+validation, period searches and a moving-object screen remain unperformed.

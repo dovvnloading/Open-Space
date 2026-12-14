@@ -1,0 +1,125 @@
+{
+  "catalog_review": {
+    "associations_accepted": 0,
+    "catalogs": [
+      "gaia_classification",
+      "gaia_summary",
+      "vsx"
+    ],
+    "complete_empty_sources": 24,
+    "complete_source_records": 25,
+    "final_query_run_id": 49325512568,
+    "novelty_status": "not_established",
+    "radius_arcsec": 2.0,
+    "required_lookups": 75,
+    "retained_lead_records": 25,
+    "sources_with_possible_counterparts": 1,
+    "successful_lookups": 75
+  },
+  "claim_limits": [
+    "All leads are provisional; no confirmed discovery, period or motion claim.",
+    "Two LMC eligible sources lack calibration; whole-scope candidate count remains null.",
+    "Both screens exclude sources without the required reference/visit coverage.",
+    "Control results do not establish a calibrated survey false-alarm probability.",
+    "OGLE, TNS, literature, image checks and independent observational confirmation remain unperformed."
+  ],
+  "cosmos": {
+    "candidate_records": 1,
+    "code_revision": "0714dd0e42add34a24bc1ff4a8391a4a35affad6",
+    "counts_are_per_filter_assessments": true,
+    "run_id": 49313934431,
+    "screened_filters": [
+      "F062",
+      "F158"
+    ],
+    "tracks": [
+      {
+        "calibrators": 112,
+        "eligible": 190,
+        "filter": "F062",
+        "matched_four_visits": 1665,
+        "reference_detections": 69477,
+        "same_epoch_control_pairs": 380,
+        "same_epoch_large_change_pairs": 6,
+        "screen_pass": 1,
+        "screen_status": "screened"
+      },
+      {
+        "calibrators": 144,
+        "eligible": 247,
+        "filter": "F158",
+        "matched_four_visits": 3487,
+        "reference_detections": 107468,
+        "same_epoch_control_pairs": 494,
+        "same_epoch_large_change_pairs": 4,
+        "screen_pass": 0,
+        "screen_status": "screened"
+      }
+    ],
+    "two_filter_candidates": 0,
+    "unassessed_filters": [],
+    "unique_candidates": 1
+  },
+  "historical_snapshot": "checkpoint.json describes the initial recovery only.",
+  "lmc": {
+    "candidate_records": 24,
+    "candidate_sources": null,
+    "code_revision": "42acafdd16493fc628fa853faa3373274d18c684",
+    "photometrically_eligible_sources": 25945,
+    "quality_tiers": {
+      "flag_sensitive": 3,
+      "inconclusive": 8,
+      "strict_repeat": 13
+    },
+    "reference_sources": 97092,
+    "run_id": 49299739145,
+    "screened_sources": 25943,
+    "unassessed_calibration_sources": 2
+  },
+  "report": "RESULTS.md",
+  "result_as_of_utc": "2026-12-14T15:44:26+00:00",
+  "schema": "open-space/roman-commissioning-current-results/1",
+  "sources": [
+    {
+      "bytes": 1869,
+      "path": "execution/49299739145-1/lmc/summary.json",
+      "sha256": "546aa59978cd5c5d3ed63bddf8bc3faf9bbb6179c5224468a0569e34bf9f0777"
+    },
+    {
+      "bytes": 41451,
+      "path": "LMC_REVIEW.csv",
+      "sha256": "ad8375b38c7e81ae6116820bd06dda1c00f6d9084d989420e2314bf6667a98ff"
+    },
+    {
+      "bytes": 4311,
+      "path": "review_summary.json",
+      "sha256": "e97278459c96cb3c87f07d755cedb3222047a7876eaffb29c9150e89eb1fa1dc"
+    },
+    {
+      "bytes": 2286,
+      "path": "execution/49313934431-1/cosmos/summary.json",
+      "sha256": "4292cc706a4e47e0327b5bdd8fe1d3e509a719957dc6934ca2b1814e789e0a58"
+    },
+    {
+      "bytes": 594,
+      "path": "execution/49313934431-1/cosmos/candidates.csv",
+      "sha256": "9f2343d7acd5f0d962f21fd7b90e79b93976dbefb675f57bf42d315b500e52e7"
+    },
+    {
+      "bytes": 767,
+      "path": "followup/49325512568-1/cosmos/summary.json",
+      "sha256": "87541e4e57c45c3d469812b308c52fb16dfb82f9d09693045b9305f22e4504b1"
+    },
+    {
+      "bytes": 492,
+      "path": "followup/49325512568-1/cosmos/catalog_triage.csv",
+      "sha256": "224163ee8e5827039efc5082581f2d0e5ff09b0f512db4ef3d8de6cdf500e5c9"
+    }
+  ],
+  "state": "frozen_tracks_executed_and_limited_catalog_review_complete",
+  "verification": {
+    "focused_synthetic_tests_passed": 83,
+    "measurement_workflows": "completed successfully",
+    "source_hash_scope": "Immutable execution commits; full-artifact member receipts are distinct from compact-file hashes."
+  }
+}
