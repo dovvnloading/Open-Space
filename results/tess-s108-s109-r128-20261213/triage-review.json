@@ -1,0 +1,2842 @@
+{
+  "review": "bounded_four_signal_scientific_triage",
+  "reviewed_at_utc": "2026-12-14T02:05:30.666006+00:00",
+  "review_date_user_timezone": "2026-12-13",
+  "user_timezone": "America/New_York",
+  "scope": "Four unvetoed post-screen signals reviewed after all 19 exploratory third-page triggers received generic follow-up. No new batch or threshold change.",
+  "inputs": {
+    "triage_sha256": "7af1d907659a7ac961cfaced128a4cf998c037322782eec08d6179c9e71ae2c8",
+    "followup_sha256": "9990eb0449896a8027fbe5305c133552833f9190d9a91d1293ea0203340a5652",
+    "plot_sha256": "62e0941b06adad5f4fb8ab7355c1578e7067f21a0657074ad67714ce29b0f485"
+  },
+  "method_and_limits": [
+    "Sector 108 chooses periods and epochs; Sector 109 is evaluated without optimizing them.",
+    "Half/double-period and discovery-selected-period local-depth checks are exploratory diagnostics. Their duration is min(original duration, 20% of trial period).",
+    "Phase plots show 60 median bins of detrended PDCSAP, independently centered per sector. SAP provides a reduction-sensitivity check on the same exposures.",
+    "No case is rejected solely on Fourier preference or inverted-flux detection. Decisions combine full-phase structure, alias predictions, event behavior, aperture information and prior literature.",
+    "These signal-specific outcomes do not establish a population-wide null or exclude planets in the targets."
+  ],
+  "literature_receipts": [
+    {
+      "id": "su_2025_thesis",
+      "title": "Pulsating subdwarf B stars observed by TESS and seismic analysis of TIC 441725813",
+      "author": "Wenchao Su",
+      "type": "doctoral thesis",
+      "date_defended": "2025-11-04",
+      "url": "https://utheme.utoulouse.fr/files/original/4a6b71a3c1292e19dd45a5f380c723b38ba3cec3.pdf",
+      "locator": "Section 3.4.2; printed pages 76-78; Table 3.4; Figure 3.18",
+      "claim_used": "Names TIC 63884928 and its TYC/2MASS aliases, reports the same approximately 20.16-hour orbital signal in sectors 33/34, and interprets the source as an sdB pulsator in a binary.",
+      "response_sha256": "f2c65bbccc1ff9ff9752f1a0ae27099ad9f6100b52334f99f471c17a5f235aaf",
+      "response_bytes": 16240045,
+      "retrieval_file_time_utc": "2026-12-14T02:01:37.138899+00:00",
+      "accessed_date_user_timezone": "2026-12-13",
+      "user_timezone": "America/New_York",
+      "retrieval_method": "Direct HTTPS response retained temporarily; SHA-256 of exact retrieved bytes",
+      "full_source_not_redistributed": true
+    },
+    {
+      "id": "worters_2026",
+      "title": "Spectroscopy of TESS-selected hot variable stars",
+      "author": "Worters et al.",
+      "type": "journal article",
+      "doi": "10.1093/mnras/stag1945",
+      "arxiv": "2612.11861",
+      "publication_date": "2026-10-15",
+      "url": "https://arxiv.org/pdf/2612.11861",
+      "journal_url": "https://academic.oup.com/mnras/article/553/1/stag1945/8923670",
+      "locator": "Table 1, TIC 63884928 row",
+      "claim_used": "The TIC 63884928 row classifies the spectrum as A0, differing from the earlier thesis classification.",
+      "response_sha256": "e1df8d173a9dd367189c5c91282bd352bb475579a47942bbb505f51b84e31c0a",
+      "response_bytes": 2254416,
+      "retrieval_file_time_utc": "2026-12-14T02:01:34.670895+00:00",
+      "accessed_date_user_timezone": "2026-12-13",
+      "user_timezone": "America/New_York",
+      "retrieval_method": "Direct HTTPS response retained temporarily; SHA-256 of exact retrieved bytes",
+      "full_source_not_redistributed": true
+    },
+    {
+      "id": "winters_2022",
+      "title": "A Second Planet Transiting LTT 1445A and a Determination of the Masses of Both Worlds",
+      "author": "Winters et al.",
+      "type": "journal article",
+      "doi": "10.3847/1538-3881/ac50a9",
+      "arxiv": "2107.14737",
+      "url": "https://arxiv.org/abs/2107.14737",
+      "institutional_url": "https://www.ipac.caltech.edu/publication/2022AJ....163..168W",
+      "locator": "Abstract; paper discussion of MEarth and spectroscopic localization of the 1.4-day signal",
+      "claim_used": "The previously published 1.4-day modulation originates from BC and is likely the rotation signal of star C; this is distinct from the known planets of A.",
+      "response_sha256": "e24d346c4fcf4354bc4b32890ba8fd280d377bc0d23d817e03b69d0acaa8c410",
+      "response_bytes": 60584,
+      "retrieval_file_time_utc": "2026-12-14T02:04:21.109317+00:00",
+      "accessed_date_user_timezone": "2026-12-13",
+      "user_timezone": "America/New_York",
+      "retrieval_method": "Direct HTTPS response retained temporarily; SHA-256 of exact retrieved bytes",
+      "full_source_not_redistributed": true
+    }
+  ],
+  "cases": [
+    {
+      "tic_id": 63884928,
+      "original_flags_unchanged": [],
+      "disposition": "previously_reported_periodic_signal_physical_nature_unresolved",
+      "retained_as_new_planet_candidate": false,
+      "reason": "The same TIC and approximately 20.16-hour signal were analyzed before this search. The present V-shaped eclipse-like profile is not rejected solely because Fourier models fit it; its physical interpretation remains unresolved.",
+      "source_references": [
+        "su_2025_thesis",
+        "worters_2026"
+      ],
+      "prior_identity": {
+        "TIC": 63884928,
+        "TYC": "6527-2885-1",
+        "TwoMASS": "J07032237-2554173",
+        "published_period_seconds": 72589.0,
+        "published_period_error_seconds": 10.0,
+        "current_grid_period_seconds": 72608.62593419464
+      },
+      "phase_profile_review": "A localized V-shaped minimum repeats at about 0.84 d. The doubled fold shows repeated similar minima; the half-period hypothesis alternates a dip and no dip. The observed profile is eclipse-like, not a simple sinusoid.",
+      "physical_interpretation": "The depth scale alone does not exclude a giant planet around the nominal A-star-sized target. A prior binary interpretation is not new physical confirmation. The sdB classification in Su (2025) and A0 spectroscopy in Worters et al. (2026) disagree and must be preserved.",
+      "limits": [
+        "No source localization or validated physical companion classification is established here.",
+        "The dip deepens across sectors in both SAP and PDCSAP, requiring an explanation before a fixed planet model can be trusted.",
+        "Source-localized photometry and transit/binary model comparison would be required to reinterpret this known signal as a planet."
+      ],
+      "original_bls_period_days": 0.8403776149791047,
+      "discovery_selected_period_days": 0.8403143805332148,
+      "discovery_selected_to_bls_frequency_ratio": 1.0000752509386424,
+      "predictive_scores": [
+        {
+          "flux_column": "PDCSAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 4487.761593152514,
+            "fourier_1": 2723.619416659083,
+            "fourier_4": 5207.353752952932,
+            "fourier_6": 5321.545029937043,
+            "fourier_8": 5322.0274372759195
+          },
+          "discovery_selected_sinusoid_validation_improvement": 2724.9647129699006
+        },
+        {
+          "flux_column": "SAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 4615.663822986087,
+            "fourier_1": 2810.402107042113,
+            "fourier_4": 5370.915330306145,
+            "fourier_6": 5484.755428955447,
+            "fourier_8": 5485.314454300238
+          },
+          "discovery_selected_sinusoid_validation_improvement": 2812.9416680382064
+        }
+      ],
+      "alias_and_event_diagnostics": [
+        {
+          "hypothesis": "original_bls",
+          "ephemeris": {
+            "period_days": 0.8403776149791047,
+            "epoch_btjd": 4293.714277037066,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0034050670948749407,
+                    "depth_err": 6.306278279434455e-05,
+                    "snr": 53.99487532891279,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 0.07973937778775299,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.003431985381456363,
+                      "minimum_depth": 0.003043316038635433,
+                      "maximum_depth": 0.0041355819909461656,
+                      "constant_depth_chi2": 21.340903300794817,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00046298243566283433,
+                    "depth_err": 8.400897901823765e-05,
+                    "snr": -5.511106563529652,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.2260975405059158,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.0004397611310435902,
+                      "minimum_depth": -0.0013219281371469906,
+                      "maximum_depth": 0.0003996864339339683,
+                      "constant_depth_chi2": 39.39900018642412,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.004587191002646048,
+                    "depth_err": 7.931590369562365e-05,
+                    "snr": 57.83444163038834,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 1.176605764393017,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.004617946795884542,
+                      "minimum_depth": 0.0038957198434540143,
+                      "maximum_depth": 0.005438682016497841,
+                      "constant_depth_chi2": 27.75925145467026,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0005956968428464794,
+                    "depth_err": 7.801909954957552e-05,
+                    "snr": -7.6352693928229325,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.570458333593355,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.0006490089271362276,
+                      "minimum_depth": -0.001117919180310558,
+                      "maximum_depth": 0.00019050543188225917,
+                      "constant_depth_chi2": 26.396593773945217,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.002960625686128146,
+                    "depth_err": 5.871323727396402e-05,
+                    "snr": 50.42518218359278,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 0.4312024743615148,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.0029153315463785784,
+                      "minimum_depth": 0.0026408851447910177,
+                      "maximum_depth": 0.003656509049175371,
+                      "constant_depth_chi2": 25.62862351839882,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0004016979665175924,
+                    "depth_err": 7.19566416300101e-05,
+                    "snr": -5.582500203150962,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.2893257204948707,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.0003689368961578102,
+                      "minimum_depth": -0.0011158879508992357,
+                      "maximum_depth": 0.00036023693998280725,
+                      "constant_depth_chi2": 38.97427770297007,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00375369500589311,
+                    "depth_err": 6.232730715201301e-05,
+                    "snr": 60.225528382576286,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 1.0500075508147277,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.0037725900283200973,
+                      "minimum_depth": 0.003202639153465678,
+                      "maximum_depth": 0.004427790826059936,
+                      "constant_depth_chi2": 25.754051702192424,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0004841612205882131,
+                    "depth_err": 5.958621655902282e-05,
+                    "snr": -8.12538953716972,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.2968417271388664,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.0005513917577507545,
+                      "minimum_depth": -0.0008674194065628833,
+                      "maximum_depth": 0.00015707819902516538,
+                      "constant_depth_chi2": 23.249314486814974,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "half_bls_period",
+          "ephemeris": {
+            "period_days": 0.42018880748955234,
+            "epoch_btjd": 4293.714277037066,
+            "duration_days": 0.08403776149791048
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0018556542400333304,
+                    "depth_err": 0.00029404778354570745,
+                    "snr": 6.310723439766664,
+                    "covered_events": 45,
+                    "supported_events": 23,
+                    "odd_even_sigma": 28.669123843532283,
+                    "per_event": {
+                      "count": 45,
+                      "median_depth": 0.0026744524526577393,
+                      "minimum_depth": -0.0010248881139201358,
+                      "maximum_depth": 0.004436551703725264,
+                      "constant_depth_chi2": 969.1304927519201,
+                      "constant_depth_degrees_of_freedom": 44
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0005949123920284299,
+                    "depth_err": 7.350553676063092e-05,
+                    "snr": -8.093436470857268,
+                    "covered_events": 45,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.3121998567140022,
+                    "per_event": {
+                      "count": 45,
+                      "median_depth": -0.0005677134156459793,
+                      "minimum_depth": -0.0019104444169094424,
+                      "maximum_depth": 0.0005667880479110052,
+                      "constant_depth_chi2": 58.683683722005945,
+                      "constant_depth_degrees_of_freedom": 44
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0027307143308588377,
+                    "depth_err": 0.0004071852174219787,
+                    "snr": 6.706319910501351,
+                    "covered_events": 45,
+                    "supported_events": 23,
+                    "odd_even_sigma": 37.76856180064556,
+                    "per_event": {
+                      "count": 45,
+                      "median_depth": 0.004468573688846027,
+                      "minimum_depth": -0.0008204593526320559,
+                      "maximum_depth": 0.006177419492623147,
+                      "constant_depth_chi2": 1463.375194526352,
+                      "constant_depth_degrees_of_freedom": 44
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0007706598102108046,
+                    "depth_err": 8.368417564927871e-05,
+                    "snr": -9.209146224259271,
+                    "covered_events": 46,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.7738633805349237,
+                    "per_event": {
+                      "count": 46,
+                      "median_depth": -0.0007493240894041429,
+                      "minimum_depth": -0.0020167410608583226,
+                      "maximum_depth": 0.0006908167383233576,
+                      "constant_depth_chi2": 64.69611303602505,
+                      "constant_depth_degrees_of_freedom": 45
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0015997974988210789,
+                    "depth_err": 0.0002539259882075008,
+                    "snr": 6.300251148432163,
+                    "covered_events": 46,
+                    "supported_events": 23,
+                    "odd_even_sigma": 27.98510794836592,
+                    "per_event": {
+                      "count": 46,
+                      "median_depth": 0.0015134683961669107,
+                      "minimum_depth": -0.000904818843777766,
+                      "maximum_depth": 0.003818461798812677,
+                      "constant_depth_chi2": 998.7417203918778,
+                      "constant_depth_degrees_of_freedom": 45
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0005130215712188124,
+                    "depth_err": 5.598050118741552e-05,
+                    "snr": -9.16429042857766,
+                    "covered_events": 48,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.07077234645976495,
+                    "per_event": {
+                      "count": 48,
+                      "median_depth": -0.00047370573253438584,
+                      "minimum_depth": -0.0015225011025827783,
+                      "maximum_depth": 0.0004206743457689968,
+                      "constant_depth_chi2": 51.910488749890916,
+                      "constant_depth_degrees_of_freedom": 47
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.002217667042774503,
+                    "depth_err": 0.00033028620224522247,
+                    "snr": 6.714379915658681,
+                    "covered_events": 45,
+                    "supported_events": 23,
+                    "odd_even_sigma": 37.644899248737126,
+                    "per_event": {
+                      "count": 45,
+                      "median_depth": 0.0036891067043877475,
+                      "minimum_depth": -0.0006160072337764821,
+                      "maximum_depth": 0.0049476874734704895,
+                      "constant_depth_chi2": 1449.4182314809877,
+                      "constant_depth_degrees_of_freedom": 44
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0006294509996577767,
+                    "depth_err": 6.869321480723083e-05,
+                    "snr": -9.163219415835508,
+                    "covered_events": 46,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.8530703892382393,
+                    "per_event": {
+                      "count": 46,
+                      "median_depth": -0.0006017678348707501,
+                      "minimum_depth": -0.0018775453055789849,
+                      "maximum_depth": 0.0004613800896518837,
+                      "constant_depth_chi2": 65.52589704659069,
+                      "constant_depth_degrees_of_freedom": 45
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "double_bls_period",
+          "ephemeris": {
+            "period_days": 1.6807552299582094,
+            "epoch_btjd": 4293.714277037066,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0034494117070365633,
+                    "depth_err": 0.00010574006049483888,
+                    "snr": 32.621616546218334,
+                    "covered_events": 12,
+                    "supported_events": 12,
+                    "odd_even_sigma": 0.16694951032819713,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": 0.0033608977841959597,
+                      "minimum_depth": 0.003106864390096832,
+                      "maximum_depth": 0.004176954420868458,
+                      "constant_depth_chi2": 16.93610763985742,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0034478157272544514,
+                    "depth_err": 8.763780884680609e-05,
+                    "snr": 39.34164686021934,
+                    "covered_events": 11,
+                    "supported_events": 11,
+                    "odd_even_sigma": 1.3246476955653292,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.003408895003562858,
+                      "minimum_depth": 0.0031203061465085785,
+                      "maximum_depth": 0.0039041832273942916,
+                      "constant_depth_chi2": 6.243738130144994,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0045270009478059784,
+                    "depth_err": 9.747279639953687e-05,
+                    "snr": 46.4437372787582,
+                    "covered_events": 11,
+                    "supported_events": 11,
+                    "odd_even_sigma": 0.27162581904803523,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.004609493729543035,
+                      "minimum_depth": 0.0039011564099352258,
+                      "maximum_depth": 0.004799215606471096,
+                      "constant_depth_chi2": 7.400321554405518,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.004739623746739779,
+                    "depth_err": 0.00012572554423592532,
+                    "snr": 37.698176417083744,
+                    "covered_events": 12,
+                    "supported_events": 12,
+                    "odd_even_sigma": 1.6395012965326063,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": 0.004598007456714088,
+                      "minimum_depth": 0.004135448186240402,
+                      "maximum_depth": 0.00553733738741417,
+                      "constant_depth_chi2": 18.88721355842573,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0029798293931897184,
+                    "depth_err": 9.15972171623619e-05,
+                    "snr": 32.531876900886424,
+                    "covered_events": 12,
+                    "supported_events": 12,
+                    "odd_even_sigma": 0.6839094014042606,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": 0.0028462047881239903,
+                      "minimum_depth": 0.002705716337248936,
+                      "maximum_depth": 0.0035692096897022543,
+                      "constant_depth_chi2": 17.2649182861221,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0030279464852693994,
+                    "depth_err": 7.620869259667432e-05,
+                    "snr": 39.732298010864135,
+                    "covered_events": 11,
+                    "supported_events": 11,
+                    "odd_even_sigma": 1.4994712079093018,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.002986159839799024,
+                      "minimum_depth": 0.002749138019556195,
+                      "maximum_depth": 0.0036415107653848732,
+                      "constant_depth_chi2": 9.68398751622104,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0037072090172527543,
+                    "depth_err": 7.969620927104139e-05,
+                    "snr": 46.51675470090162,
+                    "covered_events": 11,
+                    "supported_events": 11,
+                    "odd_even_sigma": 0.29827424370059713,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.0036822823186878346,
+                      "minimum_depth": 0.00323878638368089,
+                      "maximum_depth": 0.003960692757249969,
+                      "constant_depth_chi2": 6.834773853473177,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0038668288308199633,
+                    "depth_err": 9.589732889557219e-05,
+                    "snr": 40.32259162328456,
+                    "covered_events": 12,
+                    "supported_events": 12,
+                    "odd_even_sigma": 2.2299499097272784,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": 0.003812633178145922,
+                      "minimum_depth": 0.003412664878476385,
+                      "maximum_depth": 0.004505826282210242,
+                      "constant_depth_chi2": 16.58669592019315,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "discovery_sinusoid_minimum",
+          "ephemeris": {
+            "period_days": 0.8403143805332148,
+            "epoch_btjd": 4294.554163699656,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0034056481408878537,
+                    "depth_err": 6.30272525223181e-05,
+                    "snr": 54.034532755206264,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 0.014838140468425545,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.003391738307188338,
+                      "minimum_depth": 0.0030182894604925156,
+                      "maximum_depth": 0.004153623706090436,
+                      "constant_depth_chi2": 21.69328096849091,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00048128127803640565,
+                    "depth_err": 8.430991060515249e-05,
+                    "snr": -5.7084780968442015,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.295818175762378,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.00047112048242479385,
+                      "minimum_depth": -0.0013684666287963726,
+                      "maximum_depth": 0.0003931261299006309,
+                      "constant_depth_chi2": 39.61115325754137,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.004588513786861475,
+                    "depth_err": 7.568859587464116e-05,
+                    "snr": 60.62358184661236,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 0.6573840061080587,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.004591278086397285,
+                      "minimum_depth": 0.003924076130345633,
+                      "maximum_depth": 0.005654301051849299,
+                      "constant_depth_chi2": 25.243041827920827,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.000577727442996466,
+                    "depth_err": 7.928534364565044e-05,
+                    "snr": -7.286686497551176,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.2669508876887232,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.0006502567452411486,
+                      "minimum_depth": -0.0011947060325562663,
+                      "maximum_depth": 0.00015225771679970134,
+                      "constant_depth_chi2": 27.22986265638803,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.002961169346735546,
+                    "depth_err": 5.896896025198487e-05,
+                    "snr": 50.21572932746214,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 0.367905257803659,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.00294976625994592,
+                      "minimum_depth": 0.0026167620913019026,
+                      "maximum_depth": 0.003656509049175371,
+                      "constant_depth_chi2": 25.880146573503218,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0004187405528347296,
+                    "depth_err": 7.20575727146306e-05,
+                    "snr": -5.811194258417039,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.4069434995270358,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.0004283756810819402,
+                      "minimum_depth": -0.0011527801703338197,
+                      "maximum_depth": 0.000357260934810343,
+                      "constant_depth_chi2": 38.97338769221869,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0037560946420747083,
+                    "depth_err": 5.874177632414842e-05,
+                    "snr": 63.942476328054084,
+                    "covered_events": 23,
+                    "supported_events": 23,
+                    "odd_even_sigma": 0.5063814023379175,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": 0.0037869885871740588,
+                      "minimum_depth": 0.003245100090839907,
+                      "maximum_depth": 0.00449386375216107,
+                      "constant_depth_chi2": 22.84425257764959,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00047068173120494173,
+                    "depth_err": 6.050736661352464e-05,
+                    "snr": -7.778916147703157,
+                    "covered_events": 23,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.9877843096922683,
+                    "per_event": {
+                      "count": 23,
+                      "median_depth": -0.0005439022108645526,
+                      "minimum_depth": -0.0009365548916125187,
+                      "maximum_depth": 0.0001260220441246956,
+                      "constant_depth_chi2": 23.945788414059443,
+                      "constant_depth_degrees_of_freedom": 22
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tic_id": 93277807,
+      "original_flags_unchanged": [],
+      "disposition": "short_period_smooth_modulation_alias_not_isolated_transit",
+      "retained_as_new_planet_candidate": false,
+      "reason": "The nominal 1.00627-day BLS fold contains three full cycles of a smooth 0.335252-day wave, including strong brightenings between broad minima. The discovery-selected short-period waveform persists in validation and SAP.",
+      "source_references": [],
+      "phase_profile_review": "Three troughs and three broad peaks occur per BLS period; six occur at twice that period. At the discovery-selected 0.335252 d period the full cycle is broad and continuous, with no isolated transit or flat out-of-transit baseline.",
+      "physical_interpretation": "This is a coherent photometric modulation, not a supported one-day transit ephemeris. Rotation, pulsation, binary-related modulation, or a blended varying source remain physical possibilities; none is uniquely assigned.",
+      "limits": [
+        "CROWDSAP is about 0.52/0.50, so the aperture target is not established as the varying source.",
+        "The signal-specific triage does not exclude smaller transits or planets at other periods.",
+        "No calibrated false-positive probability or intrinsic variability classification is claimed."
+      ],
+      "original_bls_period_days": 1.006271805307193,
+      "discovery_selected_period_days": 0.33525206494675125,
+      "discovery_selected_to_bls_frequency_ratio": 3.0015379784969296,
+      "predictive_scores": [
+        {
+          "flux_column": "PDCSAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 295.6318956866753,
+            "fourier_1": -0.09671948581126344,
+            "fourier_4": 1520.57906349111,
+            "fourier_6": 1597.2922951932533,
+            "fourier_8": 1598.0376076782072
+          },
+          "discovery_selected_sinusoid_validation_improvement": 1616.4189272548729
+        },
+        {
+          "flux_column": "SAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 301.465777233735,
+            "fourier_1": 6.046192575642635,
+            "fourier_4": 1561.5620307991744,
+            "fourier_6": 1633.7957610804106,
+            "fourier_8": 1636.8831875480055
+          },
+          "discovery_selected_sinusoid_validation_improvement": 1650.852500683728
+        }
+      ],
+      "alias_and_event_diagnostics": [
+        {
+          "hypothesis": "original_bls",
+          "ephemeris": {
+            "period_days": 1.006271805307193,
+            "epoch_btjd": 4294.406525121111,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.006494618568777137,
+                    "depth_err": 0.000525933972327014,
+                    "snr": 12.348733701383582,
+                    "covered_events": 20,
+                    "supported_events": 19,
+                    "odd_even_sigma": 0.5777156195876013,
+                    "per_event": {
+                      "count": 20,
+                      "median_depth": 0.006493550203341515,
+                      "minimum_depth": 0.002049156412638161,
+                      "maximum_depth": 0.010725559139027287,
+                      "constant_depth_chi2": 38.73259642330716,
+                      "constant_depth_degrees_of_freedom": 19
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.004864262140076018,
+                    "depth_err": 0.0005605593755919293,
+                    "snr": -8.677514553992685,
+                    "covered_events": 19,
+                    "supported_events": 1,
+                    "odd_even_sigma": 0.6065199311152971,
+                    "per_event": {
+                      "count": 19,
+                      "median_depth": -0.004468800018956416,
+                      "minimum_depth": -0.008685232443414079,
+                      "maximum_depth": 0.003996671052933634,
+                      "constant_depth_chi2": 40.18611405219025,
+                      "constant_depth_degrees_of_freedom": 18
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.007065130618177298,
+                    "depth_err": 0.0010291185018505749,
+                    "snr": 6.8652255357110805,
+                    "covered_events": 16,
+                    "supported_events": 13,
+                    "odd_even_sigma": 0.8066526017876325,
+                    "per_event": {
+                      "count": 16,
+                      "median_depth": 0.007285839743679818,
+                      "minimum_depth": 0.001263620652919714,
+                      "maximum_depth": 0.01946532299638262,
+                      "constant_depth_chi2": 51.062605387065936,
+                      "constant_depth_degrees_of_freedom": 15
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0058656589403804655,
+                    "depth_err": 0.0009192293788835384,
+                    "snr": -6.381061218370409,
+                    "covered_events": 16,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.8310072502106411,
+                    "per_event": {
+                      "count": 16,
+                      "median_depth": -0.0059398587006996,
+                      "minimum_depth": -0.013259251863118823,
+                      "maximum_depth": 0.002080229106861389,
+                      "constant_depth_chi2": 43.188251677763674,
+                      "constant_depth_degrees_of_freedom": 15
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.003389524082485915,
+                    "depth_err": 0.00032105948318164173,
+                    "snr": 10.557308723281869,
+                    "covered_events": 20,
+                    "supported_events": 17,
+                    "odd_even_sigma": 0.1482245792290897,
+                    "per_event": {
+                      "count": 20,
+                      "median_depth": 0.0035031359017385676,
+                      "minimum_depth": 0.0001694659889480265,
+                      "maximum_depth": 0.0060664716517923175,
+                      "constant_depth_chi2": 55.75129147271344,
+                      "constant_depth_degrees_of_freedom": 19
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0026516867808972274,
+                    "depth_err": 0.00028864800969554837,
+                    "snr": -9.18657566249667,
+                    "covered_events": 19,
+                    "supported_events": 1,
+                    "odd_even_sigma": 0.20978435146289146,
+                    "per_event": {
+                      "count": 19,
+                      "median_depth": -0.003040711343587193,
+                      "minimum_depth": -0.0041333499247176875,
+                      "maximum_depth": 0.0026058660753681792,
+                      "constant_depth_chi2": 41.00176364817609,
+                      "constant_depth_degrees_of_freedom": 18
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0036540634761663047,
+                    "depth_err": 0.0004902480683092592,
+                    "snr": 7.4534989781157925,
+                    "covered_events": 16,
+                    "supported_events": 13,
+                    "odd_even_sigma": 0.9293363588463889,
+                    "per_event": {
+                      "count": 16,
+                      "median_depth": 0.0036952527926184704,
+                      "minimum_depth": 6.647425917421157e-05,
+                      "maximum_depth": 0.009103713452898659,
+                      "constant_depth_chi2": 47.217974005211055,
+                      "constant_depth_degrees_of_freedom": 15
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0031781554159962112,
+                    "depth_err": 0.00044932030521967155,
+                    "snr": -7.073251262131185,
+                    "covered_events": 16,
+                    "supported_events": 0,
+                    "odd_even_sigma": 2.4009660502517933,
+                    "per_event": {
+                      "count": 16,
+                      "median_depth": -0.0027601540075070817,
+                      "minimum_depth": -0.006691286522581797,
+                      "maximum_depth": 0.001043034859457947,
+                      "constant_depth_chi2": 42.05080219342671,
+                      "constant_depth_degrees_of_freedom": 15
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "half_bls_period",
+          "ephemeris": {
+            "period_days": 0.5031359026535965,
+            "epoch_btjd": 4294.406525121111,
+            "duration_days": 0.10062718053071931
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": -0.0003763083670295356,
+                    "depth_err": 0.0028448572492461733,
+                    "snr": -0.13227671340249123,
+                    "covered_events": 34,
+                    "supported_events": 17,
+                    "odd_even_sigma": 38.7172773113074,
+                    "per_event": {
+                      "count": 34,
+                      "median_depth": 0.001786154762172018,
+                      "minimum_depth": -0.02022403740631935,
+                      "maximum_depth": 0.01833288426442533,
+                      "constant_depth_chi2": 2001.4941263183898,
+                      "constant_depth_degrees_of_freedom": 33
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0008920759762203146,
+                    "depth_err": 0.0007042872095766895,
+                    "snr": 1.2666366279127732,
+                    "covered_events": 33,
+                    "supported_events": 6,
+                    "odd_even_sigma": 0.9686312520634277,
+                    "per_event": {
+                      "count": 33,
+                      "median_depth": 0.0014115427102981597,
+                      "minimum_depth": -0.015941349429805046,
+                      "maximum_depth": 0.005804325705363307,
+                      "constant_depth_chi2": 116.40548185379497,
+                      "constant_depth_degrees_of_freedom": 32
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": -0.0012517056001109588,
+                    "depth_err": 0.0030777136228009538,
+                    "snr": -0.40669982770255647,
+                    "covered_events": 30,
+                    "supported_events": 14,
+                    "odd_even_sigma": 27.74403031028399,
+                    "per_event": {
+                      "count": 30,
+                      "median_depth": -0.010966818461880088,
+                      "minimum_depth": -0.020397706653600196,
+                      "maximum_depth": 0.0229521158482923,
+                      "constant_depth_chi2": 987.4423598296918,
+                      "constant_depth_degrees_of_freedom": 29
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0009634325473286408,
+                    "depth_err": 0.0011808775055582896,
+                    "snr": -0.8158615460061235,
+                    "covered_events": 32,
+                    "supported_events": 1,
+                    "odd_even_sigma": 3.7973525748995716,
+                    "per_event": {
+                      "count": 32,
+                      "median_depth": -0.0012915583193270908,
+                      "minimum_depth": -0.031549658209614764,
+                      "maximum_depth": 0.010745577064952196,
+                      "constant_depth_chi2": 166.20758565441668,
+                      "constant_depth_degrees_of_freedom": 31
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": -0.00031847607132906716,
+                    "depth_err": 0.0013982230241907586,
+                    "snr": -0.2277720119173332,
+                    "covered_events": 38,
+                    "supported_events": 19,
+                    "odd_even_sigma": 40.570895600154564,
+                    "per_event": {
+                      "count": 38,
+                      "median_depth": 0.0009424575548995819,
+                      "minimum_depth": -0.010787038023959273,
+                      "maximum_depth": 0.009614062574493334,
+                      "constant_depth_chi2": 2244.567086185454,
+                      "constant_depth_degrees_of_freedom": 37
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0003965498108044837,
+                    "depth_err": 0.00034663628365009586,
+                    "snr": 1.1439939484372383,
+                    "covered_events": 37,
+                    "supported_events": 7,
+                    "odd_even_sigma": 1.41538030456391,
+                    "per_event": {
+                      "count": 37,
+                      "median_depth": 0.0006683133165213552,
+                      "minimum_depth": -0.008458393212753709,
+                      "maximum_depth": 0.0030704876536007284,
+                      "constant_depth_chi2": 131.4202297709533,
+                      "constant_depth_degrees_of_freedom": 36
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": -0.0007646289313973119,
+                    "depth_err": 0.001551558202515894,
+                    "snr": -0.4928135664891238,
+                    "covered_events": 30,
+                    "supported_events": 14,
+                    "odd_even_sigma": 28.08230016184117,
+                    "per_event": {
+                      "count": 30,
+                      "median_depth": -0.005385900154527685,
+                      "minimum_depth": -0.010426847492025321,
+                      "maximum_depth": 0.011211201611817028,
+                      "constant_depth_chi2": 1022.800043615774,
+                      "constant_depth_degrees_of_freedom": 29
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00025441020332373133,
+                    "depth_err": 0.0005712493291809909,
+                    "snr": -0.44535755287184886,
+                    "covered_events": 32,
+                    "supported_events": 1,
+                    "odd_even_sigma": 3.592781949100796,
+                    "per_event": {
+                      "count": 32,
+                      "median_depth": -0.0002236214463310917,
+                      "minimum_depth": -0.015685683738892373,
+                      "maximum_depth": 0.005164278252946545,
+                      "constant_depth_chi2": 158.49774481372253,
+                      "constant_depth_degrees_of_freedom": 31
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "double_bls_period",
+          "ephemeris": {
+            "period_days": 2.012543610614386,
+            "epoch_btjd": 4294.406525121111,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.006782308716099141,
+                    "depth_err": 0.0005397152316636099,
+                    "snr": 12.566457861849585,
+                    "covered_events": 11,
+                    "supported_events": 11,
+                    "odd_even_sigma": 0.4395040479233784,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.00645578813142497,
+                      "minimum_depth": 0.003929686739714752,
+                      "maximum_depth": 0.010725559139027287,
+                      "constant_depth_chi2": 12.069771947009396,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.006125146252058932,
+                    "depth_err": 0.0010013275321150913,
+                    "snr": 6.117025703988048,
+                    "covered_events": 9,
+                    "supported_events": 8,
+                    "odd_even_sigma": 0.5650732528209386,
+                    "per_event": {
+                      "count": 9,
+                      "median_depth": 0.0068564747845474856,
+                      "minimum_depth": 0.002049156412638161,
+                      "maximum_depth": 0.01071692029108899,
+                      "constant_depth_chi2": 25.879453543597958,
+                      "constant_depth_degrees_of_freedom": 8
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.007920439463759036,
+                    "depth_err": 0.0017539360155752327,
+                    "snr": 4.51580866885922,
+                    "covered_events": 8,
+                    "supported_events": 7,
+                    "odd_even_sigma": 0.7702365040035568,
+                    "per_event": {
+                      "count": 8,
+                      "median_depth": 0.007698106731992768,
+                      "minimum_depth": 0.003568362150208968,
+                      "maximum_depth": 0.01946532299638262,
+                      "constant_depth_chi2": 34.081727133051324,
+                      "constant_depth_degrees_of_freedom": 7
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0062354448481629745,
+                    "depth_err": 0.001134503283321976,
+                    "snr": 5.496189336627362,
+                    "covered_events": 8,
+                    "supported_events": 6,
+                    "odd_even_sigma": 0.8403842817727288,
+                    "per_event": {
+                      "count": 8,
+                      "median_depth": 0.006790580396385219,
+                      "minimum_depth": 0.001263620652919714,
+                      "maximum_depth": 0.012099382089795116,
+                      "constant_depth_chi2": 14.699918912999117,
+                      "constant_depth_degrees_of_freedom": 7
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0034345840908291594,
+                    "depth_err": 0.00039383272847588275,
+                    "snr": 8.72092094560263,
+                    "covered_events": 11,
+                    "supported_events": 10,
+                    "odd_even_sigma": 0.6443511338375902,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.003422996699086432,
+                      "minimum_depth": 0.0001694659889480265,
+                      "maximum_depth": 0.0060664716517923175,
+                      "constant_depth_chi2": 24.409198106203895,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.00333381473856445,
+                    "depth_err": 0.0005541493100393873,
+                    "snr": 6.016094720622304,
+                    "covered_events": 9,
+                    "supported_events": 7,
+                    "odd_even_sigma": 0.7711495824634093,
+                    "per_event": {
+                      "count": 9,
+                      "median_depth": 0.003940190554386634,
+                      "minimum_depth": 0.0011344295980395382,
+                      "maximum_depth": 0.00596482537241267,
+                      "constant_depth_chi2": 31.270635566977447,
+                      "constant_depth_degrees_of_freedom": 8
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00411939314067146,
+                    "depth_err": 0.000805334342134963,
+                    "snr": 5.115134081766386,
+                    "covered_events": 8,
+                    "supported_events": 7,
+                    "odd_even_sigma": 0.5078968060213065,
+                    "per_event": {
+                      "count": 8,
+                      "median_depth": 0.004004047230591451,
+                      "minimum_depth": 0.001957779522163403,
+                      "maximum_depth": 0.009103713452898659,
+                      "constant_depth_chi2": 29.302528643946985,
+                      "constant_depth_degrees_of_freedom": 7
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.003201945856166954,
+                    "depth_err": 0.0005709764446690225,
+                    "snr": 5.607842295531165,
+                    "covered_events": 8,
+                    "supported_events": 6,
+                    "odd_even_sigma": 0.5075358408999168,
+                    "per_event": {
+                      "count": 8,
+                      "median_depth": 0.0034592633129919698,
+                      "minimum_depth": 6.647425917421157e-05,
+                      "maximum_depth": 0.005839515447272743,
+                      "constant_depth_chi2": 15.15997033234797,
+                      "constant_depth_degrees_of_freedom": 7
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "discovery_sinusoid_minimum",
+          "ephemeris": {
+            "period_days": 0.33525206494675125,
+            "epoch_btjd": 4294.416214274007,
+            "duration_days": 0.06705041298935026
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.009006917574867983,
+                    "depth_err": 0.00043653420657551486,
+                    "snr": 20.63278762396344,
+                    "covered_events": 54,
+                    "supported_events": 46,
+                    "odd_even_sigma": 0.9918312617522438,
+                    "per_event": {
+                      "count": 54,
+                      "median_depth": 0.009144657829860878,
+                      "minimum_depth": 0.0006482837340257838,
+                      "maximum_depth": 0.01654480659583681,
+                      "constant_depth_chi2": 81.08373872044822,
+                      "constant_depth_degrees_of_freedom": 53
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.014848002143669119,
+                    "depth_err": 0.00043509583209895287,
+                    "snr": -34.12582021767626,
+                    "covered_events": 56,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.4252878105388707,
+                    "per_event": {
+                      "count": 56,
+                      "median_depth": -0.015109060906092079,
+                      "minimum_depth": -0.023827454007584774,
+                      "maximum_depth": -0.005698284278519255,
+                      "constant_depth_chi2": 84.49348018245234,
+                      "constant_depth_degrees_of_freedom": 55
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.009862944639048942,
+                    "depth_err": 0.0007432324049107656,
+                    "snr": 13.27033721065097,
+                    "covered_events": 47,
+                    "supported_events": 38,
+                    "odd_even_sigma": 0.9455309517728727,
+                    "per_event": {
+                      "count": 47,
+                      "median_depth": 0.00993425959278971,
+                      "minimum_depth": -0.004501583151261668,
+                      "maximum_depth": 0.02592442249438558,
+                      "constant_depth_chi2": 92.21649219570152,
+                      "constant_depth_degrees_of_freedom": 46
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.015472631972929946,
+                    "depth_err": 0.0005138388340004641,
+                    "snr": -30.11183847757986,
+                    "covered_events": 48,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.823290211948028,
+                    "per_event": {
+                      "count": 48,
+                      "median_depth": -0.015972380183624325,
+                      "minimum_depth": -0.022374397428871966,
+                      "maximum_depth": -0.007223000432366095,
+                      "constant_depth_chi2": 39.750259198733914,
+                      "constant_depth_degrees_of_freedom": 47
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.004707927991086055,
+                    "depth_err": 0.00022338991565940008,
+                    "snr": 21.074935174174005,
+                    "covered_events": 56,
+                    "supported_events": 50,
+                    "odd_even_sigma": 1.0096809371474855,
+                    "per_event": {
+                      "count": 56,
+                      "median_depth": 0.004683848931691679,
+                      "minimum_depth": 0.0004737427325367959,
+                      "maximum_depth": 0.008764312650449434,
+                      "constant_depth_chi2": 85.32908108164762,
+                      "constant_depth_degrees_of_freedom": 55
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.007795522384292187,
+                    "depth_err": 0.00021575716928667137,
+                    "snr": -36.131000467170864,
+                    "covered_events": 58,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.377227090899993,
+                    "per_event": {
+                      "count": 58,
+                      "median_depth": -0.007892974441802252,
+                      "minimum_depth": -0.011676227524629337,
+                      "maximum_depth": -0.003030967225036712,
+                      "constant_depth_chi2": 83.78564593614591,
+                      "constant_depth_degrees_of_freedom": 57
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00491648972233878,
+                    "depth_err": 0.0003638885391133461,
+                    "snr": 13.510977109414714,
+                    "covered_events": 47,
+                    "supported_events": 37,
+                    "odd_even_sigma": 1.0807491095199002,
+                    "per_event": {
+                      "count": 47,
+                      "median_depth": 0.004921244502308875,
+                      "minimum_depth": -0.0022303137352842634,
+                      "maximum_depth": 0.013069454798682111,
+                      "constant_depth_chi2": 90.10211206748085,
+                      "constant_depth_degrees_of_freedom": 46
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0077140032890424095,
+                    "depth_err": 0.00025453148810286504,
+                    "snr": -30.306675792996234,
+                    "covered_events": 48,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.964464532066547,
+                    "per_event": {
+                      "count": 48,
+                      "median_depth": -0.00781900207657722,
+                      "minimum_depth": -0.011878839601488098,
+                      "maximum_depth": -0.0035688339428582285,
+                      "constant_depth_chi2": 42.69461082807661,
+                      "constant_depth_degrees_of_freedom": 47
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tic_id": 124184293,
+      "original_flags_unchanged": [],
+      "disposition": "short_period_near_sinusoidal_modulation_alias_not_isolated_transit",
+      "retained_as_new_planet_candidate": false,
+      "reason": "The 0.786839-day BLS fold contains three nearly sinusoidal cycles. A discovery-selected 0.262480-day period aligns a continuous symmetric wave in both sectors and products.",
+      "source_references": [],
+      "phase_profile_review": "The short-period full phase curve is smooth throughout; dips and brightenings have comparable magnitude. The doubled BLS fold contains six cycles, and folding at half BLS alternates opposite signs.",
+      "physical_interpretation": "The hot, bright stellar catalog entry and smooth short-period modulation make a stellar oscillation a plausible explanation, but the data do not establish an intrinsic mode or physical type. The shallow depth by itself could be planet-sized; it is the full waveform and alias structure that fail to provide an isolated-transit interpretation.",
+      "limits": [
+        "No detailed asteroseismic or source-localization analysis was performed.",
+        "A separate transit hidden beneath this modulation is not excluded.",
+        "Low odd/even differences at the correct short period are expected for a coherent wave and do not make it a planet."
+      ],
+      "original_bls_period_days": 0.786838879039929,
+      "discovery_selected_period_days": 0.2624800790657708,
+      "discovery_selected_to_bls_frequency_ratio": 2.9977089379143598,
+      "predictive_scores": [
+        {
+          "flux_column": "PDCSAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 448.6611454840113,
+            "fourier_1": -47.099792017610525,
+            "fourier_4": 3781.249243535319,
+            "fourier_6": 3780.6022827345632,
+            "fourier_8": 3770.5416634609555
+          },
+          "discovery_selected_sinusoid_validation_improvement": 5591.075892741626
+        },
+        {
+          "flux_column": "SAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 390.9509783448484,
+            "fourier_1": -41.35569035207482,
+            "fourier_4": 3717.0177892732527,
+            "fourier_6": 3705.5070175604797,
+            "fourier_8": 3690.7582756857773
+          },
+          "discovery_selected_sinusoid_validation_improvement": 5660.449959426083
+        }
+      ],
+      "alias_and_event_diagnostics": [
+        {
+          "hypothesis": "original_bls",
+          "ephemeris": {
+            "period_days": 0.786838879039929,
+            "epoch_btjd": 4294.208413681844,
+            "duration_days": 0.08333333333333333
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.00017291118814412063,
+                    "depth_err": 7.125347395600619e-06,
+                    "snr": 24.26705373704034,
+                    "covered_events": 24,
+                    "supported_events": 24,
+                    "odd_even_sigma": 0.2273286701742701,
+                    "per_event": {
+                      "count": 24,
+                      "median_depth": 0.00017433186873301747,
+                      "minimum_depth": 0.00011599949155156647,
+                      "maximum_depth": 0.00022703135120296736,
+                      "constant_depth_chi2": 67.90018674553556,
+                      "constant_depth_degrees_of_freedom": 23
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00014592034586280642,
+                    "depth_err": 5.871951907638222e-06,
+                    "snr": -24.850398667774094,
+                    "covered_events": 24,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.6161479180252891,
+                    "per_event": {
+                      "count": 24,
+                      "median_depth": -0.0001475055728483262,
+                      "minimum_depth": -0.00019945048163359525,
+                      "maximum_depth": -8.64889599599151e-05,
+                      "constant_depth_chi2": 47.94513303996359,
+                      "constant_depth_degrees_of_freedom": 23
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00013437466957170015,
+                    "depth_err": 6.6060677227411205e-06,
+                    "snr": 20.34109779243116,
+                    "covered_events": 29,
+                    "supported_events": 29,
+                    "odd_even_sigma": 1.2141140124369352,
+                    "per_event": {
+                      "count": 29,
+                      "median_depth": 0.00012727002515980728,
+                      "minimum_depth": 6.960314079550892e-05,
+                      "maximum_depth": 0.00023308627016332034,
+                      "constant_depth_chi2": 78.9402182066334,
+                      "constant_depth_degrees_of_freedom": 28
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0001330278295845678,
+                    "depth_err": 4.66393775816767e-06,
+                    "snr": -28.52264255705477,
+                    "covered_events": 31,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.40917839283123264,
+                    "per_event": {
+                      "count": 31,
+                      "median_depth": -0.00012885572268198805,
+                      "minimum_depth": -0.00017759149080751572,
+                      "maximum_depth": -7.809530173329337e-05,
+                      "constant_depth_chi2": 46.70881282545726,
+                      "constant_depth_degrees_of_freedom": 30
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.00017116922326111683,
+                    "depth_err": 7.191037466183325e-06,
+                    "snr": 23.80313328446134,
+                    "covered_events": 26,
+                    "supported_events": 26,
+                    "odd_even_sigma": 0.4928386451261521,
+                    "per_event": {
+                      "count": 26,
+                      "median_depth": 0.00017409852596954935,
+                      "minimum_depth": 7.242502237223282e-05,
+                      "maximum_depth": 0.00022789845370830127,
+                      "constant_depth_chi2": 78.74245040437845,
+                      "constant_depth_degrees_of_freedom": 25
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00014971968333480937,
+                    "depth_err": 6.1311901922342265e-06,
+                    "snr": -24.419350671007486,
+                    "covered_events": 25,
+                    "supported_events": 0,
+                    "odd_even_sigma": 2.235222013796758,
+                    "per_event": {
+                      "count": 25,
+                      "median_depth": -0.0001457195075599892,
+                      "minimum_depth": -0.00020461787216309908,
+                      "maximum_depth": -8.110324309859602e-05,
+                      "constant_depth_chi2": 54.03341005335906,
+                      "constant_depth_degrees_of_freedom": 24
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0001332087810120272,
+                    "depth_err": 6.0687641482294445e-06,
+                    "snr": 21.9499024444525,
+                    "covered_events": 29,
+                    "supported_events": 29,
+                    "odd_even_sigma": 1.0529373746345239,
+                    "per_event": {
+                      "count": 29,
+                      "median_depth": 0.00013371455055189796,
+                      "minimum_depth": 7.434254624869019e-05,
+                      "maximum_depth": 0.00020039052005033092,
+                      "constant_depth_chi2": 67.36596402193769,
+                      "constant_depth_degrees_of_freedom": 28
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0001347858184384668,
+                    "depth_err": 5.600864204570217e-06,
+                    "snr": -24.065182356766247,
+                    "covered_events": 31,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.5485534203307932,
+                    "per_event": {
+                      "count": 31,
+                      "median_depth": -0.00013532814146459773,
+                      "minimum_depth": -0.0002204066101512312,
+                      "maximum_depth": -7.191073400295012e-05,
+                      "constant_depth_chi2": 68.11115991339213,
+                      "constant_depth_degrees_of_freedom": 30
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "half_bls_period",
+          "ephemeris": {
+            "period_days": 0.3934194395199645,
+            "epoch_btjd": 4294.208413681844,
+            "duration_days": 0.0786838879039929
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 8.48108209751443e-06,
+                    "depth_err": 2.5412808870314133e-05,
+                    "snr": 0.33373257323874855,
+                    "covered_events": 49,
+                    "supported_events": 25,
+                    "odd_even_sigma": 41.175198136619045,
+                    "per_event": {
+                      "count": 49,
+                      "median_depth": 0.00011823530942584731,
+                      "minimum_depth": -0.00020466933927853668,
+                      "maximum_depth": 0.0002330176889051221,
+                      "constant_depth_chi2": 3281.896338091332,
+                      "constant_depth_degrees_of_freedom": 48
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -1.308134208467723e-05,
+                    "depth_err": 6.3027408772163125e-06,
+                    "snr": -2.0755005384982246,
+                    "covered_events": 46,
+                    "supported_events": 3,
+                    "odd_even_sigma": 0.8828155139437894,
+                    "per_event": {
+                      "count": 46,
+                      "median_depth": -1.68349769311378e-05,
+                      "minimum_depth": -0.00016356581181445023,
+                      "maximum_depth": 7.41046110976204e-05,
+                      "constant_depth_chi2": 180.92688408569583,
+                      "constant_depth_degrees_of_freedom": 45
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": -7.058493974437827e-06,
+                    "depth_err": 1.921414850523665e-05,
+                    "snr": -0.36735918703418446,
+                    "covered_events": 62,
+                    "supported_events": 30,
+                    "odd_even_sigma": 39.12388056492751,
+                    "per_event": {
+                      "count": 62,
+                      "median_depth": -8.966484695643226e-05,
+                      "minimum_depth": -0.0001909212074181976,
+                      "maximum_depth": 0.0002249095036748957,
+                      "constant_depth_chi2": 2788.4023777662196,
+                      "constant_depth_degrees_of_freedom": 61
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -3.1115377410674647e-06,
+                    "depth_err": 1.2626914898179339e-05,
+                    "snr": -0.24642105899645478,
+                    "covered_events": 61,
+                    "supported_events": 27,
+                    "odd_even_sigma": 16.759872929045645,
+                    "per_event": {
+                      "count": 61,
+                      "median_depth": -2.248915717613467e-05,
+                      "minimum_depth": -0.00016424295091325015,
+                      "maximum_depth": 0.00020225953229897434,
+                      "constant_depth_chi2": 1172.6884353431012,
+                      "constant_depth_degrees_of_freedom": 60
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 1.2400311252472411e-05,
+                    "depth_err": 2.512134681986888e-05,
+                    "snr": 0.49361649840624006,
+                    "covered_events": 51,
+                    "supported_events": 26,
+                    "odd_even_sigma": 40.23578021716568,
+                    "per_event": {
+                      "count": 51,
+                      "median_depth": 9.427672706965407e-05,
+                      "minimum_depth": -0.00021642288368582763,
+                      "maximum_depth": 0.00024266857605256082,
+                      "constant_depth_chi2": 3380.7212550364925,
+                      "constant_depth_degrees_of_freedom": 50
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -5.598358455395517e-06,
+                    "depth_err": 6.414910196186404e-06,
+                    "snr": -0.8727103395342435,
+                    "covered_events": 48,
+                    "supported_events": 9,
+                    "odd_even_sigma": 0.6893981335048973,
+                    "per_event": {
+                      "count": 48,
+                      "median_depth": -1.3176164276183328e-05,
+                      "minimum_depth": -0.000144515942636737,
+                      "maximum_depth": 8.765521283385369e-05,
+                      "constant_depth_chi2": 197.65512168291934,
+                      "constant_depth_degrees_of_freedom": 47
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": -7.162114273646908e-06,
+                    "depth_err": 1.922088465911975e-05,
+                    "snr": -0.37262146881718544,
+                    "covered_events": 62,
+                    "supported_events": 30,
+                    "odd_even_sigma": 37.43960214182186,
+                    "per_event": {
+                      "count": 62,
+                      "median_depth": -8.608139897365865e-05,
+                      "minimum_depth": -0.00024067764798829983,
+                      "maximum_depth": 0.00020172311780611876,
+                      "constant_depth_chi2": 2821.5289865557897,
+                      "constant_depth_degrees_of_freedom": 61
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -3.3173950577989778e-06,
+                    "depth_err": 1.2591232988886498e-05,
+                    "snr": -0.2634686420882718,
+                    "covered_events": 61,
+                    "supported_events": 26,
+                    "odd_even_sigma": 16.564961403764062,
+                    "per_event": {
+                      "count": 61,
+                      "median_depth": -2.3667419858550696e-05,
+                      "minimum_depth": -0.00017901054867515502,
+                      "maximum_depth": 0.0001837620715184729,
+                      "constant_depth_chi2": 1178.882475678462,
+                      "constant_depth_degrees_of_freedom": 60
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "double_bls_period",
+          "ephemeris": {
+            "period_days": 1.573677758079858,
+            "epoch_btjd": 4294.208413681844,
+            "duration_days": 0.08333333333333333
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.000171407690110341,
+                    "depth_err": 1.0113592394266802e-05,
+                    "snr": 16.948249783875873,
+                    "covered_events": 13,
+                    "supported_events": 13,
+                    "odd_even_sigma": 0.33784364177285703,
+                    "per_event": {
+                      "count": 13,
+                      "median_depth": 0.00017237193855556502,
+                      "minimum_depth": 0.00011599949155156647,
+                      "maximum_depth": 0.00022703135120296736,
+                      "constant_depth_chi2": 38.89910325539831,
+                      "constant_depth_degrees_of_freedom": 12
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0001747122627889861,
+                    "depth_err": 1.044156557067349e-05,
+                    "snr": 16.73238190254615,
+                    "covered_events": 11,
+                    "supported_events": 11,
+                    "odd_even_sigma": 0.9269250541798941,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.00017708124054046108,
+                      "minimum_depth": 0.00012645562896120049,
+                      "maximum_depth": 0.00022078185399507233,
+                      "constant_depth_chi2": 28.84362516659937,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00012634296164501846,
+                    "depth_err": 6.806931678803188e-06,
+                    "snr": 18.560926950163307,
+                    "covered_events": 14,
+                    "supported_events": 14,
+                    "odd_even_sigma": 0.9996883290952275,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": 0.00012620938732946414,
+                      "minimum_depth": 6.960314079550892e-05,
+                      "maximum_depth": 0.00017439338100853376,
+                      "constant_depth_chi2": 19.0100986306536,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.00014204589599737448,
+                    "depth_err": 1.0997507347133716e-05,
+                    "snr": 12.916190143250594,
+                    "covered_events": 15,
+                    "supported_events": 15,
+                    "odd_even_sigma": 0.7847409671013116,
+                    "per_event": {
+                      "count": 15,
+                      "median_depth": 0.00014699829401756595,
+                      "minimum_depth": 7.843589802633659e-05,
+                      "maximum_depth": 0.00023308627016332034,
+                      "constant_depth_chi2": 55.949717384809176,
+                      "constant_depth_degrees_of_freedom": 14
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0001678221750019081,
+                    "depth_err": 1.0668541997309147e-05,
+                    "snr": 15.730563280740398,
+                    "covered_events": 14,
+                    "supported_events": 14,
+                    "odd_even_sigma": 1.0777223278765333,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": 0.00016990338133616748,
+                      "minimum_depth": 7.242502237223282e-05,
+                      "maximum_depth": 0.00022789845370830127,
+                      "constant_depth_chi2": 47.85262171161178,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.00017495821584076875,
+                    "depth_err": 9.789646201755484e-06,
+                    "snr": 17.871760861939542,
+                    "covered_events": 12,
+                    "supported_events": 12,
+                    "odd_even_sigma": 1.1893718722014002,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": 0.00017653141210499456,
+                      "minimum_depth": 0.0001238741985520527,
+                      "maximum_depth": 0.00021615386811270695,
+                      "constant_depth_chi2": 30.117376619904533,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0001267757999397953,
+                    "depth_err": 6.024598889362441e-06,
+                    "snr": 21.043027472524642,
+                    "covered_events": 14,
+                    "supported_events": 14,
+                    "odd_even_sigma": 0.07933546640095938,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": 0.0001247488220991932,
+                      "minimum_depth": 7.47551177185415e-05,
+                      "maximum_depth": 0.00016627637920860904,
+                      "constant_depth_chi2": 15.05218557111639,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.00013934844527623618,
+                    "depth_err": 1.0309258252202854e-05,
+                    "snr": 13.51682554333728,
+                    "covered_events": 15,
+                    "supported_events": 15,
+                    "odd_even_sigma": 1.1721377675225773,
+                    "per_event": {
+                      "count": 15,
+                      "median_depth": 0.00014343724192963543,
+                      "minimum_depth": 7.434254624869019e-05,
+                      "maximum_depth": 0.00020039052005033092,
+                      "constant_depth_chi2": 49.73366457132914,
+                      "constant_depth_degrees_of_freedom": 14
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "discovery_sinusoid_minimum",
+          "ephemeris": {
+            "period_days": 0.2624800790657708,
+            "epoch_btjd": 4294.460748087887,
+            "duration_days": 0.05249601581315416
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.00013842017119655928,
+                    "depth_err": 3.3425442398551105e-06,
+                    "snr": 41.41161979132381,
+                    "covered_events": 74,
+                    "supported_events": 74,
+                    "odd_even_sigma": 0.7393338409128016,
+                    "per_event": {
+                      "count": 74,
+                      "median_depth": 0.00013517557351156313,
+                      "minimum_depth": 6.595705407336149e-05,
+                      "maximum_depth": 0.00020538546325787806,
+                      "constant_depth_chi2": 87.62497894382395,
+                      "constant_depth_degrees_of_freedom": 73
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00011441402539145452,
+                    "depth_err": 3.932154999077981e-06,
+                    "snr": -29.09702832626957,
+                    "covered_events": 72,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.7130122002539154,
+                    "per_event": {
+                      "count": 72,
+                      "median_depth": -0.00011153399215727239,
+                      "minimum_depth": -0.00018345626350798298,
+                      "maximum_depth": -3.504938983334697e-05,
+                      "constant_depth_chi2": 115.47745233370411,
+                      "constant_depth_degrees_of_freedom": 71
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00014173063793440795,
+                    "depth_err": 3.03983711111569e-06,
+                    "snr": 46.62441859668907,
+                    "covered_events": 91,
+                    "supported_events": 91,
+                    "odd_even_sigma": 0.9013940722705714,
+                    "per_event": {
+                      "count": 91,
+                      "median_depth": 0.0001397876654168212,
+                      "minimum_depth": 7.723579289062345e-05,
+                      "maximum_depth": 0.00021860235802309005,
+                      "constant_depth_chi2": 102.0987322252263,
+                      "constant_depth_degrees_of_freedom": 90
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00011437971641102738,
+                    "depth_err": 3.3492259475434303e-06,
+                    "snr": -34.151089894344665,
+                    "covered_events": 90,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.3267330219801342,
+                    "per_event": {
+                      "count": 90,
+                      "median_depth": -0.00011241386017597638,
+                      "minimum_depth": -0.0002205977716549327,
+                      "maximum_depth": -3.7696828483138606e-05,
+                      "constant_depth_chi2": 122.76942765295418,
+                      "constant_depth_degrees_of_freedom": 89
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.00014196973646121372,
+                    "depth_err": 3.237169415327389e-06,
+                    "snr": 43.85613424772077,
+                    "covered_events": 75,
+                    "supported_events": 75,
+                    "odd_even_sigma": 1.1278562723176675,
+                    "per_event": {
+                      "count": 75,
+                      "median_depth": 0.00014118445107016433,
+                      "minimum_depth": 8.164688007864792e-05,
+                      "maximum_depth": 0.00020852255181602885,
+                      "constant_depth_chi2": 82.37640063043004,
+                      "constant_depth_degrees_of_freedom": 74
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00011594247773143088,
+                    "depth_err": 3.6459157087092854e-06,
+                    "snr": -31.800646804442014,
+                    "covered_events": 75,
+                    "supported_events": 0,
+                    "odd_even_sigma": 1.8476669288348098,
+                    "per_event": {
+                      "count": 75,
+                      "median_depth": -0.000113166800858025,
+                      "minimum_depth": -0.00019259431435045824,
+                      "maximum_depth": -3.1503608137284365e-05,
+                      "constant_depth_chi2": 104.47329042233999,
+                      "constant_depth_degrees_of_freedom": 74
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00014179097914685407,
+                    "depth_err": 3.147450527145516e-06,
+                    "snr": 45.04947033288147,
+                    "covered_events": 91,
+                    "supported_events": 91,
+                    "odd_even_sigma": 0.362272254778533,
+                    "per_event": {
+                      "count": 91,
+                      "median_depth": 0.00014042005371534946,
+                      "minimum_depth": 6.101092157487472e-05,
+                      "maximum_depth": 0.00022479728510134815,
+                      "constant_depth_chi2": 110.65394952393436,
+                      "constant_depth_degrees_of_freedom": 90
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00011442536586066444,
+                    "depth_err": 3.346079591562147e-06,
+                    "snr": -34.19684521229333,
+                    "covered_events": 90,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.3604757119911495,
+                    "per_event": {
+                      "count": 90,
+                      "median_depth": -0.0001110522071289699,
+                      "minimum_depth": -0.00021429489732686382,
+                      "maximum_depth": -2.128236882075567e-05,
+                      "constant_depth_chi2": 123.89189900122597,
+                      "constant_depth_degrees_of_freedom": 89
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tic_id": 98796344,
+      "original_flags_unchanged": [],
+      "disposition": "previously_reported_ltt1445_bc_modulation",
+      "retained_as_new_planet_candidate": false,
+      "reason": "The approximately 1.4-day broad modulation matches the previously published signal attributed to LTT 1445BC, likely C, and differs from the known A-planet periods. The measured shape and half-phase brightening support that association.",
+      "source_references": [
+        "winters_2022"
+      ],
+      "phase_profile_review": "A broad trough and broad maximum span most of the cycle; the doubled period repeats the same wave. The second-sector per-cycle depths vary appreciably and the aperture is strongly blended.",
+      "physical_interpretation": "This is a recurrence consistent with known stellar modulation in the multiple-star aperture, not a new additional planet inferred simply from a different period. The likely source-C interpretation comes from prior resolved photometry/spectroscopy, not a fresh localization here.",
+      "limits": [
+        "CROWDSAP is about 0.42, reflecting substantial neighboring light.",
+        "The present analysis does not recover or characterize all known planetary transits in the system.",
+        "Independent discovery of a different low-amplitude transit would require removing this modulation and a separately specified search."
+      ],
+      "original_bls_period_days": 1.4012944504518385,
+      "discovery_selected_period_days": 1.394536004707824,
+      "discovery_selected_to_bls_frequency_ratio": 1.0048463759423913,
+      "predictive_scores": [
+        {
+          "flux_column": "PDCSAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 3687.062069470405,
+            "fourier_1": 9837.35955077601,
+            "fourier_4": 9921.939403784054,
+            "fourier_6": 9910.738114287607,
+            "fourier_8": 9888.641780751888
+          },
+          "discovery_selected_sinusoid_validation_improvement": 11065.336675469893
+        },
+        {
+          "flux_column": "SAP_FLUX",
+          "validation_improvements_over_flat": {
+            "box": 4049.1663246747776,
+            "fourier_1": 9037.117310925929,
+            "fourier_4": 9795.486020657601,
+            "fourier_6": 9792.089577181843,
+            "fourier_8": 9777.254590543063
+          },
+          "discovery_selected_sinusoid_validation_improvement": 10715.546924667708
+        }
+      ],
+      "alias_and_event_diagnostics": [
+        {
+          "hypothesis": "original_bls",
+          "ephemeris": {
+            "period_days": 1.4012944504518385,
+            "epoch_btjd": 4295.267252746064,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0014260459931729182,
+                    "depth_err": 4.406627834842881e-05,
+                    "snr": 32.36138940296428,
+                    "covered_events": 11,
+                    "supported_events": 11,
+                    "odd_even_sigma": 0.4363375943779237,
+                    "per_event": {
+                      "count": 11,
+                      "median_depth": 0.001447537513085046,
+                      "minimum_depth": 0.001216743673067353,
+                      "maximum_depth": 0.0017125008143844388,
+                      "constant_depth_chi2": 13.79860841813692,
+                      "constant_depth_degrees_of_freedom": 10
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.000227398549551468,
+                    "depth_err": 9.83444943358011e-05,
+                    "snr": -2.312265176482649,
+                    "covered_events": 12,
+                    "supported_events": 1,
+                    "odd_even_sigma": 0.14342398213860344,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": -0.0002353474994543498,
+                      "minimum_depth": -0.0006434183283373496,
+                      "maximum_depth": 0.0005595317156694164,
+                      "constant_depth_chi2": 85.828696227142,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0013256039351675199,
+                    "depth_err": 0.00010313714405587819,
+                    "snr": 12.852827633556803,
+                    "covered_events": 14,
+                    "supported_events": 14,
+                    "odd_even_sigma": 0.2958658105517742,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": 0.0012336241875813168,
+                      "minimum_depth": 0.0006384297057738823,
+                      "maximum_depth": 0.0020086605726863903,
+                      "constant_depth_chi2": 125.6730282541287,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0009484176111499703,
+                    "depth_err": 6.251591466359757e-05,
+                    "snr": -15.170818762765778,
+                    "covered_events": 14,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.932805111993976,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": -0.0008390606015336725,
+                      "minimum_depth": -0.0014866782621432212,
+                      "maximum_depth": -0.0006956445891484675,
+                      "constant_depth_chi2": 46.19968542235447,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0005510188534014274,
+                    "depth_err": 2.0180984413711405e-05,
+                    "snr": 27.303863979353412,
+                    "covered_events": 12,
+                    "supported_events": 12,
+                    "odd_even_sigma": 0.8649872698231011,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": 0.0005645642302744948,
+                      "minimum_depth": 0.00035142073797938894,
+                      "maximum_depth": 0.0006251052027450876,
+                      "constant_depth_chi2": 18.85334314193992,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -8.142465907822167e-05,
+                    "depth_err": 3.2798733751862086e-05,
+                    "snr": -2.4825549575857924,
+                    "covered_events": 12,
+                    "supported_events": 1,
+                    "odd_even_sigma": 0.026541373909256403,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": -9.035116498153618e-05,
+                      "minimum_depth": -0.00022315236048893125,
+                      "maximum_depth": 0.00018592335958659062,
+                      "constant_depth_chi2": 51.26050243437107,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0006120597181343708,
+                    "depth_err": 6.241460636837133e-05,
+                    "snr": 9.806353892901146,
+                    "covered_events": 14,
+                    "supported_events": 14,
+                    "odd_even_sigma": 0.535680053356071,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": 0.000677512947355502,
+                      "minimum_depth": 0.0001351028881070755,
+                      "maximum_depth": 0.0011818054906453275,
+                      "constant_depth_chi2": 295.91464480858804,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0002838335181511565,
+                    "depth_err": 3.129437506780735e-05,
+                    "snr": -9.06979345445173,
+                    "covered_events": 14,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.8108877266492622,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": -0.00026112476673353414,
+                      "minimum_depth": -0.0004428379112155229,
+                      "maximum_depth": -4.546143442617359e-05,
+                      "constant_depth_chi2": 74.45216745470452,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "half_bls_period",
+          "ephemeris": {
+            "period_days": 0.7006472252259193,
+            "epoch_btjd": 4295.267252746064,
+            "duration_days": 0.14012944504518385
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.00041239727405096405,
+                    "depth_err": 0.00011133478808715638,
+                    "snr": 3.7041187317671675,
+                    "covered_events": 24,
+                    "supported_events": 14,
+                    "odd_even_sigma": 9.098406395892201,
+                    "per_event": {
+                      "count": 24,
+                      "median_depth": 0.0005482120201168754,
+                      "minimum_depth": -0.0005786165228076103,
+                      "maximum_depth": 0.0011140861380527804,
+                      "constant_depth_chi2": 353.37522358866096,
+                      "constant_depth_degrees_of_freedom": 23
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00046024077299793893,
+                    "depth_err": 6.389234029274947e-05,
+                    "snr": -7.203379480062139,
+                    "covered_events": 24,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.8947206219376058,
+                    "per_event": {
+                      "count": 24,
+                      "median_depth": -0.00048091695814039695,
+                      "minimum_depth": -0.0011288544778393808,
+                      "maximum_depth": 0.00025895180637585107,
+                      "constant_depth_chi2": 116.69535021317009,
+                      "constant_depth_degrees_of_freedom": 23
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00019066821573062982,
+                    "depth_err": 0.00015490991667259943,
+                    "snr": 1.2308328596780875,
+                    "covered_events": 27,
+                    "supported_events": 12,
+                    "odd_even_sigma": 10.480319196757746,
+                    "per_event": {
+                      "count": 27,
+                      "median_depth": -3.386954726461661e-05,
+                      "minimum_depth": -0.0008662783376759804,
+                      "maximum_depth": 0.0018697897281373516,
+                      "constant_depth_chi2": 873.6855263145062,
+                      "constant_depth_degrees_of_freedom": 26
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -4.722807020389734e-05,
+                    "depth_err": 0.00012664569073344136,
+                    "snr": -0.37291494033777306,
+                    "covered_events": 27,
+                    "supported_events": 5,
+                    "odd_even_sigma": 0.35561263384108066,
+                    "per_event": {
+                      "count": 27,
+                      "median_depth": -4.745708608832255e-05,
+                      "minimum_depth": -0.0012423942053597001,
+                      "maximum_depth": 0.0020153894912150953,
+                      "constant_depth_chi2": 587.1530035689995,
+                      "constant_depth_degrees_of_freedom": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.00016985485661865857,
+                    "depth_err": 4.188757185935382e-05,
+                    "snr": 4.0550179702223215,
+                    "covered_events": 24,
+                    "supported_events": 14,
+                    "odd_even_sigma": 9.725080918951123,
+                    "per_event": {
+                      "count": 24,
+                      "median_depth": 0.0002171203999787764,
+                      "minimum_depth": -0.00019187761530249124,
+                      "maximum_depth": 0.000432921643220542,
+                      "constant_depth_chi2": 272.4664513807195,
+                      "constant_depth_degrees_of_freedom": 23
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00019442034978823833,
+                    "depth_err": 2.7523614732510136e-05,
+                    "snr": -7.0637651223403575,
+                    "covered_events": 24,
+                    "supported_events": 1,
+                    "odd_even_sigma": 0.872389820798941,
+                    "per_event": {
+                      "count": 24,
+                      "median_depth": -0.00021090636516583137,
+                      "minimum_depth": -0.000482937426190507,
+                      "maximum_depth": 0.00012992510534262392,
+                      "constant_depth_chi2": 119.77833139852116,
+                      "constant_depth_degrees_of_freedom": 23
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.00012641283816923696,
+                    "depth_err": 6.134606000986606e-05,
+                    "snr": 2.0606512977183287,
+                    "covered_events": 27,
+                    "supported_events": 14,
+                    "odd_even_sigma": 10.363502398896998,
+                    "per_event": {
+                      "count": 27,
+                      "median_depth": 0.00017281259830639973,
+                      "minimum_depth": -0.00029381613606293687,
+                      "maximum_depth": 0.0007401830679858844,
+                      "constant_depth_chi2": 880.2766807544143,
+                      "constant_depth_degrees_of_freedom": 26
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -7.013567910607605e-05,
+                    "depth_err": 5.985499854994966e-05,
+                    "snr": -1.171759766188066,
+                    "covered_events": 27,
+                    "supported_events": 5,
+                    "odd_even_sigma": 0.5175685720810806,
+                    "per_event": {
+                      "count": 27,
+                      "median_depth": -8.491589199387595e-05,
+                      "minimum_depth": -0.0007398006277819708,
+                      "maximum_depth": 0.0008449455546532427,
+                      "constant_depth_chi2": 844.2316535305381,
+                      "constant_depth_degrees_of_freedom": 26
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "double_bls_period",
+          "ephemeris": {
+            "period_days": 2.802588900903677,
+            "epoch_btjd": 4295.267252746064,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0014058846862184914,
+                    "depth_err": 5.128702860794006e-05,
+                    "snr": 27.41209082252891,
+                    "covered_events": 6,
+                    "supported_events": 6,
+                    "odd_even_sigma": 1.1377754970832648,
+                    "per_event": {
+                      "count": 6,
+                      "median_depth": 0.001459163356101704,
+                      "minimum_depth": 0.0012304530759922735,
+                      "maximum_depth": 0.0015025661156639748,
+                      "constant_depth_chi2": 3.8921256561074724,
+                      "constant_depth_degrees_of_freedom": 5
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0014492433232030269,
+                    "depth_err": 8.511129738969981e-05,
+                    "snr": 17.02762579880981,
+                    "covered_events": 5,
+                    "supported_events": 5,
+                    "odd_even_sigma": 2.1264444602509283,
+                    "per_event": {
+                      "count": 5,
+                      "median_depth": 0.0013785188232737213,
+                      "minimum_depth": 0.001216743673067353,
+                      "maximum_depth": 0.0017125008143844388,
+                      "constant_depth_chi2": 9.574145355413428,
+                      "constant_depth_degrees_of_freedom": 4
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0013569172302093048,
+                    "depth_err": 0.00014241547284406039,
+                    "snr": 9.52787785702947,
+                    "covered_events": 7,
+                    "supported_events": 7,
+                    "odd_even_sigma": 0.5428816481046201,
+                    "per_event": {
+                      "count": 7,
+                      "median_depth": 0.0013510227864149146,
+                      "minimum_depth": 0.0008992514217029993,
+                      "maximum_depth": 0.0020086605726863903,
+                      "constant_depth_chi2": 55.912602577859374,
+                      "constant_depth_degrees_of_freedom": 6
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0012935859726412452,
+                    "depth_err": 0.0001598028290898713,
+                    "snr": 8.094887806483996,
+                    "covered_events": 7,
+                    "supported_events": 7,
+                    "odd_even_sigma": 1.7339679044109537,
+                    "per_event": {
+                      "count": 7,
+                      "median_depth": 0.0011525052298807235,
+                      "minimum_depth": 0.0006384297057738823,
+                      "maximum_depth": 0.0018519886824328955,
+                      "constant_depth_chi2": 68.84927335227758,
+                      "constant_depth_degrees_of_freedom": 6
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0005360587324596895,
+                    "depth_err": 3.303184004368524e-05,
+                    "snr": 16.228545904519446,
+                    "covered_events": 7,
+                    "supported_events": 7,
+                    "odd_even_sigma": 0.6500433933735029,
+                    "per_event": {
+                      "count": 7,
+                      "median_depth": 0.0005381201993339922,
+                      "minimum_depth": 0.00035142073797938894,
+                      "maximum_depth": 0.0006251052027450876,
+                      "constant_depth_chi2": 15.816586604651754,
+                      "constant_depth_degrees_of_freedom": 6
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0005711843536641203,
+                    "depth_err": 2.3620493013980776e-05,
+                    "snr": 24.18172869321741,
+                    "covered_events": 5,
+                    "supported_events": 5,
+                    "odd_even_sigma": 0.926835043033743,
+                    "per_event": {
+                      "count": 5,
+                      "median_depth": 0.0005723987991555463,
+                      "minimum_depth": 0.0005148005316994273,
+                      "maximum_depth": 0.0006045360974148191,
+                      "constant_depth_chi2": 1.7671910791883343,
+                      "constant_depth_degrees_of_freedom": 4
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0006459654565119401,
+                    "depth_err": 9.269418082500389e-05,
+                    "snr": 6.968781111852638,
+                    "covered_events": 7,
+                    "supported_events": 7,
+                    "odd_even_sigma": 0.0005261077537139523,
+                    "per_event": {
+                      "count": 7,
+                      "median_depth": 0.0006691564569626643,
+                      "minimum_depth": 0.0002656663138908723,
+                      "maximum_depth": 0.0011818054906453275,
+                      "constant_depth_chi2": 152.6993464673776,
+                      "constant_depth_degrees_of_freedom": 6
+                    }
+                  },
+                  "half_phase": {
+                    "depth": 0.0005772037747327324,
+                    "depth_err": 8.879716412567823e-05,
+                    "snr": 6.500250097129143,
+                    "covered_events": 7,
+                    "supported_events": 7,
+                    "odd_even_sigma": 1.3076661040761932,
+                    "per_event": {
+                      "count": 7,
+                      "median_depth": 0.0006858694377483397,
+                      "minimum_depth": 0.0001351028881070755,
+                      "maximum_depth": 0.0008589953020014942,
+                      "constant_depth_chi2": 136.30971003599728,
+                      "constant_depth_degrees_of_freedom": 6
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hypothesis": "discovery_sinusoid_minimum",
+          "ephemeris": {
+            "period_days": 1.394536004707824,
+            "epoch_btjd": 4295.352678980475,
+            "duration_days": 0.16666666666666666
+          },
+          "photometry": [
+            {
+              "flux_column": "PDCSAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0013070432639347008,
+                    "depth_err": 6.378660852198369e-05,
+                    "snr": 20.49087252356795,
+                    "covered_events": 13,
+                    "supported_events": 13,
+                    "odd_even_sigma": 0.06239020811208835,
+                    "per_event": {
+                      "count": 13,
+                      "median_depth": 0.001307544451431083,
+                      "minimum_depth": 0.0008140679718285789,
+                      "maximum_depth": 0.0016951658715461853,
+                      "constant_depth_chi2": 40.01944499706079,
+                      "constant_depth_degrees_of_freedom": 12
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0003845585266494251,
+                    "depth_err": 9.85882525744546e-05,
+                    "snr": -3.9006526295716983,
+                    "covered_events": 12,
+                    "supported_events": 1,
+                    "odd_even_sigma": 0.5768857887310834,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": -0.00039530443058444307,
+                      "minimum_depth": -0.0008750267254165895,
+                      "maximum_depth": 0.00037078378348270646,
+                      "constant_depth_chi2": 87.13768426111503,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0017336072925818557,
+                    "depth_err": 0.00011797316613095366,
+                    "snr": 14.694928935428427,
+                    "covered_events": 14,
+                    "supported_events": 14,
+                    "odd_even_sigma": 1.103423583189214,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": 0.0016872861425436115,
+                      "minimum_depth": 0.0010073865768679988,
+                      "maximum_depth": 0.002469178082156337,
+                      "constant_depth_chi2": 170.16673126207968,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00044593952033711765,
+                    "depth_err": 0.0001252818303264554,
+                    "snr": -3.5594907831016096,
+                    "covered_events": 14,
+                    "supported_events": 1,
+                    "odd_even_sigma": 0.07093229623771956,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": -0.0004983597432898976,
+                      "minimum_depth": -0.0012215099668638739,
+                      "maximum_depth": 0.0002807298257050775,
+                      "constant_depth_chi2": 188.28334222948885,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "flux_column": "SAP_FLUX",
+              "measurements": [
+                {
+                  "sector": 108,
+                  "primary": {
+                    "depth": 0.0005270658295322275,
+                    "depth_err": 2.0649175463015355e-05,
+                    "snr": 25.52478816775288,
+                    "covered_events": 13,
+                    "supported_events": 13,
+                    "odd_even_sigma": 0.4379158971557577,
+                    "per_event": {
+                      "count": 13,
+                      "median_depth": 0.000532261496069088,
+                      "minimum_depth": 0.0003813652980660658,
+                      "maximum_depth": 0.00061749898597124,
+                      "constant_depth_chi2": 23.21773577651904,
+                      "constant_depth_degrees_of_freedom": 12
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.0001505857672534661,
+                    "depth_err": 3.429660357884349e-05,
+                    "snr": -4.390690375718655,
+                    "covered_events": 12,
+                    "supported_events": 0,
+                    "odd_even_sigma": 0.8835098703317213,
+                    "per_event": {
+                      "count": 12,
+                      "median_depth": -0.00015630757262426664,
+                      "minimum_depth": -0.000307648328395962,
+                      "maximum_depth": 9.31758984750409e-05,
+                      "constant_depth_chi2": 56.62943169162985,
+                      "constant_depth_degrees_of_freedom": 11
+                    }
+                  }
+                },
+                {
+                  "sector": 109,
+                  "primary": {
+                    "depth": 0.0007376709075011547,
+                    "depth_err": 5.856247136357228e-05,
+                    "snr": 12.596307674952554,
+                    "covered_events": 14,
+                    "supported_events": 14,
+                    "odd_even_sigma": 0.21155491880493002,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": 0.0006689147684470571,
+                      "minimum_depth": 0.000522139238924255,
+                      "maximum_depth": 0.001261363750000513,
+                      "constant_depth_chi2": 269.6144866945733,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  },
+                  "half_phase": {
+                    "depth": -0.00014535504932151628,
+                    "depth_err": 4.317373083168187e-05,
+                    "snr": -3.366747476334647,
+                    "covered_events": 14,
+                    "supported_events": 1,
+                    "odd_even_sigma": 1.1181226195088285,
+                    "per_event": {
+                      "count": 14,
+                      "median_depth": -0.00018887397663326844,
+                      "minimum_depth": -0.00034425062649205934,
+                      "maximum_depth": 0.00016618357822271857,
+                      "constant_depth_chi2": 143.5979504051651,
+                      "constant_depth_degrees_of_freedom": 13
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outcome": {
+    "four_reviewed_signals": 4,
+    "retained_as_new_planet_candidates": 0,
+    "known_signal_with_unresolved_physical_nature": [
+      63884928
+    ],
+    "short_period_modulation_aliases": [
+      93277807,
+      124184293
+    ],
+    "known_stellar_modulation_consistent": [
+      98796344
+    ]
+  }
+}

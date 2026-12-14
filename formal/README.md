@@ -70,3 +70,24 @@ workflow for the current revision's status; no whole discovery has been certifie
 ## Methodology manuscript
 
 The [manuscript extension](MANUSCRIPT.md) adds exact historical data certificates for the project-wide paper. The original proofs remain unchanged; `bash formal/check.sh` also runs the new checker. Its narrower certificate scope and pending scientific validation are documented separately.
+
+## TESS discovery gate and missing-data accounting
+
+The [TESS extension](TESS.md) adds general proofs that the discovery-only acquisition
+gate preserves every signal meeting the unchanged two-sector numerical thresholds,
+including vetoed triggers. It also proves that absent validation measurements are
+unmeasured, rather than measured failures, and that the three outcome counts form
+an exhaustive partition. An exact certificate checks the original three frozen
+December 13 search pages: 416 distinct exploratory TICs, 188 measured pairs,
+228 discovery-only targets, 33 numerical triggers, and 606 unique product receipts.
+This certificate is explicitly scoped to those original pages; later search pages
+are not covered unless a separate claims file is supplied and successfully checked.
+
+Run it alone with `bash formal/tess_check.sh`; the full `bash formal/check.sh`
+also runs it. [Tess.lean](OpenSpace/Tess.lean), the trusted
+[JSON adapter](tess_generate.py), independently frozen [claims](tess-claims.json),
+eight adapter boundary tests, an axiom audit, and six kernel-rejected negative
+controls are included. These proofs establish mathematical bookkeeping and gate
+logic for the encoded inputs. They do not establish a planetary discovery,
+statistical significance, FITS correctness, a verified Python implementation,
+source localization, catalog completeness, or the physical nature of any target.

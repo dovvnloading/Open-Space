@@ -1,0 +1,79 @@
+{
+  "schema": "open-space/claims/1",
+  "let": {
+    "rows": "table('screening.csv')",
+    "exploration": "rows[rows['role'] == 'exploration']",
+    "sources": "table('source-products.csv')"
+  },
+  "claims": [
+    {
+      "id": "exploration-denominator",
+      "printed": "416",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Unique exploration TICs in the frozen three-page sample.",
+      "compute": "nunique(exploration['tic_id'])"
+    },
+    {
+      "id": "complete-sector-pairs",
+      "printed": "188",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Exploration targets with validation acquired.",
+      "compute": "count(exploration['full_two_sector_measurement'] == 'True')"
+    },
+    {
+      "id": "discovery-only",
+      "printed": "228",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Exploration targets without a measured validation sector.",
+      "compute": "count(exploration['full_two_sector_measurement'] == 'False')"
+    },
+    {
+      "id": "unique-acquired-products",
+      "printed": "606",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Unique acquired light-curve filenames including the control once.",
+      "compute": "nunique(sources['filename'])"
+    },
+    {
+      "id": "acquired-bytes",
+      "printed": "1,207,071,360",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Bytes across unique acquired source products.",
+      "compute": "sum(sources['bytes'])"
+    },
+    {
+      "id": "valid-native-cadences",
+      "printed": "8,568,886",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Valid native samples across unique source products.",
+      "compute": "sum(sources['valid_cadences'])"
+    },
+    {
+      "id": "native-cadences-before-cuts",
+      "printed": "11,880,609",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Native samples before cuts across unique source products.",
+      "compute": "sum(sources['total_cadences'])"
+    },
+    {
+      "id": "no-veto-raw-passes",
+      "printed": "22",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Exploration targets with the original no-veto periodic-dip disposition.",
+      "compute": "count(exploration['raw_disposition'] == 'two_sector_periodic_dip')"
+    },
+    {
+      "id": "raw-veto-triggers",
+      "printed": "11",
+      "document": "EXOPLANET_SEARCH.md",
+      "statement": "Exploration threshold triggers carrying original numerical vetoes.",
+      "compute": "count(exploration['raw_disposition'] == 'periodic_dip_with_veto')"
+    },
+    {
+      "id": "reviewed-new-planets",
+      "expect": 0,
+      "statement": "Human review retained no new planet candidate; this does not prove physical absence.",
+      "compute": "count(exploration['retained_new_planet_candidate'] == 'True')"
+    }
+  ]
+}

@@ -9,6 +9,10 @@ on:
       - 'results/nicer-magnetar-microbursts/catalog-clock/windows.csv'
       - 'results/solar-orbiter-venus-jovian-occultations/contacts.csv'
       - 'results/oec-orbital-scale-audit/primary_checks.csv'
+      - 'tests/test_tess_formal.py'
+      - 'results/tess-*-20261213/selection.json'
+      - 'results/tess-*-20261213/plan.json'
+      - 'results/tess-*-20261213/evidence.json'
   pull_request:
     paths:
       - 'formal/**'
@@ -17,6 +21,10 @@ on:
       - 'results/nicer-magnetar-microbursts/catalog-clock/windows.csv'
       - 'results/solar-orbiter-venus-jovian-occultations/contacts.csv'
       - 'results/oec-orbital-scale-audit/primary_checks.csv'
+      - 'tests/test_tess_formal.py'
+      - 'results/tess-*-20261213/selection.json'
+      - 'results/tess-*-20261213/plan.json'
+      - 'results/tess-*-20261213/evidence.json'
 permissions:
   contents: read
 jobs:
@@ -40,6 +48,17 @@ jobs:
             /results/nicer-magnetar-microbursts/catalog-clock/windows.csv
             /results/solar-orbiter-venus-jovian-occultations/contacts.csv
             /results/oec-orbital-scale-audit/primary_checks.csv
+            /tests/test_tess_formal.py
+            /results/tess-*-20261213/selection.json
+            /results/tess-*-20261213/plan.json
+            /results/tess-*-20261213/evidence.json
+      - name: Fetch the frozen manuscript revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(python3 -c "import runpy; print(runpy.run_path('formal/manuscript_generate.py')['REV'])")
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$revision"
       - name: Install pinned Lean release
         shell: bash
         run: |

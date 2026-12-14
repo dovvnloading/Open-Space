@@ -12,19 +12,21 @@ python -m pip install -e '.[archive]'
 
 ## Advance to unexamined targets
 
-The first three pages published in this release cover ranks 0–151 of the search order. This command starts at the next rank, downloads the corresponding NASA products, records checksums, runs two independent searches per target, schedules pixel and catalog follow-up, exports results and advances to the next page. The page size below is a computation budget. Setting it to another positive number in a new survey preserves the ranked order. An operator can pass many pages in a single invocation.
+The original three pages cover ranks 0–151 of the sectors 1–2 search order. A [separate 32-target extension](../results/tess-r152-20261213/README.md) covers ranks 152–183, so the next unexamined rank is 184. Use a fresh campaign root for this continuation; do not change the frozen start rank of an existing queue. This command downloads the corresponding NASA products, records checksums, runs two independent searches per target, schedules pixel and catalog follow-up, exports results and advances to the next page. The page size below is a computation budget. Setting it to another positive number in a new survey preserves the ranked order. An operator can pass many pages in a single invocation.
+
+The independent sectors 108–109 sample now covers ranks 0–639. Its next rank is 640; the [latest report](../results/tess-s108-s109-r384-20261213/README.md) documents the discovery-first gate, measured coverage and replay. These pages do not update an older survey queue's cursor on disk.
 
 ```sh
-python -m open_space.survey --root runs/tess-s1-s2 --sectors 1 2 \
-  --start 152 --page-size 32 --pages 1 --workers 4
+python -m open_space.survey --root runs/tess-s1-s2-r184 --sectors 1 2 \
+  --start 184 --page-size 32 --pages 1 --workers 4
 ```
 
 Repeat the command to continue. The driver saves the original sector inventories under its root and keeps every target in its denominator. It stops at the requested page budget, inventory exhaustion, an incomplete page or a failed measurement. A job budget that ends partway through a page yields `in_progress`. The next invocation resumes it. If the result says `needs_retry`, inspect the failed task and its recorded error. Correct a transient archive, disk or model configuration problem, then explicitly retry that task. The page cursor advances after all required measurements and export have completed.
 
 ```sh
-python -m open_space.discovery --root runs/tess-s1-s2/pages/00000152 status
-python -m open_space.discovery --root runs/tess-s1-s2/pages/00000152 show TASK_ID
-python -m open_space.discovery --root runs/tess-s1-s2/pages/00000152 retry TASK_ID
+python -m open_space.discovery --root runs/tess-s1-s2-r184/pages/00000184 status
+python -m open_space.discovery --root runs/tess-s1-s2-r184/pages/00000184 show TASK_ID
+python -m open_space.discovery --root runs/tess-s1-s2-r184/pages/00000184 retry TASK_ID
 ```
 
 ## Attach a model server and compute workers
@@ -37,7 +39,7 @@ export OPEN_SPACE_ANALYST_MODEL=your-served-model
 export OPEN_SPACE_REVIEWER_MODEL=your-review-model
 export OPEN_SPACE_MAX_TOKENS=1600
 python -m open_space.survey --models --root runs/model-survey --sectors 1 2 \
-  --start 152 --page-size 32 --pages 8 --workers 4 --model-call-ceiling 300
+  --start 184 --page-size 32 --pages 8 --workers 4 --model-call-ceiling 300
 ```
 
 The analyst reads measurements and selects among available observation-specific actions. Workers perform those actions on the archived data. The critic receives the original evidence, the analyst's decision, the follow-up results and any missing checks. An offset in a difference image can request a second catalog search at the measured position. The system records exact prompts, responses as parsed decisions, model IDs, request and response digests, reported usage and explicit failures. A response selecting an unavailable action is rejected. The ceiling counts *reserved* calls, including interrupted or unsuccessful attempts. Once exhausted, subsequent planners execute available standard checks and an outstanding critic records the missing review. The ceiling on the survey driver spans its pages. A single standalone discovery queue has its own ceiling. Keep the ceilings of independent shards within the total you want to spend.

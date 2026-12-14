@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "assembled_at_utc": "2026-12-14T02:12:55.575291+00:00",
+  "overall_status": "Relevant TESS/archive tests and bundled pilot passed; complete upstream suite did not pass in this sparse checkout.",
+  "source": {
+    "repository": "https://github.com/dovvnloading/Open-Space",
+    "commit": "9738e0ee98e5619601d3c6c0c07b9c385a9acc2d",
+    "core_source_tests_data_protocols_diff": [],
+    "source_and_tests_edited": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "executable": "/workspace/scratch/e617a117ba7d/.venv-exoplanet/bin/python",
+    "corrected_temporary_directory": "/workspace/scratch/e617a117ba7d/verification-temp-20261213",
+    "bytecode_writes_disabled": true
+  },
+  "required_checks_basis": {
+    "contributing": "CONTRIBUTING.md requires unit tests and bundled pilot for code changes.",
+    "unit_command_source": "README.md and .github/workflows/research-ci.yml",
+    "source_commit": "9738e0ee98e5619601d3c6c0c07b9c385a9acc2d"
+  },
+  "full_unit_discovery": {
+    "command": [
+      "/workspace/scratch/e617a117ba7d/.venv-exoplanet/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "started_at_utc": "2026-12-14T02:10:21.403837+00:00",
+    "elapsed_seconds": 18.94584704199997,
+    "returncode": 1,
+    "timed_out": false,
+    "temporary_directory": "/workspace/scratch/e617a117ba7d/verification-temp-20261213",
+    "log": "runs/verification-20261213/unit-tests.log",
+    "status": "failed_in_sparse_checkout",
+    "reported_tests_run": 266,
+    "unittest_elapsed_seconds": 17.662,
+    "failures": 1,
+    "errors": 70,
+    "skipped": 10,
+    "observed_success_status_lines": 187,
+    "problem_events": 71,
+    "problem_categories": {
+      "FileNotFoundError": 58,
+      "ImportError": 2,
+      "subprocess.CalledProcessError": 1,
+      "ModuleNotFoundError": 8,
+      "open_space.verify.tree.TreeError": 1,
+      "AssertionError": 1
+    },
+    "skip_reasons": {
+      "needs the optional numpy+pandas validation environment": 3,
+      "needs the optional numpy+pandas analysis environment": 6,
+      "requires Windows D: replay destination": 1
+    },
+    "log_sha256": "a4671169c24446a5534ca49395c4825c91866f7e7ceab3456af6469ea0cd068d",
+    "count_note": "Unittest reports 266 tests run; the 187 ok lines plus failure/error/skip events also include two class-setup errors, so those event counts are not a disjoint 266-test denominator.",
+    "diagnosis": "The recorded problems arise from absent sparse-checkout research/example dependencies or the repository-wide verifier git-add refusal in sparse mode. No full-suite success is claimed. Tests were not changed or reclassified as passes.",
+    "all_problem_details": "runs/verification-20261213/unit-problems.json",
+    "specific_failure_examples": [
+      "Missing results/mission03-dr15-thermal-ins/analysis/ledger.py caused the single assertion failure.",
+      "Missing example/research modules caused import and file errors.",
+      "RepositoryVerifiesTest.setUpClass failed because git add -A refused sparse paths."
+    ]
+  },
+  "relevant_unit_reruns": [
+    {
+      "command": [
+        "/workspace/scratch/e617a117ba7d/.venv-exoplanet/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_tess.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.7234676709999803,
+      "log": "runs/verification-20261213/test_tess.log",
+      "status": "passed",
+      "tests_run": 8,
+      "log_sha256": "3fc5fd307622d72464ba7894ff1e019fc51f6a9a58afd7f21aa4c39ece268bb2"
+    },
+    {
+      "command": [
+        "/workspace/scratch/e617a117ba7d/.venv-exoplanet/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_archive.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.5685461420002866,
+      "log": "runs/verification-20261213/test_archive.log",
+      "status": "passed",
+      "tests_run": 4,
+      "log_sha256": "a7cdc7b2f19cc1677f56640173411336327d0e9cfb8eee1c4a4b52d9903c72e7"
+    }
+  ],
+  "bundled_offline_pilot": {
+    "command": [
+      "/workspace/scratch/e617a117ba7d/.venv-exoplanet/bin/python",
+      "-m",
+      "open_space",
+      "--db",
+      "runs/verification-20261213/pilot-ledger.sqlite",
+      "pilot"
+    ],
+    "started_at_utc": "2026-12-14T02:08:15.376505+00:00",
+    "elapsed_seconds": 0.2675619320000351,
+    "returncode": 0,
+    "timed_out": false,
+    "log": "runs/verification-20261213/pilot.log",
+    "ledger": "runs/verification-20261213/pilot-ledger.sqlite",
+    "status": "passed",
+    "state": "completed",
+    "job_id": "8978aba037e8899cf7ec85c6e08213346c0cf3eb6dcd3803d3608aca867cdcf2",
+    "software_sha256": "4b9a64d911697891babf6d8cd4c210518eada4299324977f86c0e5a22366aec0",
+    "observation_id": "sdss-6497-56329-0139",
+    "quality": {
+      "input_pixels": 4624,
+      "searched_centers": 3289,
+      "status": "searched",
+      "usable_pixels": 4277
+    },
+    "detected_features": 12,
+    "log_sha256": "bdb93b47e5ab8a3d21448ecd010eea7ec0750cd3e8a3cd67f1b2e64282a6709f",
+    "observational_scope": "Bundled SDSS spectrum. This pilot is separate from the TESS exoplanet search.",
+    "provider_calls_reserved": 0,
+    "model_config": null
+  },
+  "sparse_materialization": {
+    "python_test_files": 58,
+    "scope": "Only tracked Python tests and the listed small bundled core fixtures were materialized. Unrelated result bundles and examples remain sparse.",
+    "log": "runs/verification-20261213/materialization.log",
+    "fixture_paths": [
+      "data/sdss-6497-56329-0139.csv",
+      "data/sdss-6497-56329-0139.json",
+      "data/cohort-6497-56329.csv",
+      "results/tess-pilot.json",
+      "data/pixels-wasp18.json",
+      "data/ffi-fields.json",
+      "results/ffi-fields.json",
+      "data/holdout-targets.csv",
+      "protocols/holdout-v1.json",
+      "protocols/holdout-sample.json",
+      "results/first-visit-groups.csv"
+    ],
+    "fixture_total_bytes": 453570,
+    "fixture_digests_record": "runs/verification-20261213/materialized-fixtures.json",
+    "fixture_digests_record_sha256": "4760c24b392bd661bf82e10b8ae7eb180a740fc8d42a7e724e79f18aa62b6120"
+  },
+  "initial_environment_issue": {
+    "status": "interrupted_and_resolved",
+    "reason": "Unwritable system temp directories made tempfile fall back inside the Git checkout; a verifier test then inspected the whole repository. Stopped and reran with writable TMPDIR outside the checkout.",
+    "record": "runs/verification-20261213/unit-test-initial-run.json",
+    "log": "runs/verification-20261213/unit-tests-initial-interrupted.log"
+  },
+  "cleanup": {
+    "test_created_directory_removed": "tmpy8rswbg1",
+    "method": "Exact comparison with LedgerAndCommandLineTest.FILES before removal.",
+    "record": "runs/verification-20261213/cleanup.json"
+  },
+  "separate_campaign_accounting": {
+    "status": "passed_as_reported_by_root",
+    "not_part_of_unit_or_pilot_counts": true,
+    "generator": "results/exoplanet-search-20261213/summarize.py",
+    "generator_sha256": "59296f79699075a1c5f80ef724903ab4f6e282f8637dc1f767ec19394f43fdc5",
+    "summary": "results/exoplanet-search-20261213/search-summary.json",
+    "summary_sha256": "1d07917ef7cfab1dcba0c41fdbe175563e410d591bfd2268d8c5d4bee0ada35f",
+    "checked_by_root": [
+      "All 606 acquired FITS byte sizes and SHA-256 digests against pinned products.",
+      "All selection/plan/evidence relationships.",
+      "Unique exploration target IDs and deduplicated repeated control."
+    ],
+    "unique_exploration_targets": 416,
+    "unique_acquired_fits_including_control": 606,
+    "unique_valid_native_cadences_including_control": 8568886
+  },
+  "additional_deliverable_checks_reported_by_root": {
+    "strict_json_files": 32,
+    "python_scripts_ast_parsed": 8,
+    "relative_markdown_links": "All present local result targets resolved; verification.json and SHA256SUMS.txt were planned pending outputs at the time of that check.",
+    "independent_science_review": "Root reports independent review validated counts and classifications.",
+    "separate_from_upstream_test_outcome": true
+  },
+  "research_script_review": {
+    "scope": "Read-only accounting review of summarize.py and executed/visually reviewed plot.py.",
+    "accounting_bug_found": false,
+    "portability_finding": "Original hashlib.file_digest helper required Python 3.11; root replaced it with streaming hashlib.sha256 in summarize.py and package.py and reports successful rerun.",
+    "limits": "This review is not a proof of general correctness or scientific validation."
+  },
+  "limits": [
+    "The complete upstream unittest suite did not pass; no full repository verifier or all-project release gate is claimed.",
+    "No remote scientific campaigns or model calls were run for verification.",
+    "Passing software tests and reproducing the bundled SDSS pilot do not establish an exoplanet or calibrate TESS completeness."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "campaign": "exoplanet-search-20261213",
+  "campaign_date_america_new_york": "2026-12-13",
+  "data_retrieval_utc_date": "2026-12-14",
+  "source_repository": "https://github.com/dovvnloading/Open-Space",
+  "source_commit": "9738e0ee98e5619601d3c6c0c07b9c385a9acc2d",
+  "outcome": "No previously unreported planet candidate established in this bounded sample.",
+  "unique_exploration_targets": 416,
+  "unique_known_control_targets": 1,
+  "full_two_sector_exploration_targets": 188,
+  "discovery_only_exploration_targets": 228,
+  "unique_acquired_fits_including_control": 606,
+  "unique_acquired_bytes_including_control": 1207071360,
+  "unique_valid_native_cadences_including_control": 8568886,
+  "unique_native_cadences_before_quality_cuts_including_control": 11880609,
+  "exploration_dispositions": {
+    "below_two_sector_threshold": 155,
+    "two_sector_periodic_dip": 22,
+    "periodic_dip_with_veto": 11,
+    "below_discovery_threshold": 227,
+    "insufficient_discovery_coverage": 1
+  },
+  "threshold_triggers_in_exploration": 33,
+  "reviewed_trigger_dispositions": {
+    "broad_variability_not_clean_transit": 4,
+    "secondary_veto_with_shorter_period_variability": 1,
+    "six_cycle_alias_of_smooth_variability": 1,
+    "known_toi_candidate_recovery": 7,
+    "known_confirmed_planet_recovery": 4,
+    "known_eclipsing_binary_depth_veto": 1,
+    "previously_reported_ctoi_likely_recovery": 1,
+    "screen_veto_physical_type_unclassified": 6,
+    "known_toi_candidate_with_screen_veto": 1,
+    "screen_veto_with_severe_flux_dilution": 1,
+    "known_eb_match_with_depth_veto": 1,
+    "known_ellipsoidal_variable_target": 1,
+    "previously_reported_periodic_signal_physical_nature_unresolved": 1,
+    "known_ltt1445_stellar_modulation": 1,
+    "three_cycle_alias_of_smooth_variability": 2
+  },
+  "retained_new_planet_candidates": 0,
+  "acquisition_errors": 0,
+  "injection_trials": 18,
+  "injections_recovered": 18,
+  "distinct_injection_backgrounds": [
+    81736368,
+    167795079
+  ],
+  "known_control": {
+    "tic_id": 100100827,
+    "name": "WASP-18 b",
+    "period_days": 0.9415626531297059,
+    "discovery_depth_ppm": 9692.86304963193,
+    "validation_depth_ppm": 9429.261562910158,
+    "unique_source_count": 2,
+    "reused_across_batches": true
+  },
+  "next_unsearched_ranks": {
+    "sectors_1_2": 184,
+    "sectors_108_109": 384
+  },
+  "selection_seed": "open-space-tess-v1",
+  "batches": [
+    {
+      "batch": "tess-r152-20261213",
+      "discovery_sector": 1,
+      "validation_sector": 2,
+      "first_rank": 152,
+      "last_rank": 183,
+      "exploration_targets": 32,
+      "full_two_sector_exploration_targets": 32,
+      "discovery_only_exploration_targets": 0,
+      "exploration_dispositions": {
+        "below_two_sector_threshold": 29,
+        "two_sector_periodic_dip": 2,
+        "periodic_dip_with_veto": 1
+      },
+      "acquired_products_including_reused_control": 66,
+      "acquired_bytes_including_reused_control": 133395840,
+      "valid_native_cadences_including_reused_control": 1185561,
+      "injection_trials": 9,
+      "injections_recovered": 9,
+      "acquisition_errors": 0
+    },
+    {
+      "batch": "tess-s108-s109-20261213",
+      "discovery_sector": 108,
+      "validation_sector": 109,
+      "first_rank": 0,
+      "last_rank": 127,
+      "exploration_targets": 128,
+      "full_two_sector_exploration_targets": 128,
+      "discovery_only_exploration_targets": 0,
+      "exploration_dispositions": {
+        "below_two_sector_threshold": 117,
+        "two_sector_periodic_dip": 10,
+        "periodic_dip_with_veto": 1
+      },
+      "acquired_products_including_reused_control": 258,
+      "acquired_bytes_including_reused_control": 510514560,
+      "valid_native_cadences_including_reused_control": 3623210,
+      "injection_trials": 9,
+      "injections_recovered": 9,
+      "acquisition_errors": 0
+    },
+    {
+      "batch": "tess-s108-s109-r128-20261213",
+      "discovery_sector": 108,
+      "validation_sector": 109,
+      "first_rank": 128,
+      "last_rank": 383,
+      "exploration_targets": 256,
+      "full_two_sector_exploration_targets": 28,
+      "discovery_only_exploration_targets": 228,
+      "exploration_dispositions": {
+        "below_discovery_threshold": 227,
+        "periodic_dip_with_veto": 9,
+        "two_sector_periodic_dip": 10,
+        "below_two_sector_threshold": 9,
+        "insufficient_discovery_coverage": 1
+      },
+      "acquired_products_including_reused_control": 286,
+      "acquired_bytes_including_reused_control": 571167360,
+      "valid_native_cadences_including_reused_control": 3822423,
+      "injection_trials": 0,
+      "injections_recovered": 0,
+      "acquisition_errors": 0
+    }
+  ],
+  "input_receipts": [
+    {
+      "path": "../tess-r152-20261213/selection.json",
+      "sha256": "62b7a0b623562512932858c1b7aeb6e3221b81f607c8d7550a42b98ce3f28cef"
+    },
+    {
+      "path": "../tess-r152-20261213/plan.json",
+      "sha256": "29db99befdf60473c7db2d9a3c439f08130ca38e64519f4f9e732a5d4bcb427f"
+    },
+    {
+      "path": "../tess-r152-20261213/evidence.json",
+      "sha256": "18450849e9a1024b8535a011f1c7b848bc9f674828baf6ff8cae7f1d2760152e"
+    },
+    {
+      "path": "../tess-r152-20261213/screening.csv",
+      "sha256": "46b903b8b6928a58db40df4e60b062466bf4dd679c95665bde2760c1d8bc9957"
+    },
+    {
+      "path": "../tess-r152-20261213/planet-catalog.json",
+      "sha256": "808d0ca6fb72dc1fd95f27832187cab341dbc910ca3d8f0b0fa23ff3d01fedc3"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/selection.json",
+      "sha256": "a8421c3c068706da1df7de8da7acbe66ee1b304387ee2402830c210e3aa5a18f"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/plan.json",
+      "sha256": "54b55bc582ddaf2840574f462ffcbdb249007e85c3d0ee84319d1e41bea65dda"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/evidence.json",
+      "sha256": "9a47e81ea1c0a8fa3b04352769f9fc50ad44737398713eeaded6c4ee71e3fc12"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/screening.csv",
+      "sha256": "7fc986f3f1ee18901b6ded031065d2718a0f0b5a65bb34dca626b3d7892d880e"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/planet-catalog.json",
+      "sha256": "618eaaa8a492efda6d5f562c230165f993e180de763c7fbec155bd6a2eab2e6b"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/selection.json",
+      "sha256": "75cf3f39fa2a164dbf92f967b3f1e42144149848c59b993fadb387f05ca4c2e9"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/plan.json",
+      "sha256": "8f29ada3d0ae1de0107e3b83e2e7fbe34cb15d4977a65259db3e22100e081fef"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/evidence.json",
+      "sha256": "a81c081a176c9e938b743373ddd9ad6e5fa5ea8073b9babf33d52b072de4ba83"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/screening.csv",
+      "sha256": "759602fb6711701a3893821e6155997800385a0bb9787fd85ca531a10d546364"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/planet-catalog.json",
+      "sha256": "dd405ffe0d67911e0b8a98d30510aeb019dde3199ba41e073d66e0311f70d5e8"
+    }
+  ],
+  "generator_sha256": "59296f79699075a1c5f80ef724903ab4f6e282f8637dc1f767ec19394f43fdc5",
+  "interpretation_limits": [
+    "TIC apertures can contain multiple stars; source localization was not established.",
+    "The 228 discovery-only cases have no measured validation result.",
+    "One discovery-only target had insufficient discovery coverage.",
+    "Raw no-veto passes and catalog misses are not new planet identifications.",
+    "The repeated control uses identical source bytes; injections use only two backgrounds.",
+    "Follow-up reuses the observed data; predictive scores and depth/error are not discovery probabilities.",
+    "This screen does not establish absence of other planets, occurrence rates, or survey completeness."
+  ]
+}

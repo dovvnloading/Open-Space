@@ -1,0 +1,127 @@
+{
+  "experiment": "post_screen_shape_check_v1",
+  "inputs": [
+    {
+      "plan_sha256": "29db99befdf60473c7db2d9a3c439f08130ca38e64519f4f9e732a5d4bcb427f",
+      "evidence_sha256": "18450849e9a1024b8535a011f1c7b848bc9f674828baf6ff8cae7f1d2760152e"
+    }
+  ],
+  "cases": [
+    {
+      "tic_id": 100100827,
+      "role": "known_control",
+      "disposition": "two_sector_periodic_dip",
+      "period_days": 0.9415626531297059,
+      "baseline_test_loss": 331669.74183846,
+      "test_samples": 2593,
+      "models": [
+        {
+          "shape": "box",
+          "fitted_coefficients": 2,
+          "dominant_harmonic": null,
+          "improvement_over_flat": 295270.66498943727
+        },
+        {
+          "shape": "fourier_1",
+          "fitted_coefficients": 3,
+          "dominant_harmonic": 1,
+          "improvement_over_flat": 62668.410894084955
+        },
+        {
+          "shape": "fourier_4",
+          "fitted_coefficients": 9,
+          "dominant_harmonic": 2,
+          "improvement_over_flat": 219005.17599566266
+        }
+      ],
+      "best_test_shape": "box"
+    },
+    {
+      "tic_id": 25118964,
+      "role": "exploration",
+      "disposition": "two_sector_periodic_dip",
+      "period_days": 1.018540045083519,
+      "baseline_test_loss": 287902.61957123724,
+      "test_samples": 3716,
+      "models": [
+        {
+          "shape": "box",
+          "fitted_coefficients": 2,
+          "dominant_harmonic": null,
+          "improvement_over_flat": 107832.20926716382
+        },
+        {
+          "shape": "fourier_1",
+          "fitted_coefficients": 3,
+          "dominant_harmonic": 1,
+          "improvement_over_flat": 250286.9320586801
+        },
+        {
+          "shape": "fourier_4",
+          "fitted_coefficients": 9,
+          "dominant_harmonic": 1,
+          "improvement_over_flat": 263757.4783246352
+        }
+      ],
+      "best_test_shape": "fourier_4"
+    },
+    {
+      "tic_id": 349902873,
+      "role": "exploration",
+      "disposition": "periodic_dip_with_veto",
+      "period_days": 0.9862557934682866,
+      "baseline_test_loss": 18170.831385231406,
+      "test_samples": 3569,
+      "models": [
+        {
+          "shape": "box",
+          "fitted_coefficients": 2,
+          "dominant_harmonic": null,
+          "improvement_over_flat": 124.31473614013885
+        },
+        {
+          "shape": "fourier_1",
+          "fitted_coefficients": 3,
+          "dominant_harmonic": 1,
+          "improvement_over_flat": -185.19187513487486
+        },
+        {
+          "shape": "fourier_4",
+          "fitted_coefficients": 9,
+          "dominant_harmonic": 2,
+          "improvement_over_flat": 1594.3506933644567
+        }
+      ],
+      "best_test_shape": "fourier_4"
+    },
+    {
+      "tic_id": 149215262,
+      "role": "exploration",
+      "disposition": "two_sector_periodic_dip",
+      "period_days": 0.9986451621226519,
+      "baseline_test_loss": 5401.3553763609325,
+      "test_samples": 3717,
+      "models": [
+        {
+          "shape": "box",
+          "fitted_coefficients": 2,
+          "dominant_harmonic": null,
+          "improvement_over_flat": 153.6503627836828
+        },
+        {
+          "shape": "fourier_1",
+          "fitted_coefficients": 3,
+          "dominant_harmonic": 1,
+          "improvement_over_flat": 2.9858259941647702
+        },
+        {
+          "shape": "fourier_4",
+          "fitted_coefficients": 9,
+          "dominant_harmonic": 3,
+          "improvement_over_flat": 336.6309030632601
+        }
+      ],
+      "best_test_shape": "fourier_4"
+    }
+  ]
+}

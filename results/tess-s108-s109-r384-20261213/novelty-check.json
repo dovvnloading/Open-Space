@@ -1,0 +1,274 @@
+{
+  "schema": "open-space/tess-novelty-check/1",
+  "generated_at_utc": "2026-12-14T02:40:08.476350+00:00",
+  "scope": "Eight NASA exact-TIC-unmatched, no-veto threshold triggers in ranks 384\u2013639; direct ExoFOP checks for all eight and targeted EB/SIMBAD identity checks for the first four. Other catalog results are in planet-catalog.json and eb-catalog.json.",
+  "method": "Read primary ExoFOP target HTML and parse rowData2 (TOI) and rowData3 (CTOI) with JSONDecoder. Resolve listed 2MASS/HIP aliases through SIMBAD. Response digests identify live source receipts; raw HTML remains in the uncommitted HTTP cache.",
+  "limitations": [
+    "A missing catalog row is not evidence of a new object.",
+    "Exact-ID tables do not exhaust literature, aliases, unpublished reports, or objects blended into the target aperture.",
+    "SIMBAD V* is a catalog classification, not proof of the physical mechanism or ownership of a TESS signal.",
+    "No exhaustive discovery-priority claim is made."
+  ],
+  "targets": [
+    {
+      "tic_id": 231406987,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=231406987",
+        "accessed_at_utc": "2026-12-14T02:30:02.597283+00:00",
+        "http_status": 200,
+        "response_sha256": "f7ff3cdd37814d7189fa46adda3b00dd4800879a129951870af57c3510d7ff96",
+        "response_bytes": 86675
+      },
+      "aliases": [
+        "TIC 231406987",
+        "2MASS J07403691-1926330",
+        "APASS 8023660",
+        "Gaia DR2 5716385283806594560",
+        "Gaia DR3 5716385283806594560",
+        "UCAC4 353-034983",
+        "WISE J074036.91-192632.9"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "eb": {
+        "url": "https://tessebs.villanova.edu/231406987",
+        "accessed_at_utc": "2026-12-14T02:30:02.599268+00:00",
+        "http_status": 200,
+        "response_sha256": "5e35ab63c5fd9770b0f9182e089f7ff433f9b559f474250c96c1f75cd2aaaca8",
+        "response_bytes": 3516,
+        "reported_state": "no_associated_eb_entries"
+      },
+      "simbad": {
+        "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=2MASS+J07403691-1926330&output.format=ASCII",
+        "accessed_at_utc": "2026-12-14T02:32:03.927437+00:00",
+        "http_status": 200,
+        "response_sha256": "6fde0ba4333d02cce44cb6a19e1330ab9649a9e0d46a160c70c86ef6da45f54a",
+        "response_bytes": 105,
+        "query_alias": "2MASS J07403691-1926330",
+        "identifier_resolved": false
+      },
+      "review_note": "No TOI/CTOI in this exact-TIC ExoFOP response and no associated entry in the direct TESS EB page. Exact 2MASS SIMBAD lookup did not resolve. This is not an exhaustive prior-literature or variable-catalog exclusion. Repeated secondary eclipse and unresolved blend/stellar-companion alternatives prevent retention as a new planet candidate."
+    },
+    {
+      "tic_id": 279371116,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=279371116",
+        "accessed_at_utc": "2026-12-14T02:30:02.600288+00:00",
+        "http_status": 200,
+        "response_sha256": "2ed2920bcf2a86600aef569d27b5c5aa171c9355e5b8607e64a11b38a62aa4cf",
+        "response_bytes": 86777
+      },
+      "aliases": [
+        "TIC 279371116",
+        "2MASS J03501239-1638119",
+        "APASS 7531978",
+        "Gaia DR2 5108088275391026560",
+        "Gaia DR3 5108088275391026560",
+        "HIP 17942",
+        "TYC 5881-00897-1",
+        "UCAC4 367-004217",
+        "WISE J035012.39-163811.8"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "eb": {
+        "url": "https://tessebs.villanova.edu/279371116",
+        "accessed_at_utc": "2026-12-14T02:30:02.601113+00:00",
+        "http_status": 200,
+        "response_sha256": "89d5d9db900e668e9428a07bc8633f4cffbb034fce1483da3980e49b33e528f2",
+        "response_bytes": 972,
+        "reported_state": "tic_not_in_catalog"
+      },
+      "simbad": {
+        "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=HIP+17942&output.format=ASCII",
+        "accessed_at_utc": "2026-12-14T02:32:03.928855+00:00",
+        "http_status": 200,
+        "response_sha256": "6e89fb0b7b735af9fb3d2b58a30dcae58d4cedf839ea2cef6a1bd7bd732a3a9a",
+        "response_bytes": 2448,
+        "query_alias": "HIP 17942",
+        "identifier_resolved": true,
+        "main_id": "HD 24147",
+        "object_type": "*",
+        "bibcodes": []
+      },
+      "review_note": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 47516617,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=47516617",
+        "accessed_at_utc": "2026-12-14T02:30:02.601738+00:00",
+        "http_status": 200,
+        "response_sha256": "ba199aef43f15b926a38ee6cfe6fa25c2e037671f2e681555f63aa709fc44aab",
+        "response_bytes": 86633
+      },
+      "aliases": [
+        "TIC 47516617",
+        "2MASS J06330973-2501578",
+        "APASS 13247809",
+        "Gaia DR2 2923382379223441920",
+        "Gaia DR3 2923382379223441920",
+        "UCAC4 325-012975",
+        "WISE J063309.71-250158.9"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "eb": {
+        "url": "https://tessebs.villanova.edu/47516617",
+        "accessed_at_utc": "2026-12-14T02:30:02.602813+00:00",
+        "http_status": 200,
+        "response_sha256": "bbbdf43539520cd75ea939572e1bcc7e944201f6185f9751b11c0c948a3f141b",
+        "response_bytes": 970,
+        "reported_state": "tic_not_in_catalog"
+      },
+      "simbad": {
+        "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=2MASS+J06330973-2501578&output.format=ASCII",
+        "accessed_at_utc": "2026-12-14T02:32:03.930061+00:00",
+        "http_status": 200,
+        "response_sha256": "e1538e48f8341485dc6622d69d4c14d62975366ba1039e3112d86c7f46cad222",
+        "response_bytes": 105,
+        "query_alias": "2MASS J06330973-2501578",
+        "identifier_resolved": false
+      },
+      "review_note": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 100510452,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=100510452",
+        "accessed_at_utc": "2026-12-14T02:30:02.605303+00:00",
+        "http_status": 200,
+        "response_sha256": "0365ba3e04440a24292d9baeedc8b1e87de3ba5a5936b2e3ce47745c3063d037",
+        "response_bytes": 86555
+      },
+      "aliases": [
+        "TIC 100510452",
+        "2MASS J05433810-3335426",
+        "APASS 15143418",
+        "Gaia DR2 2900935402664303616",
+        "Gaia DR3 2900935402664303616",
+        "UCAC4 283-007856",
+        "WISE J054338.13-333542.5"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "eb": {
+        "url": "https://tessebs.villanova.edu/100510452",
+        "accessed_at_utc": "2026-12-14T02:30:02.607072+00:00",
+        "http_status": 200,
+        "response_sha256": "aa182f9329f47d69eb26d05a506e2b99954d6310b080a7b2b79167558cba1c97",
+        "response_bytes": 972,
+        "reported_state": "tic_not_in_catalog"
+      },
+      "simbad": {
+        "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=2MASS+J05433810-3335426&output.format=ASCII",
+        "accessed_at_utc": "2026-12-14T02:32:03.931001+00:00",
+        "http_status": 200,
+        "response_sha256": "61c4b53e1fd6514a42edf9588ae1f81efb703dd43cf389a86971135b42153a19",
+        "response_bytes": 1603,
+        "query_alias": "2MASS J05433810-3335426",
+        "identifier_resolved": true,
+        "main_id": "ATO J085.9089-33.5951",
+        "object_type": "V*",
+        "bibcodes": [
+          "2023AJ....165..267H",
+          "2022ApJ...941..143K",
+          "2018AJ....156..241H",
+          "2018ApJ...862..138G"
+        ]
+      },
+      "review_note": "Exact Gaia DR3 and 2MASS identity resolves to ATO J085.9089-33.5951, a SIMBAD V* (variable star). This checks a prior variable identity, not agreement of the measured 1.4147-day period with a prior publication."
+    },
+    {
+      "tic_id": 52684359,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=52684359",
+        "accessed_at_utc": "2026-12-14T02:39:04.190575+00:00",
+        "http_status": 200,
+        "response_sha256": "e05c6d1480e3d0601f8fa21f95ce2eef80544ad2680f308259f11c61cdb16d1d",
+        "response_bytes": 86607
+      },
+      "aliases": [
+        "TIC 52684359",
+        "2MASS J06450255-3035110",
+        "APASS 15255434",
+        "Gaia DR2 5584430041494310656",
+        "Gaia DR3 5584430041494310656",
+        "HIP 32339",
+        "TYC 7088-00420-1",
+        "UCAC4 298-013470",
+        "WISE J064502.53-303511.4"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "review_note": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 140391596,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=140391596",
+        "accessed_at_utc": "2026-12-14T02:39:04.245133+00:00",
+        "http_status": 200,
+        "response_sha256": "8ea8a5ffa134c5b51a433a7036d41a4e846804fa941eec55745167d59d6bd7f2",
+        "response_bytes": 86717
+      },
+      "aliases": [
+        "TIC 140391596",
+        "2MASS J07433571-2116538",
+        "Gaia DR2 5715119501100449920",
+        "Gaia DR3 5715119501100449920",
+        "HIP 37652",
+        "TYC 5992-00599-1",
+        "UCAC4 344-035590",
+        "WISE J074335.70-211653.7"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "review_note": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 37662248,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=37662248",
+        "accessed_at_utc": "2026-12-14T02:39:04.111595+00:00",
+        "http_status": 200,
+        "response_sha256": "8fe931d26f763158769d6122c0ef4703fcc26c4ebc5e906bd48a6fda8d437a7f",
+        "response_bytes": 86564
+      },
+      "aliases": [
+        "TIC 37662248",
+        "2MASS J06140156-2815404",
+        "APASS 12636126",
+        "Gaia DR2 2897776196520503040",
+        "Gaia DR3 2897776196520503040",
+        "UCAC4 309-010279",
+        "WISE J061401.57-281539.7"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "review_note": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 24587624,
+      "exofop": {
+        "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=24587624",
+        "accessed_at_utc": "2026-12-14T02:39:04.012953+00:00",
+        "http_status": 200,
+        "response_sha256": "4926dd722e4b4f8d2c2387e7cd39c284f4ef2978c4788f8939b6f5daf6a87be0",
+        "response_bytes": 86719
+      },
+      "aliases": [
+        "TIC 24587624",
+        "2MASS J05344858-3239362",
+        "APASS 15133893",
+        "Gaia DR2 2901692175901636480",
+        "Gaia DR3 2901692175901636480",
+        "UCAC4 287-007260",
+        "WISE J053448.62-323936.6"
+      ],
+      "toi_rows": 0,
+      "ctoi_rows": 0,
+      "review_note": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    }
+  ]
+}

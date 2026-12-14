@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "assembled_at_utc": "2026-12-14T01:52:48.116515+00:00",
+  "question": "Has the periodic dip at TIC 415090780 already been reported, and is there affirmative catalog evidence of an eclipsing binary?",
+  "tic_id": 415090780,
+  "coordinates": {
+    "ra_deg": 114.583078384868,
+    "dec_deg": -22.6324435132161,
+    "source": "SPOC headers in evidence.json"
+  },
+  "conclusion": {
+    "novelty": "Previously reported planetary candidate TIC 415090780.01 in Salinas et al. (2025) and ExoFOP community TOIs. A new or uncatalogued planet-candidate claim is not supported.",
+    "physical_status": "ExoFOP disposition PC (planetary candidate), not a confirmed planet; no affirmative eclipsing-binary identification found in the limited checks below.",
+    "signal_association": "Current two-sector period and depth are close to the published candidate values, consistent with recovery. The periods differ by about 0.3%; a precise long-baseline ephemeris association was not established here.",
+    "catalog_coverage_lesson": "An exact-TIC miss in NASA confirmed-planet and TOI tables cannot establish novelty: community TOIs and the primary literature contain this target.",
+    "not_ruled_out": [
+      "background or blended eclipsing binary",
+      "eclipsing companion on the target",
+      "other astrophysical false positives"
+    ],
+    "limitations": [
+      "No new follow-up observations or pixel-localization analysis performed in this catalog check.",
+      "TESS EB catalog absence does not rule out an eclipsing binary.",
+      "VSX cone request failed; it is unresolved, not a negative match.",
+      "Search-engine no-results or unrelated hits are not evidence of absence.",
+      "This is not an exhaustive literature or variable-star catalog census."
+    ]
+  },
+  "local_measurement": {
+    "path": "runs/tess-s108-s109-20261213/evidence.json",
+    "sha256": "9a47e81ea1c0a8fa3b04352769f9fc50ad44737398713eeaded6c4ee71e3fc12",
+    "algorithm": "spoc-two-sector-bls-v1",
+    "sectors": [
+      108,
+      109
+    ],
+    "period_days": 1.752334301011084,
+    "epoch_btjd": 4295.479860190689,
+    "duration_hours": 2.0,
+    "depth_ppm": [
+      5309.779601308382,
+      4992.100353951946
+    ],
+    "depth_err_ppm": [
+      270.3201164154213,
+      161.33013887684857
+    ],
+    "depth_snr": [
+      19.642561832684486,
+      30.94338347878488
+    ],
+    "period_difference_days_vs_published": 0.005334301011083786,
+    "period_fractional_difference_vs_published": 0.0030534064173346476
+  },
+  "primary_literature": {
+    "title": "Exoplanet Transit Candidate Identification in TESS Full-Frame Images via a Transformer-Based Algorithm",
+    "authors": "Salinas et al.",
+    "year": 2025,
+    "doi": "10.1093/mnras/staf347",
+    "urls": {
+      "doi": "https://doi.org/10.1093/mnras/staf347",
+      "publisher": "https://academic.oup.com/mnras/article/538/3/2031/8043272",
+      "arxiv_abstract": "https://arxiv.org/abs/2502.07542",
+      "arxiv_pdf": "https://arxiv.org/pdf/2502.07542",
+      "publisher_table": "https://academic.oup.com/view-large/509507999"
+    },
+    "verification": "The arXiv PDF was opened and the exact TIC ID was found in Table 3 on PDF page 13 (zero-based page 12). The HTML rendering omits the table contents and is not suitable for an absence search.",
+    "table_number": 3,
+    "table_description": "Single-planet multi-transit light curve candidates",
+    "pdf_page_one_based": 13,
+    "exact_row": "415090780 1492.861 1.61 5127 1.747 1.80",
+    "row_fields": {
+      "tic_id": 415090780,
+      "transit_epoch_as_printed": 1492.861,
+      "radius_jupiter": 1.61,
+      "depth_ppm": 5127,
+      "orbital_period_days": 1.747,
+      "duration_hours": 1.8
+    },
+    "web_tool_receipts": [
+      "turn479986345view0",
+      "turn428147936view0",
+      "turn428147936view1"
+    ]
+  },
+  "exofop": {
+    "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=415090780",
+    "method": "Public HTTP GET; JSON objects embedded in var rowData2 and var rowData3; no login or writes.",
+    "http_status": 200,
+    "response_bytes": 87992,
+    "response_sha256": "b2dfb763bfa1ffc6a35e34fb45f1367c9bd483dd82c0296aa2e92908f8b9c5f7",
+    "toi_rows": 0,
+    "community_candidate_rows": 1,
+    "confirmed_planets_page_value": "N/A",
+    "community_candidate": {
+      "name": "TIC 415090780.01",
+      "discovery": "TESS",
+      "disposition": "PC",
+      "disposition_label": "planetary candidate",
+      "created": "2025-03-21",
+      "updated": "2025-03-21",
+      "contributor": "salinas",
+      "notes": "Detected in H. Salinas et al. (2025) DOI: 10.1093/mnras/staf347",
+      "tag": 448662
+    },
+    "planet_parameters": {
+      "epoch_bjd": 2458492.861,
+      "period_days": 1.747,
+      "depth_ppm": 5127,
+      "duration_hours": 1.81,
+      "radius_earth": 18.05,
+      "updated": "2025-03-21 10:34:47"
+    },
+    "tic_contamination_ratio": 0.334469,
+    "aliases": [
+      "TIC 415090780",
+      "2MASS J07381993-2237568",
+      "APASS 10616728",
+      "Gaia DR2 5618944566184290816",
+      "Gaia DR3 5618944566184290816",
+      "TYC 6539-02538-1",
+      "UCAC4 337-031276",
+      "WISE J073819.92-223756.9"
+    ],
+    "contamination_interpretation": "The TIC contamination estimate flags nearby flux as relevant; it does not identify the origin or nature of the periodic dip."
+  },
+  "eclipsing_binary_catalog": {
+    "url": "https://tessebs.villanova.edu/415090780",
+    "method": "Public exact-TIC HTTP GET, linked from ExoFOP.",
+    "http_status": 200,
+    "response_bytes": 972,
+    "response_sha256": "3d03365b15cc37bd26189a867bce307eb8f7fdd2de8f4168cb6be132e4f90a23",
+    "observed_message": "This TESS ID is not in the catalog.",
+    "interpretation": "No entry returned by this exact-TIC lookup; this does not rule out an EB or blend."
+  },
+  "vsx": {
+    "url": "https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=B%2Fvsx%2Fvsx&-c=114.583078384868+-22.6324435132161&-c.rs=120&-out.all=&-out.max=100",
+    "catalog": "B/vsx/vsx via CDS VizieR",
+    "cone_radius_arcsec": 120,
+    "http_status": 404,
+    "result": "Request failed; no usable catalog response. No inference about target variability or nearby variables."
+  },
+  "web_search_queries": [
+    {
+      "engine": "system1",
+      "query": "\"415090780\"",
+      "outcome": "Primary Salinas et al. paper found; exact row subsequently verified in PDF."
+    },
+    {
+      "engine": "system2",
+      "query": "\"J07381993-2237568\"",
+      "outcome": "No additional reliable identification established."
+    },
+    {
+      "engine": "system2",
+      "query": "\"5618944566184290816\"",
+      "outcome": "No additional reliable identification established; unrelated numeric matches ignored."
+    },
+    {
+      "engine": "system2",
+      "query": "\"TYC 6539-02538-1\"",
+      "outcome": "No additional reliable identification established."
+    },
+    {
+      "engine": "system2",
+      "query": "\"415090780\" VSX eclipsing",
+      "outcome": "No additional primary EB identification established."
+    },
+    {
+      "engine": "system1",
+      "query": "\"415090780\" \"CTOI\"",
+      "outcome": "Prior paper found; community candidate independently confirmed from ExoFOP page."
+    },
+    {
+      "engine": "system1",
+      "query": "\"J07381993-2237568\"",
+      "outcome": "No additional reliable identification established."
+    },
+    {
+      "engine": "system1",
+      "query": "\"5618944566184290816\"",
+      "outcome": "No additional reliable identification established; unrelated numeric matches ignored."
+    }
+  ]
+}

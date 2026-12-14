@@ -1,0 +1,572 @@
+{
+  "review": "bounded_post_screen_review_of_21_exploration_triggers",
+  "reviewed_at_utc": "2026-12-14T02:38:07.792730+00:00",
+  "review_date_user_timezone": "2026-12-13",
+  "user_timezone": "America/New_York",
+  "authorship": "Assistant-authored interpretation of the deposited measurements; not independent telescope evidence.",
+  "inputs": {
+    "evidence.json": "3616015a3da4cf37b246ca9a6e583fca6942d4415a886f735b8a08ee3d768f84",
+    "planet-catalog.json": "871d08eb03e44f3d30067a8f740750504e25ae31c6c8d0774e9a6a69b921fec6",
+    "morphology.json": "0a1e0de908f608d9ece1e9642432d2e679d383bc2ed4b7b66c9fc1e087133ed1",
+    "eb-catalog.json": "314a8367d1caa9f947c80e69fa78bf78bf84ff298e9ae7fb5bb90ad83e387ae0",
+    "followup.json": "850b9425a64e7acf1cadfc8392f90a21498acecf1cec85ddd316b3c93761819c",
+    "triage.json": "414ad8334ad70609732e6972d3558ecd3bb1334c3a883b0fa5f0f513abc9652e",
+    "localization.json": "c9329f6b94e1839c374bb1cacd9c4c42fe9da8037bd74e2da766ad5e1bbc6bce",
+    "novelty-check.json": "1914b5de05d75a588e7df4a8496a13668d916f5b002bb0e736390e5e6a3d2528"
+  },
+  "scope": "Original detector and raw flags remain unchanged. All 21 exploration threshold crossings receive quantitative SAP/PDCSAP follow-up. The eight unvetoed triggers absent from both NASA period matches and exact TESS-EB matches receive full-phase and half/double-period diagnostics. TIC 231406987 receives bounded native target-pixel follow-up.",
+  "literature_status": "All eight NASA/EB-unmatched unvetoed triggers have exact-TIC ExoFOP receipts. Four have additional direct EB/SIMBAD checks. These are bounded identity/novelty checks, not exhaustive literature exclusion.",
+  "cases": [
+    {
+      "tic_id": 95328477,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_secondary",
+        "validation_secondary"
+      ],
+      "reviewed_disposition": "screen_secondary_veto_physical_type_unclassified",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Secondary-event flags occur in both sectors. Several coherent variability alternatives remain; physical type and source position were not adjudicated.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 1.5057416464313558,
+      "discovery_only_sinusoid_period_days": 2.5906800245309385,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 777811636,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_deep",
+        "validation_deep"
+      ],
+      "reviewed_disposition": "screen_depth_veto_with_severe_dilution",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Deep corrected-flux flags in both sectors; CROWDSAP is only 0.00650/0.00896. SAP deficits of about 0.35%/0.94% differ drastically from 53.7%/98.4% PDCSAP values. Corrected normalized depth is not a trustworthy physical occulted fraction.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 1.3474661898247902,
+      "discovery_only_sinusoid_period_days": 1.347783659006403,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 777963242,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_deep",
+        "validation_deep"
+      ],
+      "reviewed_disposition": "screen_depth_veto_with_severe_dilution",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Deep corrected-flux flags in both sectors; CROWDSAP 0.0319/0.0647 and SAP deficits near 1.12%/1.04% make dilution/correction sensitivity material. Source and physical type remain unresolved.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 4.594311803905765,
+      "discovery_only_sinusoid_period_days": 1.5300213346993938,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 319312479,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "known_toi_candidate_recovery",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "TOI-952.01, NASA PC; a period-matched recovery, not confirmation or a new candidate.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 1.7898781237311743,
+      "discovery_only_sinusoid_period_days": 0.8869779949333981,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 231406987,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "eclipse_with_secondary_stellar_binary_favored_unconfirmed",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": true,
+      "reason": "Narrow primary and same-half-phase secondary repeat in both reductions and sectors. Original flags remain empty because the secondary/primary ratio is below the frozen veto cutoff. Lost-light images in both sectors peak near the nominal TIC position, but no PRF/WCS systematic model or close-blend exclusion was obtained. Using the catalog radius and corrected depth as a target-centered opaque-transit model gives 0.53\u20130.57 solar radii for the occultor. Eclipsing stellar/binary explanations are favored; companion type, mass and exact source identity remain unconfirmed. This is retained for targeted astrophysical follow-up, not as a clean new-planet candidate.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-1.png",
+        "PIXEL_PROTOCOL.md",
+        "tpf-acquisition.json",
+        "localization.json",
+        "tic-231406987-localization.png",
+        "novelty-check.json"
+      ],
+      "period_days": 1.8425139004518698,
+      "discovery_only_sinusoid_period_days": 0.922845245277841,
+      "catalog_eb_matches": [],
+      "novelty_check_scope": "No TOI/CTOI in this exact-TIC ExoFOP response and no associated entry in the direct TESS EB page. Exact 2MASS SIMBAD lookup did not resolve. This is not an exhaustive prior-literature or variable-catalog exclusion. Repeated secondary eclipse and unresolved blend/stellar-companion alternatives prevent retention as a new planet candidate."
+    },
+    {
+      "tic_id": 100510452,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "continuous_periodic_modulation_not_isolated_transit",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "A broad trough and broad maximum span the full 1.41-day cycle. SAP reproduces the wave; the selected 1.41164-day sinusoid predicts Sector 109 much better than the narrow box. The matched 2MASS/Gaia identity is SIMBAD variable ATO J085.9089-33.5951 (V*). A previously published matching period has not been verified.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-1.png",
+        "novelty-check.json"
+      ],
+      "period_days": 1.4147005135553679,
+      "discovery_only_sinusoid_period_days": 1.411644420225937,
+      "catalog_eb_matches": [],
+      "limits": [
+        "No unique intrinsic variability class or source position is established.",
+        "A separate weaker transit or planet in the aperture is not excluded.",
+        "Fourier preference alone is not used as a veto; full-phase morphology and both processing products support this signal-specific interpretation."
+      ],
+      "novelty_check_scope": "Exact Gaia DR3 and 2MASS identity resolves to ATO J085.9089-33.5951, a SIMBAD V* (variable star). This checks a prior variable identity, not agreement of the measured 1.4147-day period with a prior publication.",
+      "prior_variable_identity": {
+        "main_id": "ATO J085.9089-33.5951",
+        "classification": "V*",
+        "matching_prior_period_verified": false
+      }
+    },
+    {
+      "tic_id": 157088184,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "known_toi_candidate_recovery",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "TOI-4223.01, NASA PC; a period-matched recovery, not confirmation or a new candidate.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 7.268299754098059,
+      "discovery_only_sinusoid_period_days": 1.2138661979897267,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 53458803,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "known_confirmed_planet_recovery",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "HATS-51 b, also TOI-1913.01 KP, is an existing confirmed planet at the matching period.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 3.349328629667567,
+      "discovery_only_sinusoid_period_days": 0.8373229563523141,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 47516617,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "continuous_periodic_modulation_not_isolated_transit",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "The 1.12-day fold has a broad asymmetric trough and peak with continuous changes outside the trial box. Both reductions reproduce this shape; no isolated-transit baseline is present.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-1.png",
+        "novelty-check.json"
+      ],
+      "period_days": 1.1178210313574284,
+      "discovery_only_sinusoid_period_days": 1.1193081016182347,
+      "catalog_eb_matches": [],
+      "limits": [
+        "No unique intrinsic variability class or source position is established.",
+        "A separate weaker transit or planet in the aperture is not excluded.",
+        "Fourier preference alone is not used as a veto; full-phase morphology and both processing products support this signal-specific interpretation."
+      ],
+      "novelty_check_scope": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 322825139,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_secondary",
+        "validation_secondary"
+      ],
+      "reviewed_disposition": "known_toi_candidate_alias_with_screen_veto",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "NASA TOI-4707.01 PC period 0.4709937 days matches half the 0.9414883-day BLS period. Secondary flags at this doubled period do not establish that the existing TOI candidate is a false positive.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 0.9414883351303613,
+      "discovery_only_sinusoid_period_days": 0.471427762976913,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 189012795,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_secondary",
+        "discovery_deep",
+        "validation_secondary",
+        "validation_deep"
+      ],
+      "reviewed_disposition": "screen_depth_and_secondary_veto_unclassified",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Deep and secondary-event flags in both sectors; even SAP shows roughly 18% deficits. The strongest discovery sinusoid is about one quarter of the BLS period. No source localization or unique physical classification was performed.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 0.7555908350847726,
+      "discovery_only_sinusoid_period_days": 0.18896373741927627,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 279371116,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "continuous_periodic_modulation_not_isolated_transit",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "The shallow 0.897-day BLS deficit is part of a broad dimming/brightening wave. A discovery-selected 0.891757-day cycle aligns the sectors better; SAP shows the same modulation.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-2.png",
+        "novelty-check.json"
+      ],
+      "period_days": 0.8970124598329645,
+      "discovery_only_sinusoid_period_days": 0.8917567271660126,
+      "catalog_eb_matches": [],
+      "limits": [
+        "No unique intrinsic variability class or source position is established.",
+        "A separate weaker transit or planet in the aperture is not excluded.",
+        "Fourier preference alone is not used as a veto; full-phase morphology and both processing products support this signal-specific interpretation."
+      ],
+      "novelty_check_scope": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 79689537,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_secondary",
+        "discovery_deep",
+        "validation_secondary",
+        "validation_deep"
+      ],
+      "reviewed_disposition": "screen_depth_and_secondary_veto_unclassified",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Deep and secondary-event flags in both sectors, strong dilution and processing dependence, and a shorter ~0.1401-day variability alternative. Intrinsic type and source remain unclassified.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 0.8405891071653353,
+      "discovery_only_sinusoid_period_days": 0.14010027395236138,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 37662248,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "continuous_periodic_modulation_not_isolated_transit",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "The 0.8876-day profile is a broad rounded minimum joined continuously to a broad maximum. Its morphology and long duty cycle do not support an isolated-transit interpretation; source dilution remains substantial.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-1.png",
+        "novelty-check.json"
+      ],
+      "period_days": 0.8876379914124696,
+      "discovery_only_sinusoid_period_days": 0.8872255323168365,
+      "catalog_eb_matches": [],
+      "limits": [
+        "No unique intrinsic variability class or source position is established.",
+        "A separate weaker transit or planet in the aperture is not excluded.",
+        "Fourier preference alone is not used as a veto; full-phase morphology and both processing products support this signal-specific interpretation."
+      ],
+      "novelty_check_scope": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 128902999,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_odd_even",
+        "discovery_deep",
+        "validation_odd_even",
+        "validation_deep"
+      ],
+      "reviewed_disposition": "known_eb_half_period_match_with_veto",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Exact TESS-EB TIC match at 3.37915883 days, approximately twice the BLS period. Large odd/even and depth flags are consistent with the known eclipse signal; dilution and source attribution remain limitations.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 1.6884730003419763,
+      "discovery_only_sinusoid_period_days": 0.8451322148696059,
+      "catalog_eb_matches": [
+        {
+          "catalog_tic": 128902999,
+          "same_id": true,
+          "separation_arcsec": 0.0,
+          "catalog_period_days": 3.379158831689633
+        }
+      ]
+    },
+    {
+      "tic_id": 30016082,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "known_toi_candidate_recovery",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "TOI-2693.01, NASA PC; a period-matched recovery, not confirmation or a new candidate.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 1.322614064789178,
+      "discovery_only_sinusoid_period_days": 1.334790048242846,
+      "catalog_eb_matches": []
+    },
+    {
+      "tic_id": 140391596,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "continuous_periodic_modulation_not_isolated_transit",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "A reproducible 2.4487-day full-cycle waveform includes a broad minimum and a much larger broad brightening. It is not an isolated transit; the physical variability mechanism remains unclassified.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-2.png",
+        "novelty-check.json"
+      ],
+      "period_days": 2.448668366641361,
+      "discovery_only_sinusoid_period_days": 2.4485479617836736,
+      "catalog_eb_matches": [],
+      "limits": [
+        "No unique intrinsic variability class or source position is established.",
+        "A separate weaker transit or planet in the aperture is not excluded.",
+        "Fourier preference alone is not used as a veto; full-phase morphology and both processing products support this signal-specific interpretation."
+      ],
+      "novelty_check_scope": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 119327278,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "known_eb_period_match",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Exact TESS-EB catalog TIC and 1.08459439-day period match. Smooth full-cycle modulation and inversion also appear. Catalog membership alone is not an independent mass/type measurement.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 1.0846287162165054,
+      "discovery_only_sinusoid_period_days": 1.0845605425722786,
+      "catalog_eb_matches": [
+        {
+          "catalog_tic": 119327278,
+          "same_id": true,
+          "separation_arcsec": 0.0,
+          "catalog_period_days": 1.084594392698733
+        }
+      ]
+    },
+    {
+      "tic_id": 52684359,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "continuous_periodic_modulation_not_isolated_transit",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Both sectors contain a broad ~1.13-day wave with appreciable shape/amplitude changes. The continuous full-phase signal and SAP recurrence do not support an isolated transit.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-2.png",
+        "novelty-check.json"
+      ],
+      "period_days": 1.126900832060498,
+      "discovery_only_sinusoid_period_days": 1.1237519467401522,
+      "catalog_eb_matches": [],
+      "limits": [
+        "No unique intrinsic variability class or source position is established.",
+        "A separate weaker transit or planet in the aperture is not excluded.",
+        "Fourier preference alone is not used as a veto; full-phase morphology and both processing products support this signal-specific interpretation."
+      ],
+      "novelty_check_scope": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 24587624,
+      "raw_disposition": "two_sector_periodic_dip",
+      "raw_flags_unchanged": [],
+      "reviewed_disposition": "continuous_periodic_modulation_not_isolated_transit",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "The ~0.98-day modulation changes continuously between a broad trough and peak, with sector-dependent phase/amplitude. SAP reproduces it; the deficit is not an isolated transit.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json",
+        "triage.json",
+        "triage-2.png",
+        "novelty-check.json"
+      ],
+      "period_days": 0.9792443278157625,
+      "discovery_only_sinusoid_period_days": 0.980179759504353,
+      "catalog_eb_matches": [],
+      "limits": [
+        "No unique intrinsic variability class or source position is established.",
+        "A separate weaker transit or planet in the aperture is not excluded.",
+        "Fourier preference alone is not used as a veto; full-phase morphology and both processing products support this signal-specific interpretation."
+      ],
+      "novelty_check_scope": "No TOI/CTOI rows in this exact-TIC ExoFOP response; the selected signal is broad continuous modulation in follow-up. Literature priority is not exhaustively excluded."
+    },
+    {
+      "tic_id": 146559012,
+      "raw_disposition": "periodic_dip_with_veto",
+      "raw_flags_unchanged": [
+        "discovery_deep",
+        "validation_odd_even",
+        "validation_deep"
+      ],
+      "reviewed_disposition": "known_eb_match_with_neighbor_ambiguity",
+      "retained_clean_new_planet_candidate": false,
+      "priority_astrophysical_followup": false,
+      "reason": "Exact TESS-EB TIC match at 5.28195232 days (twice BLS), plus catalog TIC 146559015 at 27.19 arcsec and 2.64037088 days. Depth/odd-even flags and competing source association are retained; no unique source localization was performed.",
+      "evidence_files": [
+        "evidence.json",
+        "planet-catalog.json",
+        "morphology.json",
+        "eb-catalog.json",
+        "followup.json"
+      ],
+      "period_days": 2.641064234745206,
+      "discovery_only_sinusoid_period_days": 1.3205852234231588,
+      "catalog_eb_matches": [
+        {
+          "catalog_tic": 146559012,
+          "same_id": true,
+          "separation_arcsec": 0.0,
+          "catalog_period_days": 5.281952320117937
+        },
+        {
+          "catalog_tic": 146559015,
+          "same_id": false,
+          "separation_arcsec": 27.18671992917388,
+          "catalog_period_days": 2.6403708815612834
+        }
+      ]
+    }
+  ],
+  "outcome": {
+    "exploration_targets": 256,
+    "full_two_sector_exploration": 30,
+    "discovery_only_exploration": 226,
+    "threshold_crossings": 21,
+    "unvetoed_raw": 13,
+    "vetoed_raw": 8,
+    "clean_new_planet_candidates_retained": 0,
+    "priority_unconfirmed_eclipse_followup": [
+      231406987
+    ]
+  },
+  "limits": [
+    "This bounded result does not establish absence of planets in any target or in the unacquired validation products.",
+    "No new injection-recovery experiment, calibrated population completeness or false-alarm probability is claimed.",
+    "Known catalog candidates are not relabeled as confirmed planets or confirmed false positives.",
+    "Physical source types remain provisional except where an explicit prior catalog identity is reported."
+  ]
+}

@@ -21,3 +21,6 @@ echo "Lean checked foundations and the generated exact evidence certificates."
 
 # Historical methodology manuscript certificates.
 bash manuscript_check.sh
+
+# Frozen TESS discovery-gate and evidence-accounting certificates.
+bash tess_check.sh

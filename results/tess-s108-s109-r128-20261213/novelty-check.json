@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "assembled_at_utc": "2026-12-14T02:00:18.438244+00:00",
+  "question": "Is TIC 113178928 an unreported exoplanet lead, or does prior literature identify relevant stellar variability?",
+  "tic_id": 113178928,
+  "coordinates": {
+    "ra_deg": 112.927929568728,
+    "dec_deg": -35.8878183498898,
+    "source": "SPOC header/evidence.json"
+  },
+  "conclusion": {
+    "status": "Known ellipsoidal-variable target PS Pup = HD 60168 = HIP 36608 = TIC 113178928.",
+    "novelty": "No prior TOI or CTOI entry was returned by the current ExoFOP exact-TIC page, but primary literature and SIMBAD positively identify previously reported ellipsoidal variability. This BLS trigger is not adequate evidence of an unreported exoplanet.",
+    "interpretation": "Known stellar variability is a material competing explanation. The current 1.3201843-day period is not identical to the published 1.34220-day or 2.07742-day values; exact physical association or reclassification requires light-curve analysis. Do not label a new planet or a new planetary candidate from this screen alone.",
+    "scope_limit": "This check does not prove every possible periodic component of the star is nonplanetary. It establishes the target is a known variable with strong prior binary/ellipsoidal evidence.",
+    "limitations": [
+      "No new radial velocities, imaging, pixel localization, or physical transit/binary fitting performed here.",
+      "Current VSX direct request returned HTTP 403; the 1.34220-day VSX value is quoted by the 2019 primary paper, not asserted as a newly retrieved current VSX measurement.",
+      "A negative exact-ID literature search and absent planet-catalog entry do not prove novelty."
+    ]
+  },
+  "local_measurement": {
+    "path": "runs/tess-s108-s109-r128-20261213/evidence.json",
+    "sha256": "a81c081a176c9e938b743373ddd9ad6e5fa5ea8073b9babf33d52b072de4ba83",
+    "algorithm": "spoc-two-sector-bls-v1",
+    "period_days": 1.3201843320644382,
+    "epoch_btjd": 4293.738410442952,
+    "duration_hours": 2.0,
+    "sectors": [
+      108,
+      109
+    ],
+    "depth_ppm": [
+      49020.873645071115,
+      42203.94385705507
+    ],
+    "depth_err_ppm": [
+      1385.10499853607,
+      2095.986153987247
+    ],
+    "depth_snr": [
+      35.391449526845776,
+      20.135602411671208
+    ],
+    "flags": [],
+    "crowdsap": [
+      0.98958683,
+      0.9874599
+    ],
+    "event_depth_range_fractional": [
+      0.03140479981390689,
+      0.05628325426714876
+    ]
+  },
+  "exofop": {
+    "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=113178928",
+    "method": "Public HTTP GET; parsed embedded rowData arrays.",
+    "http_status": 200,
+    "response_bytes": 86621,
+    "response_sha256": "80d2f07074b19ca95e742c687ff6fbda798ec5cc06e1a38b2af361cdd3999ea0",
+    "toi_rows": 0,
+    "community_candidate_rows": 0,
+    "planet_parameter_rows": 0,
+    "confirmed_planets_page_value": "N/A",
+    "tic_contamination_ratio_page_value": "none",
+    "stellar_parameters": {
+      "source": "TIC v8.2",
+      "teff_kelvin": 14174,
+      "teff_err_kelvin": 300,
+      "stellar_radius": null,
+      "tess_magnitude": 6.7072
+    },
+    "aliases": [
+      "TIC 113178928",
+      "2MASS J07314270-3553161",
+      "APASS 17800144",
+      "Gaia DR2 5588195761442295552",
+      "Gaia DR3 5588195765746508672",
+      "HIP 36608",
+      "TYC 7117-02381-1",
+      "UCAC4 271-018496",
+      "WISE J073142.71-355316.1"
+    ]
+  },
+  "primary_crossmatch": {
+    "service": "SIMBAD, CDS official IDIA mirror",
+    "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=HIP%2036608&output.format=ASCII",
+    "http_status": 200,
+    "response_bytes": 3315,
+    "response_sha256": "67767811067350a9dbb12946f34ffe09fc57dba8938667d048112f8d454a5e24",
+    "returned_object": "V* PS Pup",
+    "returned_type_code": "El*",
+    "spectral_type": "B8V",
+    "coordinates_icrs_j2000": "07 31 42.7019603976 -35 53 16.151564904",
+    "same_object_identifiers": [
+      "TIC 113178928",
+      "HIP 36608",
+      "HD 60168",
+      "HR 2889",
+      "Gaia DR3 5588195765746508672",
+      "2MASS J07314270-3553161",
+      "V* PS Pup"
+    ],
+    "relevant_bibcodes": [
+      "1985ApJ...295..143M",
+      "2019ApJS..244...15M",
+      "1977A&AS...29..313O"
+    ]
+  },
+  "primary_literature": [
+    {
+      "title": "The Ellipsoidal Variable Stars",
+      "author": "S. L. Morris",
+      "year": 1985,
+      "journal": "The Astrophysical Journal 295, 143-152",
+      "bibcode": "1985ApJ...295..143M",
+      "url": "https://articles.adsabs.harvard.edu/pdf/1985ApJ...295..143M",
+      "pdf_page_one_based": 2,
+      "verification": "PDF Table 1 is titled Confirmed Ellipsoidal Variables and includes HD 60168 / PS Pup. The same PDF page has an individual HD 60168 discussion.",
+      "table_fields": {
+        "hd": 60168,
+        "name": "PS Pup",
+        "mean_v_magnitude": 6.61,
+        "peak_to_peak_v_magnitude": 0.028,
+        "period_days": 1.34,
+        "spectral_type": "A0 V"
+      },
+      "individual_discussion_paraphrase": "Reports Olsen (1977) sinusoidal uvby light curves with amplitudes 0.051, 0.033, 0.031 and 0.028 mag, and an Andersen radial-velocity period around 1.4 days.",
+      "web_tool_receipts": [
+        "turn493684051view1",
+        "turn153278253view0"
+      ]
+    },
+    {
+      "title": "Bright Southern Variable Stars in the bRing Survey",
+      "author": "Mellon et al.",
+      "year": 2019,
+      "journal": "The Astrophysical Journal Supplement Series 244, 15",
+      "doi": "10.3847/1538-4365/ab3662",
+      "bibcode": "2019ApJS..244...15M",
+      "urls": [
+        "https://iopscience.iop.org/article/10.3847/1538-4365/ab3662",
+        "https://iopscience.iop.org/article/10.3847/1538-4365/ab3662/pdf",
+        "https://arxiv.org/abs/1907.11927"
+      ],
+      "verification": "Official publisher search result explicitly identifies HD 60168 (PS Pup) as an ELL variable; Table 7 row and individual discussion retrieved by web search.",
+      "table_number": 7,
+      "classification": "ELL",
+      "bring_period_days": 2.07742,
+      "vsx_period_days_as_quoted_in_paper": 1.3422,
+      "period_caveat": "Authors discuss the bRing period being near a two-day alias of a sidereal systematic; they favor a real ELL-shaped signal but do not recover a significant peak near the historical VSX period.",
+      "web_tool_receipts": [
+        "turn729724659search0",
+        "turn729724659search5",
+        "turn729724659search6"
+      ]
+    },
+    {
+      "title": "Exoplanet Transit Candidate Identification in TESS Full-Frame Images via a Transformer-Based Algorithm",
+      "author": "Salinas et al.",
+      "year": 2025,
+      "doi": "10.1093/mnras/staf347",
+      "url": "https://arxiv.org/pdf/2502.07542",
+      "check": "Exact text find for 113178928 in the full PDF returned no match. This is a scoped negative check, not an exhaustive absence claim.",
+      "web_tool_receipt": "turn968627962view0"
+    }
+  ],
+  "other_catalog_checks": [
+    {
+      "service": "TESS EB catalog",
+      "url": "https://tessebs.villanova.edu/113178928",
+      "http_status": 200,
+      "response_bytes": 3776,
+      "response_sha256": "106c91f632947285c27de536ddba36e98aa4016d6394de44a570f959438ce7d1",
+      "observed_result": "Target detail page exists and lists sectors 7, 8, 34, 61, 88, but says No associated EB entries found.",
+      "interpretation": "Absence of an EB entry does not negate affirmative ellipsoidal-variable literature."
+    },
+    {
+      "service": "Hipparcos main catalog via CDS VizieR Harvard mirror",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F239%2Fhip_main&HIP=36608&-out.all=&-out.max=10",
+      "http_status": 200,
+      "response_bytes": 3009,
+      "response_sha256": "20d53ea9392bdbb66b0ed96896d9c90d2745b80d0d0e7bb6dc0ec0121015fca8",
+      "result": {
+        "hip": 36608,
+        "ra_icrs_j2000_deg": 112.92792812,
+        "dec_icrs_j2000_deg": -35.88781372,
+        "vmag": 6.61
+      }
+    },
+    {
+      "service": "VSX exact-name request",
+      "url": "https://www.aavso.org/vsx/index.php?view=api.object&ident=PS%20Pup",
+      "http_status": 403,
+      "result": "Access denied; no current VSX row retrieved."
+    },
+    {
+      "service": "SIMBAD main host",
+      "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP%2036608&output.format=ASCII",
+      "http_status": 404,
+      "result": "Unavailable; successful public official mirror query recorded separately."
+    }
+  ],
+  "search_scope": {
+    "exact_tic_queries": [
+      "\"113178928\"",
+      "\"TIC 113178928\" exoplanet binary candidate",
+      "\"113178928\" TESS",
+      "\"113178928\" Salinas"
+    ],
+    "alias_queries": [
+      "\"HIP 36608\"",
+      "\"TYC 7117-02381-1\"",
+      "\"J07314270-3553161\"",
+      "\"5588195765746508672\"",
+      "\"HIP36608\"",
+      "\"36608\" \"HD\" star",
+      "\"07 31 42.7\" star",
+      "\"PS Pup\" variable period",
+      "\"HD 60168\"",
+      "\"PS Pup\" \"1.3\""
+    ],
+    "outcome": "Exact TIC searches produced no astronomical prior report. Alias expansion found positive variable-star literature, then SIMBAD primary cross-identification verified the link. Unrelated numeric matches were ignored."
+  }
+}
