@@ -1,0 +1,647 @@
+{
+  "columns": [
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "label"
+    },
+    {
+      "dtype": "int64",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "flagged_spatial_id"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "x_centroid"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "y_centroid"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "x_centroid_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "y_centroid_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "x_centroid_win"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "y_centroid_win"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "x_centroid_win_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "y_centroid_win_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "x_psf"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "x_psf_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "y_psf"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "pix"
+      },
+      "name": "y_psf_err"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "ra"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "dec"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "ra_centroid"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "dec_centroid"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "ra_centroid_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "dec_centroid_err"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "ra_centroid_win"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "dec_centroid_win"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "ra_centroid_win_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "dec_centroid_win_err"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "ra_psf"
+    },
+    {
+      "dtype": "double",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "dec_psf"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "ra_psf_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "dec_psf_err"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "bbox_xmin"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "bbox_xmax"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "bbox_ymin"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "bbox_ymax"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec2"
+      },
+      "name": "segment_area"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "semimajor"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "semiminor"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "fwhm"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "ellipticity"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "orientation_pix"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "deg"
+      },
+      "name": "orientation_sky"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "1 / arcsec2"
+      },
+      "name": "cxx"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "1 / arcsec2"
+      },
+      "name": "cxy"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "1 / arcsec2"
+      },
+      "name": "cyy"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "kron_radius"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "nn_label"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "nn_distance"
+    },
+    {
+      "dtype": "uint8",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "det_template"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "det_significance"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "sharpness"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "roundness1"
+    },
+    {
+      "dtype": "bool",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "is_extended"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "arcsec"
+      },
+      "name": "fluxfrac_radius_50"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy / arcsec2"
+      },
+      "name": "aper_bkg_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy / arcsec2"
+      },
+      "name": "aper_bkg_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper01_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper01_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper02_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper02_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper04_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper04_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper08_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper08_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper16_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "aper16_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "psf_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "psf_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "segment_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "segment_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "kron_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "kron_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "kron_nomask_flux"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "nJy"
+      },
+      "name": "kron_nomask_flux_err"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "mag(AB)"
+      },
+      "name": "kron_abmag"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "mag(AB)"
+      },
+      "name": "kron_abmag_err"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "warning_flags"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "image_flags"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "image_flags2"
+    },
+    {
+      "dtype": "int32",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "psf_flags"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "psf_gof"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "psf_cfit"
+    },
+    {
+      "dtype": "float",
+      "metadata": {
+        "unit": "None"
+      },
+      "name": "dust_ebv"
+    }
+  ],
+  "example_filename": "r01049_p_v01001001001001_149p03x27y36_f062_cat.parquet",
+  "rows": 85,
+  "table_metadata": {
+    "roman.meta.association.name": "trimmed-association.json",
+    "roman.meta.cal_step.flux": "COMPLETE",
+    "roman.meta.cal_step.outlier_detection": "COMPLETE",
+    "roman.meta.cal_step.resample": "COMPLETE",
+    "roman.meta.cal_step.skymatch": "COMPLETE",
+    "roman.meta.calibration_software_name": "RomanCAL",
+    "roman.meta.calibration_software_version": "1.2.0",
+    "roman.meta.coadd_info.exposure_time": "110.1957434548408",
+    "roman.meta.coadd_info.time_first": "2026-10-24T10:42:23.107",
+    "roman.meta.coadd_info.time_last": "2026-10-24T10:45:19.952",
+    "roman.meta.coadd_info.time_mean": "2026-10-24T10:43:19.905",
+    "roman.meta.coordinates.reference_frame": "ICRS",
+    "roman.meta.data_release_id": "p",
+    "roman.meta.file_date": "2026-12-06 07:52:07.006001",
+    "roman.meta.filename": "r01049_p_v01001001001001_149p03x27y36_f062_cat.parquet",
+    "roman.meta.image.file_date": "2026-12-06 07:51:33.735495",
+    "roman.meta.image.filename": "r01049_p_v01001001001001_149p03x27y36_f062",
+    "roman.meta.instrument.name": "WFI",
+    "roman.meta.instrument.optical_element": "F062",
+    "roman.meta.model_type": "MosaicSourceCatalogModel",
+    "roman.meta.observation.execution_plan": "1",
+    "roman.meta.observation.exposure_grouping": "v01001001001001",
+    "roman.meta.observation.observation": "1",
+    "roman.meta.observation.pass": "1",
+    "roman.meta.observation.program": "1049",
+    "roman.meta.observation.segment": "1",
+    "roman.meta.observation.visit": "1",
+    "roman.meta.origin": "STSCI/SOC",
+    "roman.meta.product_type": "p_visit_coadd",
+    "roman.meta.program.category": "COM",
+    "roman.meta.program.investigator_name": "Jencson, Jacob",
+    "roman.meta.program.science_category": "None",
+    "roman.meta.program.subcategory": "WFI",
+    "roman.meta.program.title": "RAPID CAR-198 Implementation",
+    "roman.meta.resample.good_bits": "~DO_NOT_USE",
+    "roman.meta.resample.members.0": "r0104901001001001001_0002_wfi16_f062_cal.asdf",
+    "roman.meta.resample.members.1": "r0104901001001001001_0003_wfi16_f062_cal.asdf",
+    "roman.meta.resample.pixel_scale_ratio": "0.5048471633121436",
+    "roman.meta.resample.pixfrac": "1.0",
+    "roman.meta.resample.pointings": "2",
+    "roman.meta.resample.weight_type": "ivm",
+    "roman.meta.telescope": "ROMAN",
+    "roman.meta.wcsinfo.dec": "1.912149292952322",
+    "roman.meta.wcsinfo.dec_ref": "2.93953448643434",
+    "roman.meta.wcsinfo.image_shape.0": "5000",
+    "roman.meta.wcsinfo.image_shape.1": "5000",
+    "roman.meta.wcsinfo.orientation": "0.086506475557977",
+    "roman.meta.wcsinfo.orientation_ref": "0.0",
+    "roman.meta.wcsinfo.pixel_scale": "1.5264184349793665e-05",
+    "roman.meta.wcsinfo.pixel_scale_ref": "1.5277777777777777e-05",
+    "roman.meta.wcsinfo.projection": "TAN",
+    "roman.meta.wcsinfo.ra": "150.53300264307543",
+    "roman.meta.wcsinfo.ra_ref": "148.84615384615384",
+    "roman.meta.wcsinfo.rotation_matrix.0.0": "-1.0",
+    "roman.meta.wcsinfo.rotation_matrix.0.1": "0.0",
+    "roman.meta.wcsinfo.rotation_matrix.1.0": "0.0",
+    "roman.meta.wcsinfo.rotation_matrix.1.1": "1.0",
+    "roman.meta.wcsinfo.s_region": "POLYGON ICRS  150.571119431 1.873946977 150.571237349 1.950276686 150.494881754 1.950353172 150.494769050 1.874020464",
+    "roman.meta.wcsinfo.skycell_name": "149p03x27y36",
+    "roman.meta.wcsinfo.x_ref": "112899.5",
+    "roman.meta.wcsinfo.y_ref": "69699.5",
+    "source_catalog.aperture_mask_method": "mask",
+    "source_catalog.aperture_radii.annulus_arcsec": "[2.4 2.8]",
+    "source_catalog.aperture_radii.annulus_pix": "[43.673756 50.952713]",
+    "source_catalog.aperture_radii.circle_arcsec": "[0.1 0.2 0.4 0.8 1.6]",
+    "source_catalog.aperture_radii.circle_pix": "[ 1.8197398  3.6394796  7.2789593 14.557919  29.115837 ]",
+    "source_catalog.date": "2026-12-06 07:52:02 UTC",
+    "source_catalog.ee_fractions": "[0.648864   0.80166227 0.87812155 0.9328318  0.96836877]",
+    "source_catalog.kron_params.0": "2.5",
+    "source_catalog.kron_params.1": "1.4",
+    "source_catalog.kron_params.2": "0.0",
+    "source_catalog.versions.Python": "3.12.16",
+    "source_catalog.versions.astropy": "8.0.3",
+    "source_catalog.versions.gwcs": "1.0.3",
+    "source_catalog.versions.numpy": "2.5.5",
+    "source_catalog.versions.photutils": "3.1.1",
+    "source_catalog.versions.romancal": "1.2.0",
+    "source_catalog.versions.scipy": "1.18.1",
+    "table_meta_yaml": "datatype:\n- {name: label, datatype: int32, description: Label of the source segment in the segmentation image}\n- {name: flagged_spatial_id, datatype: int64, description: 'Bit flag encoding the overlap flag, projection, skycell and pixel coordinates\n    of the source'}\n- {name: x_centroid, unit: pix, datatype: float32, description: Column coordinate of the source centroid from image moments (0 indexed)}\n- {name: y_centroid, unit: pix, datatype: float32, description: Row coordinate of the source centroid in the detection image from image\n    moments (0 indexed)}\n- {name: x_centroid_err, unit: pix, datatype: float32, description: Uncertainty x_centroid}\n- {name: y_centroid_err, unit: pix, datatype: float32, description: Uncertainty on y_centroid}\n- {name: x_centroid_win, unit: pix, datatype: float32, description: Column coordinate of the windowed source centroid in the detection\n    image from image moments (0 indexed)}\n- {name: y_centroid_win, unit: pix, datatype: float32, description: Row coordinate of the windowed source centroid in the detection\n    image from image moments (0 indexed)}\n- {name: x_centroid_win_err, unit: pix, datatype: float32, description: Uncertainty on x_centroid_win}\n- {name: y_centroid_win_err, unit: pix, datatype: float32, description: Uncertainty on y_centroid_win}\n- {name: x_psf, unit: pix, datatype: float32, description: Column coordinate of the source from PSF fitting (0 indexed)}\n- {name: x_psf_err, unit: pix, datatype: float32, description: Uncertainty in x_psf}\n- {name: y_psf, unit: pix, datatype: float32, description: Row coordinate of the source from PSF fitting (0 indexed)}\n- {name: y_psf_err, unit: pix, datatype: float32, description: Uncertainty on y_psf}\n- {name: ra, unit: deg, datatype: float64, description: Best estimate of the right ascension (ICRS)}\n- {name: dec, unit: deg, datatype: float64, description: Best estimate of the declination (ICRS)}\n- {name: ra_centroid, unit: deg, datatype: float64, description: Right ascension (ICRS) of the source centroid}\n- {name: dec_centroid, unit: deg, datatype: float64, description: Declination of the source centroid (ICRS)}\n- {name: ra_centroid_err, unit: arcsec, datatype: float32, description: Uncertainty in ra_centroid}\n- {name: dec_centroid_err, unit: arcsec, datatype: float32, description: Uncertainty in dec_centroid}\n- {name: ra_centroid_win, unit: deg, datatype: float64, description: Right ascension (ICRS) of the windowed source centroid}\n- {name: dec_centroid_win, unit: deg, datatype: float64, description: Declination (ICRS) of the windowed source centroid}\n- {name: ra_centroid_win_err, unit: arcsec, datatype: float32, description: Uncertainty in ra_centroid_win}\n- {name: dec_centroid_win_err, unit: arcsec, datatype: float32, description: Uncertainty in dec_centroid_win}\n- {name: ra_psf, unit: deg, datatype: float64, description: Right ascension (ICRS) of the PSF-fitted position}\n- {name: dec_psf, unit: deg, datatype: float64, description: Declination (ICRS) of the PSF-fitted position}\n- {name: ra_psf_err, unit: arcsec, datatype: float32, description: Uncertainty in ra_psf}\n- {name: dec_psf_err, unit: arcsec, datatype: float32, description: Uncertainty in dec_psf}\n- {name: bbox_xmin, datatype: int32, description: Column index of the left edge of the source bounding box (0 indexed)}\n- {name: bbox_xmax, datatype: int32, description: Column index of the right edge of the source bounding box (0 indexed)}\n- {name: bbox_ymin, datatype: int32, description: Row index of the bottom edge of the source bounding box (0 indexed)}\n- {name: bbox_ymax, datatype: int32, description: Row index of the top edge of the source bounding box (0 indexed)}\n- {name: segment_area, unit: arcsec2, datatype: float32, description: Area of the source segment}\n- {name: semimajor, unit: arcsec, datatype: float32, description: Length of the source semimajor axis computed from image moments}\n- {name: semiminor, unit: arcsec, datatype: float32, description: Length of the source semiminor axis computed from image moments}\n- {name: fwhm, unit: arcsec, datatype: float32, description: Circularized full width at half maximum (FWHM) calculated from the semimajor\n    and semiminor axes as 2*sqrt(ln(2) * (semimajor**2 + semiminor**2))}\n- {name: ellipticity, datatype: float32, description: Source ellipticity as 1 - (semimajor / semiminor)}\n- {name: orientation_pix, unit: deg, datatype: float32, description: Angle measured counter-clockwise from the positive X axis to the\n    source major axis computed from image moments}\n- {name: orientation_sky, unit: deg, datatype: float32, description: Position angle from North of the source major axis computed from\n    image moments}\n- {name: cxx, unit: 1 / arcsec2, datatype: float32, description: Coefficient for the x**2 term in the generalized quadratic ellipse\n    equation}\n- {name: cxy, unit: 1 / arcsec2, datatype: float32, description: Coefficient for the x*y term in the generalized quadratic ellipse equation}\n- {name: cyy, unit: 1 / arcsec2, datatype: float32, description: Coefficient for the y**2 term in the generalized quadratic ellipse\n    equation}\n- {name: kron_radius, unit: arcsec, datatype: float32, description: First-moment radius measured in the detection image.}\n- {name: nn_label, datatype: int32, description: Segment label of the nearest neighbor in this skycell}\n- {name: nn_distance, unit: arcsec, datatype: float32, description: Distance to the nearest neighbor in this skycell}\n- {name: det_template, datatype: uint8}\n- {name: det_significance, datatype: float32}\n- {name: sharpness, datatype: float32, description: Photutils DAOFinder sharpness statistic}\n- {name: roundness1, datatype: float32, description: Photutils DAOFinder roundness1 statistic}\n- {name: is_extended, datatype: bool, description: Flag indicating that the source appears to be more extended than a point source}\n- {name: fluxfrac_radius_50, unit: arcsec, datatype: float32, description: Radius of a circle centered on the source centroid that encloses\n    50% of the Kron flux}\n- {name: aper_bkg_flux, unit: nJy / arcsec2, datatype: float32, description: Local background estimated within a circular annulus}\n- {name: aper_bkg_flux_err, unit: nJy / arcsec2, datatype: float32, description: Uncertainty in local background estimated in a circular\n    annulus}\n- {name: aper01_flux, unit: nJy, datatype: float32, description: Flux within circular aperture (radius in tenths of arcsec)}\n- {name: aper01_flux_err, unit: nJy, datatype: float32, description: Uncertainty in flux within circular aperture}\n- {name: aper02_flux, unit: nJy, datatype: float32, description: Flux within circular aperture (radius in tenths of arcsec)}\n- {name: aper02_flux_err, unit: nJy, datatype: float32, description: Uncertainty in flux within circular aperture}\n- {name: aper04_flux, unit: nJy, datatype: float32, description: Flux within circular aperture (radius in tenths of arcsec)}\n- {name: aper04_flux_err, unit: nJy, datatype: float32, description: Uncertainty in flux within circular aperture}\n- {name: aper08_flux, unit: nJy, datatype: float32, description: Flux within circular aperture (radius in tenths of arcsec)}\n- {name: aper08_flux_err, unit: nJy, datatype: float32, description: Uncertainty in flux within circular aperture}\n- {name: aper16_flux, unit: nJy, datatype: float32, description: Flux within circular aperture (radius in tenths of arcsec)}\n- {name: aper16_flux_err, unit: nJy, datatype: float32, description: Uncertainty in flux within circular aperture}\n- {name: psf_flux, unit: nJy, datatype: float32, description: Total PSF flux}\n- {name: psf_flux_err, unit: nJy, datatype: float32, description: Uncertainty in psf_flux}\n- {name: segment_flux, unit: nJy, datatype: float32, description: Isophotal flux}\n- {name: segment_flux_err, unit: nJy, datatype: float32, description: Uncertainty in segment_flux}\n- {name: kron_flux, unit: nJy, datatype: float32, description: Flux within the elliptical Kron aperture}\n- {name: kron_flux_err, unit: nJy, datatype: float32, description: Uncertainty in kron_<band>_flux_err}\n- {name: kron_nomask_flux, unit: nJy, datatype: float32}\n- {name: kron_nomask_flux_err, unit: nJy, datatype: float32}\n- {name: kron_abmag, unit: mag(AB), datatype: float32, description: AB magnitude within the elliptical Kron aperture}\n- {name: kron_abmag_err, unit: mag(AB), datatype: float32, description: Uncertainty in kron_abmag}\n- {name: warning_flags, datatype: int32, description: Warning bit flags (0=good)}\n- {name: image_flags, datatype: int32, description: Image quality bit flags (0=good)}\n- {name: image_flags2, datatype: int32}\n- {name: psf_flags, datatype: int32, description: PSF fitting bit flags (0 = good)}\n- {name: psf_gof, datatype: float32, description: PSF goodness of fit metric}\n- {name: psf_cfit, datatype: float32}\n- {name: dust_ebv, datatype: float32, description: 'Estimated dust extinction in B-V, taken by default from the map of Schlegel, Finkbeiner,\n    and Davis (1998)'}\nmeta: !!omap\n- {date: '2026-12-06 07:52:02 UTC'}\n- versions: {Python: 3.12.16, astropy: 8.0.3, gwcs: 1.0.3, numpy: 2.5.5, photutils: 3.1.1, romancal: 1.2.0, scipy: 1.18.1}\n- {aperture_mask_method: mask}\n- kron_params: !!python/tuple [2.5, 1.4, 0.0]\n- aperture_radii:\n    annulus_arcsec: !numpy.ndarray\n      buffer: !!binary |\n        TXpNek16TXpBMEJtWm1abVptWUdRQT09\n      dtype: float64\n      order: C\n      shape: !!python/tuple [2]\n    annulus_pix: !numpy.ndarray\n      buffer: !!binary |\n        N2JFdVFwVFBTMEk9\n      dtype: float32\n      order: C\n      shape: !!python/tuple [2]\n    circle_arcsec: !numpy.ndarray\n      buffer: !!binary |\n        bXBtWm1abVp1VCthbVptWm1abkpQNXFabVptWm1kay9tcG1abVptWjZUK2FtWm1abVpuNVB3PT0=\n      dtype: float64\n      order: C\n      shape: !!python/tuple [5]\n    circle_pix: !numpy.ndarray\n      buffer: !!binary |\n        UE8zb1B6enRhRUE4N2VoQVBPMW9RVHp0NkVFPQ==\n      dtype: float32\n      order: C\n      shape: !!python/tuple [5]\n- ee_fractions: !numpy.ndarray\n    buffer: !!binary |\n      OHhzbVA3MDVUVCtUekdBL0VjNXVQd1RuZHo4PQ==\n    dtype: float32\n    order: C\n    shape: !!python/tuple [5]"
+  }
+}

@@ -1,0 +1,60 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-14T02:56:19 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-14T02:56:19	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2Fvsx%2Fvsx&-c=150.21000000+%2B2.28000000&-c.rs=1800&-out=OID%2CName%2CV%2CRAJ2000%2CDEJ2000%2CType%2Cl_Period%2CPeriod%2Cu_Period&-out.max=10000	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=150.210000+02.280000,rs=1800.	
+#Constraint -out.max=10000
+
+#RESOURCE=yCat_102027
+#Name: B/vsx
+#Title: AAVSO International Variable Star Index VSX (Watson+, 2006-)
+#INFO	ivoid=ivo://cds.vizier/b/vsx	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/b/vsx	    IVOID of underlying data collection
+#INFO	creator=Watson C.	    First author or institution
+#INFO	cites=bibcode:2006SASS...25...47W	    Article or Data origin sources
+#INFO	journal=SASS	    Journal name
+#INFO	original_date=2006	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/B/vsx	    Dataset landing page
+#INFO	publication_date=2026-10-19	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	B_vsx_vsx:
+#Name: B/vsx/vsx
+#Title: Variable Star indeX, Version 2026-10-18 (\originalcolumnnames)
+#Column	OID	(I8)	Internal identifier, can be used to link out to the VSX database (1)	[ucd=meta.id]
+#Column	Name	(A30)	Variable star identifier	[ucd=meta.id;meta.main]
+#Column	V	(I1)	Variability flag (2) (VarFlag)	[ucd=src.var]
+#Column	RAJ2000	(F9.5)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Type	(A30)	? Variability type, ariability type, as in GCVS catalog Variability type (see details of VSX type list)	[ucd=src.class]
+#Column	l_Period	(A1)	? Limit flag on period (3) (LimitFlagOnPeriod)	[ucd=time.period]
+#Column	Period	(F19.12)	[0.0/27400.0]? Period of the variable in days	[ucd=time.period]
+#Column	u_Period	(A1)	? Uncertainty flag on Period (3) (PeriodUncertaintyFlag)	[ucd=meta.code.error]
+OID	Name	V	RAJ2000	DEJ2000	Type	l_Period	Period	u_Period
+ 	 	 	deg	deg	 	 	d	
+--------	------------------------------	-	---------	---------	------------------------------	-	-------------------	-
+ 4150638	Gaia DR3 3836280766065920512  	0	149.82310	  2.36857	ROT                           	 	                   	
+ 4151053	Gaia DR3 3836281281461995136  	0	149.85548	  2.40002	DSCT|GDOR|SXPHE               	 	                   	
+  245611	SDSS J095936.96+023828.4      	0	149.90401	  2.64122	ZZA                           	 	     0.003280100000	
+ 2262795	ASASSN-V J095954.71+021706.7  	0	149.97810	  2.28523	ROT                           	 	     0.251644000000	
+ 4153562	Gaia DR3 3836278360884249600  	0	150.04086	  2.39725	ROT                           	 	                   	
+ 4154429	Gaia DR3 3836434044858721536  	0	150.10204	  2.73962	ROT                           	 	                   	
+ 4155163	Gaia DR3 3836284584291920256  	0	150.15434	  2.43735	RS                            	 	                   	
+ 4156393	Gaia DR3 3836260906136768000  	0	150.24788	  2.25986	DSCT|GDOR|SXPHE               	 	                   	
+ 4157739	Gaia DR3 3836267434487081472  	0	150.34818	  2.32699	DSCT|GDOR|SXPHE               	 	                   	
+ 4158439	Gaia DR3 3836066567457021568  	0	150.39903	  2.05959	ROT                           	 	                   	
+  160458	GUVV J100141.5+020758.8       	0	150.42291	  2.13300	VAR                           	 	                   	
+ 4158860	Gaia DR3 3836368559492488704  	0	150.43005	  2.54779	E                             	 	     0.499360000000	
+  179025	GUVV-2 J100146.5+020256.7     	0	150.44376	  2.04908	VAR                           	 	                   	
+  160459	GUVV J100152.1+021158.5       	0	150.46709	  2.19958	VAR                           	 	                   	
+ 4159634	Gaia DR3 3836366871570217472  	0	150.48773	  2.54290	DSCT|GDOR|SXPHE               	 	                   	
+  160460	GUVV J100209.5+020726.5       	0	150.53958	  2.12403	VAR                           	 	                   	
+
