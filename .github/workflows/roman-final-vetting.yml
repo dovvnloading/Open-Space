@@ -1,0 +1,187 @@
+name: Roman final bounded counterpart queries
+
+on:
+  push:
+    branches: [research/roman-commissioning-2026-12-13]
+    paths:
+      - '.github/workflows/roman-final-vetting.yml'
+      - 'results/roman-commissioning-2026-12-13/final_followup_plan.json'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: roman-final-vetting-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ROMAN_RUN_DIR: runs/roman-final-vet-${{ github.run_id }}-${{ github.run_attempt }}
+      ROMAN_PACKET_DIR: results/roman-commissioning-2026-12-13/followup/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            results/roman-commissioning-2026-12-13
+            open_space
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify bounded filtering and queries with synthetic inputs
+        run: python -m unittest discover -s results/roman-commissioning-2026-12-13 -p 'test_run_vetting.py' -q
+      - name: Retrieve only the original LMC compact packet
+        uses: actions/download-artifact@v4
+        with:
+          name: roman-lmc-compact
+          run-id: 49299739145
+          github-token: ${{ github.token }}
+          path: candidate-input/lmc
+      - name: Retrieve only the measured COSMOS compact packet
+        uses: actions/download-artifact@v4
+        with:
+          name: roman-cosmos-compact
+          run-id: 49313934431
+          github-token: ${{ github.token }}
+          path: candidate-input/cosmos
+      - name: Validate both frozen packets and exact subsets before querying
+        id: selection
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'results/roman-commissioning-2026-12-13')
+          from run_vetting import filter_retry_input
+          path = Path('results/roman-commissioning-2026-12-13/final_followup_plan.json')
+          if path.stat().st_size > 16 * 1024:
+              raise SystemExit('Final follow-up plan exceeds metadata cap')
+          plan = json.loads(path.read_bytes())
+          if (plan['mirror'] != 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv'
+                  or plan['workers'] != 1 or plan['radius_arcsec'] != 2.0
+                  or plan['catalogs'] != ['vsx', 'gaia_summary', 'gaia_classification']
+                  or set(plan['tracks']) != {'lmc', 'cosmos'}):
+              raise SystemExit('Final follow-up configuration differs from the frozen scope')
+          expected = {
+              'lmc': (49299739145, 'roman-lmc-compact', 24,
+                      'bb899dc771d6381a6018fd23d795424b2d4ccda487e87190b9266499206bbaa7',
+                      ['ROMAN-LMC-0014392', 'ROMAN-LMC-0053185']),
+              'cosmos': (49313934431, 'roman-cosmos-compact', 1,
+                         '9f2343d7acd5f0d962f21fd7b90e79b93976dbefb675f57bf42d315b500e52e7',
+                         ['RMC-COS-00001'])}
+          for track, (run_id, artifact, count, digest, ids) in expected.items():
+              source = plan['tracks'][track]
+              if (source['source_run_id'], source['source_artifact'], source['candidate_rows'],
+                  source['candidate_file_sha256'], source['retry_ids'], source['query_rows']) != (
+                      run_id, artifact, count, digest, ids, len(ids)):
+                  raise SystemExit(f'Frozen {track} source or selection changed')
+              packet = Path('candidate-input') / track
+              result = filter_retry_input(packet / 'candidates.csv', source, packet / 'query-input.csv')
+              print(json.dumps({'track': track, **result}))
+          PY
+      - name: Retry only the two unresolved LMC candidates
+        id: lmc
+        if: ${{ !cancelled() && steps.selection.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          python results/roman-commissioning-2026-12-13/run_vetting.py \
+            --input candidate-input/lmc/query-input.csv \
+            --run-dir "$ROMAN_RUN_DIR/lmc" --publish-dir "$ROMAN_PACKET_DIR/lmc" \
+            --vizier-url https://vizier.cfa.harvard.edu/viz-bin/asu-tsv --workers 1
+      - name: Query only the single measured COSMOS candidate
+        id: cosmos
+        if: ${{ !cancelled() && steps.selection.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          python results/roman-commissioning-2026-12-13/run_vetting.py \
+            --input candidate-input/cosmos/query-input.csv \
+            --run-dir "$ROMAN_RUN_DIR/cosmos" --publish-dir "$ROMAN_PACKET_DIR/cosmos" \
+            --vizier-url https://vizier.cfa.harvard.edu/viz-bin/asu-tsv --workers 1
+      - name: Preserve both statuses and enforce the combined publication cap
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          packet = Path(os.environ['ROMAN_PACKET_DIR'])
+          run = Path(os.environ['ROMAN_RUN_DIR'])
+          for track, source_run in (('lmc', 49299739145), ('cosmos', 49313934431)):
+              target = packet / track
+              target.mkdir(parents=True, exist_ok=True)
+              status_path = target / 'status.json'
+              if not status_path.is_file():
+                  status_path.write_text(json.dumps({
+                      'state': 'failed', 'stage': 'workflow', 'novelty_status': 'not_established',
+                      'associations_accepted': 0, 'source_run_id': source_run, 'track': track,
+                      'error': 'Workflow did not produce this bounded counterpart-query packet',
+                      'run_id': os.environ['GITHUB_RUN_ID'], 'code_revision': os.environ['GITHUB_SHA']
+                  }, indent=2) + '\n')
+              if status_path.stat().st_size > 16 * 1024:
+                  raise SystemExit('Counterpart status exceeds metadata cap')
+              json.loads(status_path.read_bytes())
+          files = list(packet.rglob('*'))
+          if any(path.is_symlink() for path in files):
+              raise SystemExit('Unexpected symlink in compact packets')
+          if sum(path.stat().st_size for path in files if path.is_file()) > 256 * 1024:
+              # Keep the original packets as bounded evidence and commit explicit failures.
+              for track in ('lmc', 'cosmos'):
+                  target = packet / track
+                  status = json.loads((target / 'status.json').read_bytes())
+                  shutil.copytree(target, run / track / 'evidence' / 'publication_packet')
+                  shutil.rmtree(target)
+                  target.mkdir()
+                  status.update(query_state=status.get('state'), state='failed', stage='publication',
+                                error='Combined compact packets exceeded 256 KiB; originals retained in evidence')
+                  (target / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+          PY
+      - name: Preserve only bounded source-specific query evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roman-final-candidate-vetting-evidence
+          path: |
+            ${{ env.ROMAN_RUN_DIR }}/lmc/evidence/
+            ${{ env.ROMAN_RUN_DIR }}/cosmos/evidence/
+          retention-days: 90
+          compression-level: 9
+          if-no-files-found: warn
+      - name: Commit only the two bounded follow-up packets
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          packet = Path(os.environ['ROMAN_PACKET_DIR'])
+          for track in ('lmc', 'cosmos'):
+              json.loads((packet / track / 'status.json').read_bytes())
+          files = list(packet.rglob('*'))
+          if any(path.is_symlink() for path in files) or sum(path.stat().st_size for path in files if path.is_file()) > 256 * 1024:
+              raise SystemExit('Refusing invalid or oversized compact packets')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c roman-final-vetting-record
+          git add -- "$ROMAN_PACKET_DIR"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record final bounded Roman counterpart queries $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            git pull --rebase origin research/roman-commissioning-2026-12-13
+            git push origin HEAD:research/roman-commissioning-2026-12-13
+          fi
+      - name: Propagate incomplete counterpart queries
+        if: always()
+        env:
+          LMC_OUTCOME: ${{ steps.lmc.outcome }}
+          COSMOS_OUTCOME: ${{ steps.cosmos.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          packet = Path(os.environ['ROMAN_PACKET_DIR'])
+          complete = all(json.loads((packet / track / 'status.json').read_bytes()).get('state') == 'completed'
+                         for track in ('lmc', 'cosmos'))
+          if not complete or os.environ['LMC_OUTCOME'] != 'success' or os.environ['COSMOS_OUTCOME'] != 'success':
+              raise SystemExit('At least one final source-specific query packet is incomplete')
+          PY

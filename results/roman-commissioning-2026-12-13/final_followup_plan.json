@@ -1,0 +1,29 @@
+{
+  "schema": "open-space/roman-final-candidate-followup/1",
+  "mirror": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+  "workers": 1,
+  "radius_arcsec": 2.0,
+  "catalogs": ["vsx", "gaia_summary", "gaia_classification"],
+  "associations": "proposals_only",
+  "novelty": "not_established",
+  "selection": "Retry only the two unresolved LMC sources and query the single measured COSMOS lead. Preserve all earlier attempts and completed source outcomes.",
+  "tracks": {
+    "lmc": {
+      "source_run_id": 49299739145,
+      "source_artifact": "roman-lmc-compact",
+      "candidate_file_sha256": "bb899dc771d6381a6018fd23d795424b2d4ccda487e87190b9266499206bbaa7",
+      "candidate_rows": 24,
+      "query_rows": 2,
+      "retry_ids": ["ROMAN-LMC-0014392", "ROMAN-LMC-0053185"],
+      "retry_of": [49302377658, 49305684335, 49308684155]
+    },
+    "cosmos": {
+      "source_run_id": 49313934431,
+      "source_artifact": "roman-cosmos-compact",
+      "candidate_file_sha256": "9f2343d7acd5f0d962f21fd7b90e79b93976dbefb675f57bf42d315b500e52e7",
+      "candidate_rows": 1,
+      "query_rows": 1,
+      "retry_ids": ["RMC-COS-00001"]
+    }
+  }
+}
