@@ -1,0 +1,33 @@
+{
+  "bulk_catalogs_disabled": true,
+  "catalogs": [
+    "gaia_classification",
+    "gaia_summary",
+    "vsx"
+  ],
+  "code_sha256": {
+    "run_vetting.py": "30aeb0381a5806c2d9ff653712996533a9faee96ef880235fa95d6e8a92a3588",
+    "variable_catalog.py": "6bf3caef82ebfb0932a8d7076d13b30d21f5cb7c533193c24c24b42f567257d3",
+    "vet_catalogs.py": "6f9f85f21e4c2896f4c3616ab4ee43875ea1c6431d2eac4b85c170ba886eb3f3"
+  },
+  "configuration_sha256": "cff3a1f606baa6eb04d5dfa7d52b429ec1d649a30cdea3c97180af8bfff276b8",
+  "execution_revision": "f7d363450b77d5b45df7059557263acfea47c890",
+  "input_candidates": 1,
+  "input_filename": "query-input.csv",
+  "input_sha256": "9f2343d7acd5f0d962f21fd7b90e79b93976dbefb675f57bf42d315b500e52e7",
+  "limitation": "Coordinate-only counterpart proposals within 2 arcsec; Gaia proper motions not propagated to Roman epoch. OGLE, TNS, literature, completeness and pixel-level validation remain separate checks.",
+  "max_response_read_bytes": 1048576,
+  "radius_arcsec": 2.0,
+  "requests_started": 3,
+  "response_bytes_read": 6916,
+  "response_reserved_upper_bound_bytes": 6916,
+  "schema": "open-space/roman-bounded-vetting/1",
+  "source_evidence_sha256": {
+    "sources/1993f2515ea46abdf9592cf83fe9101b6afc72642e706267064415243a6d3af4.json": "5d770b1773c2408e61fd726bd3fd20f045e6d1fa8f5f84a47d13bbae6d7f43e7"
+  },
+  "timeout_seconds": 20,
+  "total_response_budget_bytes": 26214400,
+  "vizier_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+  "workers": 1,
+  "workflow_run_id": "49325512568"
+}
