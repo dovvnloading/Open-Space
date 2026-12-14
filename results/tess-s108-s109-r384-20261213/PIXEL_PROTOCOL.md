@@ -1,0 +1,9 @@
+# Targeted localization check: TIC 231406987
+
+This follow-up is specified after the light-curve screen and full-phase review. It does not change the original flags or search denominator. The target has a repeatable narrow primary at 1.8425139004518698 days and a detectable half-phase secondary in both sectors. Its catalog radius and aperture dilution allow a stellar companion or a blended eclipsing source; neither source identity nor companion type has been established.
+
+Use the original discovery epoch **BTJD 4295.14879081328** and **2-hour** trial duration without optimizing them in Sector 109. Inspect the existing quality-zero SPOC light-curve centroid columns, using local out-of-event trends and retaining per-event shifts. Acquire only the corresponding public SPOC target-pixel products for Sectors **108 and 109**, with a cap of **128 MB per product**; record exact URLs, FITS identity, byte counts, SHA-256 and acquisition failures. No other targets or sectors are added.
+
+For a descriptive difference image, compare in-event target pixels with a local temporal baseline fitted to adjacent out-of-event cadences, using the frozen event times. Check primary and half-phase secondary separately. Report event coverage, the pixel-coordinate convention, the nominal target coordinate from the FITS WCS, and the position and morphology of positive lost light. Retain effects of pointing, background, neighboring sources and aperture boundaries as limitations. Pixel moments and centroid shifts are diagnostics, not calibrated localization probabilities or an automatic false-positive decision. A source assignment requires consistency across sectors and a justified error assessment.
+
+The native target-pixel files remain in the run cache. Deposit only the recipe, hashes, compact numerical diagnostics and plots. If localization is inconclusive, preserve that outcome rather than assigning the loss to the intended target.

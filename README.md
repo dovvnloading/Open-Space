@@ -23,7 +23,7 @@ The Observatory provides a visual route into the archive and its evidence. Its [
 
 ## How to read the results
 
-**Catalog snapshot: 1 December 2026.** The catalog below has 249 entries: 107 measurements, 46 candidates, 20 predictions, 27 corrections, and 49 null results.
+**Catalog snapshot: 13 December 2026.** The catalog below has 250 entries: 107 measurements, 46 candidates, 20 predictions, 27 corrections, and 50 null results.
 
 These counts describe labeled research statements. One investigation can support more than one statement, and several statements can concern the same object. Pilots, acquisition failures and unfinished plans without a label remain accessible but are excluded from these totals. A result's report is the authority for its sample, controls, dependencies and limitations.
 
@@ -126,7 +126,7 @@ The research workflow is documented in the [science protocol](docs/SCIENCE.md), 
 | Layer | What is checked | Scope |
 | --- | --- | --- |
 | **Python evidence verifier** | Links and catalog counts, recorded hashes, numerical traceability and explicitly declared calculations. Documented command replay is available through `--replay`. | Default verification does not rerun every investigation. A consistent record still requires scientific scrutiny. [Guide](docs/VERIFICATION.md) |
-| **Lean 4 mathematical checks** | Selected exact arithmetic and logical statements for NICER timing, Venus-occultation contact intervals, the orbital-scale catalog audit and calibration bookkeeping. | The initial proofs leave source attribution, input selection, observational reliability and physical models outside their scope. [Claim-to-proof map and run instructions](formal/README.md) |
+| **Lean 4 mathematical checks** | Selected exact arithmetic and logical statements for NICER timing, Venus-occultation contact intervals, the orbital-scale catalog audit, calibration bookkeeping, and the TESS discovery gate and search accounting. | The proofs leave source attribution, input selection, observational reliability and physical models outside their scope. [Claim-to-proof map and run instructions](formal/README.md) |
 | **Scientific validation** | Instrument checks, appropriate controls, literature comparison and new observational evidence where available. | Completion and strength vary by investigation. Read the result's explicit limits and follow-up record. [Worked skeptical review](docs/INDEPENDENT_REVIEW.md) |
 
 The formal layer is a recent addition. With its pinned Lean toolchain installed, `bash formal/check.sh` checks the selected proofs, generates certificates from the committed tables and exercises negative controls. It certifies the stated mathematical propositions under their inputs and assumptions.
@@ -161,14 +161,14 @@ The optical survey screened 152 exploratory stars and a separate known-planet co
 
 To scan images without supplying a star list, use the [coordinate-grid search and follow-up commands](docs/DISCOVERY.md#run-a-blind-image-survey-on-your-compute).
 
-The next unexamined rank in the published TESS target sequence is **152**. Run this from a checkout. The driver advances through new archive observations and resumes from disk after interruption. Configure the optional analyst and critic to use your own inference endpoint when you want model-selected investigations.
+The next unexamined rank in the sectors 1–2 target sequence is **184**, following the [32-target extension](results/tess-r152-20261213/README.md). A separate sectors 108–109 search covers ranks **0–639**, with **640** next; its [continuation record](results/tess-s108-s109-r384-20261213/README.md) preserves the independent sample and coverage. Run this from a checkout using a new campaign root. The driver advances through new archive observations and resumes from disk after interruption. Configure the optional analyst and critic to use your own inference endpoint when you want model-selected investigations.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[archive]'
 python -m open_space.survey --root runs/next-survey --sectors 1 2 \
-  --start 152 --page-size 32 --pages 1 --workers 4
+  --start 184 --page-size 32 --pages 1 --workers 4
 ```
 
 [Attach models or distribute work across machines](docs/DISCOVERY.md) · [Transit search](docs/TESS.md) · [Pixel localization](docs/PIXELS.md) · [Blind full-frame imaging](docs/FFI.md) · [Stellar catalogs and harmonics](docs/STELLAR_CATALOGS.md) · [Infrared motion](docs/WISE.md)
@@ -415,7 +415,9 @@ An **eclipsing binary** is a pair of stars that pass in front of each other. A *
 ### Planets around other stars
 
 <details>
-<summary>Explore 15 labeled entries and supporting records</summary>
+<summary>Explore 16 labeled entries and supporting records</summary>
+
+- **No previously unreported planet candidate survived review of 672 TESS targets.** Four fixed samples yielded 54 threshold triggers. Known planets and previously reported candidates were recovered; continuous stellar variability, eclipse signatures and unresolved physical alternatives prevented a new planet claim. Only 218 targets had both sectors measured; 454 stopped at a necessary discovery gate, so the result is not a complete two-sector survey or an occurrence limit. The strongest unfamiliar eclipse signal has a repeatable secondary and remains physically unclassified. Lean checks the gate logic and original 416-target accounting; Python recomputes the cumulative counts. Neither establishes planetary nature. *Null result* (bounded search) · [Search record](results/exoplanet-search-20261213/README.md) · [Early-sector page](results/tess-r152-20261213/README.md) · [Recent ranks 0–127](results/tess-s108-s109-20261213/README.md) · [Ranks 128–383](results/tess-s108-s109-r128-20261213/README.md) · [Ranks 384–639 and pixel follow-up](results/tess-s108-s109-r384-20261213/README.md)
 
 - **No new planet or brown dwarf found in 18 years of public HARPS velocities.** A blind search of 1,775 target series in the HARPS-RVBank archive (2003–2022) fitted 2,192 signals; every one that passed the internal checks matched a published period, failed an external check or remained unresolved. The strongest open signal, 72.5 days at HD 17970, cannot yet be told apart from a harmonic of a yearly term. Injected test planets show the search finds 43% of 30-day orbits at 10 m/s. *Null result* · [Details](results/harps-rvbank-survey/README.md)
 - **No new Earth-mass rogue planet in 10,971 public bulge light curves.** Several short or large-source brightenings survived screening, but blends and competing lens models prevent a confirmed planetary discovery. Without a monitored-star count, the search cannot measure how common rogue planets are. *Null result* · [Details](results/ultrashort-bulge/README.md)

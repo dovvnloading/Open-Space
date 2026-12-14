@@ -1,0 +1,146 @@
+{
+  "schema": "open-space/tess-campaign-accounting/1",
+  "pages": [
+    {
+      "batch": "tess-r152-20261213",
+      "exploration": 32,
+      "acquired_pairs": 32,
+      "measured_pairs": 32,
+      "discovery_only": 0,
+      "unvetoed": 2,
+      "vetoed": 1,
+      "dispositions": {
+        "below_two_sector_threshold": 29,
+        "periodic_dip_with_veto": 1,
+        "two_sector_periodic_dip": 2
+      },
+      "rank_start": 152,
+      "rank_end_exclusive": 184
+    },
+    {
+      "batch": "tess-s108-s109-20261213",
+      "exploration": 128,
+      "acquired_pairs": 128,
+      "measured_pairs": 128,
+      "discovery_only": 0,
+      "unvetoed": 10,
+      "vetoed": 1,
+      "dispositions": {
+        "below_two_sector_threshold": 117,
+        "periodic_dip_with_veto": 1,
+        "two_sector_periodic_dip": 10
+      },
+      "rank_start": 0,
+      "rank_end_exclusive": 128
+    },
+    {
+      "batch": "tess-s108-s109-r128-20261213",
+      "exploration": 256,
+      "acquired_pairs": 28,
+      "measured_pairs": 28,
+      "discovery_only": 228,
+      "unvetoed": 10,
+      "vetoed": 9,
+      "dispositions": {
+        "below_discovery_threshold": 227,
+        "below_two_sector_threshold": 9,
+        "insufficient_discovery_coverage": 1,
+        "periodic_dip_with_veto": 9,
+        "two_sector_periodic_dip": 10
+      },
+      "rank_start": 128,
+      "rank_end_exclusive": 384
+    },
+    {
+      "batch": "tess-s108-s109-r384-20261213",
+      "exploration": 256,
+      "acquired_pairs": 30,
+      "measured_pairs": 30,
+      "discovery_only": 226,
+      "unvetoed": 13,
+      "vetoed": 8,
+      "dispositions": {
+        "below_discovery_threshold": 225,
+        "below_two_sector_threshold": 9,
+        "insufficient_discovery_coverage": 1,
+        "periodic_dip_with_veto": 8,
+        "two_sector_periodic_dip": 13
+      },
+      "rank_start": 384,
+      "rank_end_exclusive": 640
+    }
+  ],
+  "totals": {
+    "exploration": 672,
+    "acquired_pairs": 218,
+    "measured_pairs": 218,
+    "discovery_only": 454,
+    "unvetoed": 35,
+    "vetoed": 19,
+    "threshold_triggers": 54,
+    "unique_light_curve_products": 892,
+    "bytes": 1778146560,
+    "total_cadences": 17501551,
+    "valid_cadences": 12374138
+  },
+  "target_pixel_followup": {
+    "products": 2,
+    "bytes": 95408640,
+    "additional_exposures": false
+  },
+  "source_receipts": [
+    {
+      "path": "../tess-r152-20261213/evidence.json",
+      "sha256": "18450849e9a1024b8535a011f1c7b848bc9f674828baf6ff8cae7f1d2760152e"
+    },
+    {
+      "path": "../tess-r152-20261213/plan.json",
+      "sha256": "29db99befdf60473c7db2d9a3c439f08130ca38e64519f4f9e732a5d4bcb427f"
+    },
+    {
+      "path": "../tess-r152-20261213/selection.json",
+      "sha256": "62b7a0b623562512932858c1b7aeb6e3221b81f607c8d7550a42b98ce3f28cef"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/evidence.json",
+      "sha256": "9a47e81ea1c0a8fa3b04352769f9fc50ad44737398713eeaded6c4ee71e3fc12"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/plan.json",
+      "sha256": "54b55bc582ddaf2840574f462ffcbdb249007e85c3d0ee84319d1e41bea65dda"
+    },
+    {
+      "path": "../tess-s108-s109-20261213/selection.json",
+      "sha256": "a8421c3c068706da1df7de8da7acbe66ee1b304387ee2402830c210e3aa5a18f"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/evidence.json",
+      "sha256": "a81c081a176c9e938b743373ddd9ad6e5fa5ea8073b9babf33d52b072de4ba83"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/plan.json",
+      "sha256": "8f29ada3d0ae1de0107e3b83e2e7fbe34cb15d4977a65259db3e22100e081fef"
+    },
+    {
+      "path": "../tess-s108-s109-r128-20261213/selection.json",
+      "sha256": "75cf3f39fa2a164dbf92f967b3f1e42144149848c59b993fadb387f05ca4c2e9"
+    },
+    {
+      "path": "../tess-s108-s109-r384-20261213/evidence.json",
+      "sha256": "3616015a3da4cf37b246ca9a6e583fca6942d4415a886f735b8a08ee3d768f84"
+    },
+    {
+      "path": "../tess-s108-s109-r384-20261213/plan.json",
+      "sha256": "6b564968455c0adc2122939e8218268e719586cb81f468d51c0c7209b0be0caa"
+    },
+    {
+      "path": "../tess-s108-s109-r384-20261213/selection.json",
+      "sha256": "b73a00388b333a9b293c82bd74b57869421354288ff28211af8c40435e6d2db4"
+    },
+    {
+      "path": "../tess-s108-s109-r384-20261213/tpf-acquisition.json",
+      "sha256": "3d91f90856b819178d387f051eab3440486b81dedd8dc430af9762c4cf3ae0c3"
+    }
+  ],
+  "scope": "Recomputed counts from deposited evidence; excludes the original pre-existing 152-target survey. The shared control is counted once in product totals and never in exploration. Pixel products reuse exposures and are separate from light-curve totals. No scientific classification or completeness is proved."
+}
