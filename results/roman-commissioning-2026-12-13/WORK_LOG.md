@@ -38,6 +38,12 @@ Implemented the missing LMC numerical screen and documented its algorithm choice
 
 All 51 focused synthetic tests passed before execution. New bounded runners enforce the existing product selections, original receipt checks and per-track 1,000,000,000-byte transfer budgets. A branch-local GitHub workflow runs software checks first, executes both selections outside chat, retains full derived ledgers as artifacts and commits only capped compact packets under `execution/<run>-<attempt>/`. Raw catalogs stay out of chat and published artifacts. No threshold or selection was changed.
 
-## Current scientific status before the first workflow execution
+## Checkpoint 5 — execution and schema diagnostics
+
+Workflow `49296563914` restored all LMC inputs (938,986,239 bytes, matching the original receipt checksums) and acquired all COSMOS inputs (443,158,665 bytes). Both stopped before source-screening results: LMC rejected serialized `None` coordinate units; COSMOS encountered missing `image_flags2` columns. Compact failure packets are saved under `execution/49296563914-1/`. These were not zero-candidate searches.
+
+Workflow `49298423389` diagnosed the LMC schema from 62,461 footer/trailer bytes, without column data. Its record is `diagnostics/lmc-schema-49298423389.json`. The reader now handles the measured unit representation. COSMOS records unavailable quality flags as unknown and excludes affected rows while retaining product/source accounting. Regression tests cover both observed failures; a corrected execution follows.
+
+## Scientific status pending corrected execution
 
 **Screening remains pending; the eligible-source and candidate counts are not established.** No completed source-screening outputs are committed in this PR. Software verification is separate from observational validation. The reviewable deliverable is an acquisition and software checkpoint with explicit missing evidence, not a completed discovery campaign. Update scientific counts only from saved, reproducible measurements.

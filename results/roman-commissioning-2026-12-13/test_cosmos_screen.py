@@ -32,7 +32,7 @@ class EmptyCoverageTests(unittest.TestCase):
         self.assertEqual(distances.shape, (0, 2))
         self.assertEqual(matched.shape, (0,))
 
-    def run_screen(self, root, rejected_filters, uncalibrated_filters=()):
+    def run_screen(self, root, rejected_filters, uncalibrated_filters=(), missing_quality_filters=()):
         config = json.loads((HERE / "cosmos_config.json").read_text())
         SCREEN.write_json(root / "cosmos_config.json", config)
         visits = []
@@ -56,6 +56,9 @@ class EmptyCoverageTests(unittest.TestCase):
                 if filt in uncalibrated_filters:
                     # SNR 20 is eligible but below the frozen SNR 30 calibrator cut.
                     frame.loc[:, "aper04_flux_err"] = 50.0
+                if filt in missing_quality_filters:
+                    frame.loc[:, "image_flags2"] = -1
+                    frame["quality_metadata_complete"] = False
                 path = root / f"synthetic-{filt}-{j}.csv.gz"
                 SCREEN.write_csv_gz(path, frame)
                 visits.append({"filter": filt, "visit": f"synthetic-{filt}-{j}",
@@ -148,6 +151,18 @@ class EmptyCoverageTests(unittest.TestCase):
             self.assertEqual(summary["screened_filters"], [])
             self.assertTrue(pd.read_csv(root / "out" / "eligible_measurements.csv.gz").empty)
             self.assertTrue(pd.read_csv(root / "out" / "calibration.csv").empty)
+
+    def test_unknown_quality_metadata_is_not_a_clean_zero_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            summary = self.run_screen(root, set(), missing_quality_filters={"F158"})
+            track = next(row for row in summary["tracks"] if row["filter"] == "F158")
+            self.assertEqual(track["eligible"], 0)
+            self.assertIsNone(track["screen_pass"])
+            self.assertIsNone(summary["unique_candidates"])
+            self.assertEqual(track["eligibility_outcomes"], {"missing_quality_metadata": 24})
+            ledger = pd.read_csv(root / "out" / "source_ledger.csv.gz")
+            self.assertEqual(set(ledger[ledger["filter"] == "F158"].status), {"missing_quality_metadata"})
 
 
 if __name__ == "__main__":

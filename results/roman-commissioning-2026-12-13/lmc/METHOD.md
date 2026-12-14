@@ -15,6 +15,15 @@ Only the required columns are loaded, one catalog at a time. Fluxes must be in
 nJy, FWHM and neighbor distances in arcseconds, and detector centroids in pixels.
 Positions use degrees in the source ICRS convention.
 
+The [bounded footer diagnostic](../diagnostics/lmc-schema-49298423389.json)
+found absent coordinate units serialized as the literal string `None`. The
+reader treats that representation as absent metadata and retains the degree
+convention; explicit nondegree units remain invalid. This corrects serialization
+without changing the photometric selection.
+Each catalog's finite coordinate median must also be within one degree of its
+frozen field center. This checks the coordinate convention without filtering or
+transforming individual source rows; the offset is retained in the manifest.
+
 Bright reciprocal associations first estimate a robust translation relative to
 the first exposure. Final associations must be reciprocal within the frozen
 registered radius. The configuration's finite-flux, uncertainty, SNR, flags,

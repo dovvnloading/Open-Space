@@ -496,8 +496,32 @@ def input_manifest(selection_path, cache, budget):
         records.append({"product": name, "dataset": row["fileSetName"], "block_id": row["block_id"],
                         "block_index": i % 5, "archive_block_index": row["block_index"],
                         "time_start": row["exposure_start_time"], "time_end": row["exposure_end_time"],
+                        "field_ra_deg": float(row["ra"]), "field_dec_deg": float(row["dec"]),
                         "bytes": size, "sha256": receipt["raw_sha256"], "receipt_sha256": sha256(receipt_path)})
     return records
+
+
+def check_coordinate_convention(frame, record):
+    """Check the declared degree convention against frozen field metadata; change no rows."""
+    finite = np.isfinite(frame.ra.to_numpy()) & np.isfinite(frame.dec.to_numpy())
+    record["field_center_offset_deg"] = None
+    if not finite.any():
+        record["coordinate_convention_check"] = "unassessed_no_finite_coordinates"
+        return
+    ra = float(np.median(frame.ra.to_numpy()[finite]))
+    dec = float(np.median(frame.dec.to_numpy()[finite]))
+    field_ra, field_dec = record["field_ra_deg"], record["field_dec_deg"]
+    if not (0 <= ra < 360 and -90 <= dec <= 90 and
+            np.isfinite(field_ra) and np.isfinite(field_dec) and 0 <= field_ra < 360 and -90 <= field_dec <= 90):
+        raise ValueError(f"Invalid degree-coordinate median or frozen field center: {record['product']}")
+    dra = np.deg2rad((ra - field_ra + 180) % 360 - 180)
+    ddec = np.deg2rad(dec - field_dec)
+    haversine = np.sin(ddec / 2)**2 + np.cos(np.deg2rad(dec)) * np.cos(np.deg2rad(field_dec)) * np.sin(dra / 2)**2
+    offset = float(np.rad2deg(2 * np.arcsin(np.sqrt(np.clip(haversine, 0, 1)))))
+    record["field_center_offset_deg"] = offset
+    if offset > 1.0:
+        raise ValueError(f"Coordinate median is {offset:.6f} deg from frozen field center: {record['product']}")
+    record["coordinate_convention_check"] = "passed_1deg_field_center_sanity_check"
 
 
 def read_catalogs(records, cache):
@@ -520,9 +544,13 @@ def read_catalogs(records, cache):
             if (schema.field(column).metadata or {}).get(b"unit") != unit:
                 raise ValueError(f"Unexpected geometric unit: {column}")
         for column in ("ra", "dec"):
-            if (schema.field(column).metadata or {}).get(b"unit") not in (None, b"deg"):
+            # The bounded LMC schema probe found missing units serialized as
+            # literal "None". Keep the explicitly recorded degree convention.
+            if (schema.field(column).metadata or {}).get(b"unit") not in (None, b"None", b"deg"):
                 raise ValueError(f"Unexpected sky-coordinate unit: {column}")
-        yield pq.read_table(path, columns=FIELDS).to_pandas()
+        frame = pq.read_table(path, columns=FIELDS).to_pandas()
+        check_coordinate_convention(frame, record)
+        yield frame
 
 
 def write_results(output, result, manifest):

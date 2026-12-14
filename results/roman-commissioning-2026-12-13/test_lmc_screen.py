@@ -6,7 +6,9 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 
@@ -69,7 +71,8 @@ def input_files(root):
                "block_index": [0, 54, 108, 162, 215][i % 5],
                "exposure_start_time": f"2026-11-17T00:{i:02d}:00",
                "exposure_end_time": f"2026-11-17T00:{i:02d}:01",
-               "program": "01018", "detector": "WFI01", "optical_element": "F146"}
+               "program": "01018", "detector": "WFI01", "optical_element": "F146",
+               "ra": 80.5, "dec": -69.5}
         receipt = {"product_name": name, "dataset": dataset, "expected_bytes": len(body),
                    "bytes": len(body), "outcome": "retrieved", "status": 200,
                    "raw_sha256": hashlib.sha256(body).hexdigest()}
@@ -247,6 +250,7 @@ class LmcScreenTests(unittest.TestCase):
             self.assertEqual(len(records), 20)
             self.assertEqual(records[4]["block_index"], 4)
             self.assertEqual(records[4]["archive_block_index"], 215)
+            self.assertEqual((records[0]["field_ra_deg"], records[0]["field_dec_deg"]), (80.5, -69.5))
             self.assertEqual(records[0]["sha256"], hashlib.sha256(b"PAR1old!PAR1").hexdigest())
             (cache / "synthetic_00.parquet").write_bytes(b"PAR1new!PAR1")
             with self.assertRaisesRegex(ValueError, "checksum failure"):
@@ -262,6 +266,48 @@ class LmcScreenTests(unittest.TestCase):
             selection.write_text(json.dumps(saved))
             with self.assertRaisesRegex(ValueError, "Repeated product or parent"):
                 screen.input_manifest(selection, cache, 240)
+
+    def test_arrow_serialized_missing_coordinate_unit_and_radian_rejection(self):
+        units = {name: b"nJy" for estimator in screen.ESTIMATORS
+                 for name in (estimator, estimator + "_err")}
+        units.update({"ra": b"None", "dec": b"None", "x_centroid": b"pix", "y_centroid": b"pix",
+                      "fwhm": b"arcsec", "nn_distance": b"arcsec"})
+        schema = types.SimpleNamespace(metadata={
+            b"roman.meta.telescope": b"ROMAN", b"roman.meta.program.category": b"COM",
+            b"roman.meta.model_type": b"ImageSourceCatalogModel", b"roman.meta.instrument.detector": b"WFI01",
+            b"roman.meta.instrument.optical_element": b"F146"},
+            field=lambda name: types.SimpleNamespace(metadata={b"unit": units[name]}))
+        parquet = types.ModuleType("pyarrow.parquet")
+        parquet.read_schema = lambda path: schema
+        read_table = unittest.mock.Mock(return_value=types.SimpleNamespace(
+            to_pandas=lambda: pd.DataFrame({"synthetic": [True], "ra": [80.5], "dec": [-69.5]})))
+        parquet.read_table = read_table
+        arrow = types.ModuleType("pyarrow")
+        arrow.parquet = parquet
+        with patch.dict(sys.modules, {"pyarrow": arrow, "pyarrow.parquet": parquet}):
+            records = [{"product": "synthetic.parquet", "field_ra_deg": 80.5, "field_dec_deg": -69.5}]
+            frames = list(screen.read_catalogs(records, Path("unopened-cache")))
+            self.assertEqual(len(frames), 1)
+            self.assertTrue(frames[0].synthetic.iloc[0])
+            self.assertEqual(read_table.call_args.kwargs["columns"], screen.FIELDS)
+            read_table.reset_mock()
+            units["ra"] = b"rad"
+            with self.assertRaisesRegex(ValueError, "sky-coordinate unit: ra"):
+                list(screen.read_catalogs(records, Path("unopened-cache")))
+            read_table.assert_not_called()
+
+    def test_field_center_check_rejects_radian_values_without_transforming_rows(self):
+        frame = pd.DataFrame({"ra": [80.48, 80.5, 80.52], "dec": [-69.52, -69.5, -69.48]})
+        original = frame.copy()
+        record = {"product": "synthetic.parquet", "field_ra_deg": 80.5, "field_dec_deg": -69.5}
+        screen.check_coordinate_convention(frame, record)
+        self.assertAlmostEqual(record["field_center_offset_deg"], 0.0)
+        pd.testing.assert_frame_equal(frame, original)
+        radians = np.deg2rad(frame)
+        original_radians = radians.copy()
+        with self.assertRaisesRegex(ValueError, "from frozen field center"):
+            screen.check_coordinate_convention(radians, dict(record))
+        pd.testing.assert_frame_equal(radians, original_radians)
 
 
 if __name__ == "__main__":

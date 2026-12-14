@@ -26,6 +26,8 @@ FIELDS = ["label", "ra", "dec", "x_centroid", "y_centroid", "fwhm",
           "nn_distance", "is_extended", "warning_flags", "image_flags",
           "image_flags2", "psf_flags", "psf_gof", "psf_flux", "psf_flux_err",
           "aper04_flux", "aper04_flux_err", "aper08_flux", "aper08_flux_err"]
+QUALITY_FLAGS = ("warning_flags", "image_flags", "image_flags2")
+OPTIONAL_PSF_FIELDS = ("psf_flags", "psf_gof", "psf_flux", "psf_flux_err")
 MEASUREMENT_COLUMNS = ["reference_row", "filter", "visit_index", "visit", "product", "label",
                        "aperture", "flux_njy", "flux_err_njy", "raw_mag", "calibrated_mag",
                        "total_mag_err", "ra_deg", "dec_deg", "match_sep_arcsec", "skycell",
@@ -119,8 +121,22 @@ def project(cache, output):
         receipt = json.loads((ROOT / "receipts" / "catalogs" / (name + ".json")).read_text())
         if not receipt.get("complete") or digest(path) != receipt["sha256"]:
             raise ValueError(f"Original product checksum failure: {name}")
-        table = pq.read_table(path, columns=FIELDS)
-        meta = {k.decode(): v.decode() for k, v in (table.schema.metadata or {}).items()}
+        try:
+            schema = pq.read_schema(path)
+            missing = [field for field in FIELDS if field not in schema.names]
+            meta = {k.decode(): v.decode() for k, v in (schema.metadata or {}).items()}
+        except Exception as exc:
+            raise ValueError(f"Invalid catalog schema: {name} ({type(exc).__name__})") from exc
+        required_missing = [field for field in missing if field not in QUALITY_FLAGS + OPTIONAL_PSF_FIELDS]
+        if required_missing:
+            raise ValueError(f"Missing required source columns: {name}: {', '.join(required_missing)}")
+        required_meta = ("roman.meta.coadd_info.time_first", "roman.meta.coadd_info.time_last",
+                         "roman.meta.instrument.optical_element", "roman.meta.observation.exposure_grouping",
+                         "roman.meta.wcsinfo.image_shape.1", "roman.meta.wcsinfo.image_shape.0",
+                         "roman.meta.wcsinfo.skycell_name")
+        absent_meta = [key for key in required_meta if key not in meta]
+        if absent_meta:
+            raise ValueError(f"Missing required catalog metadata: {name}: {', '.join(absent_meta)}")
         if meta.get("roman.meta.telescope") != "ROMAN" or meta.get("roman.meta.program.category") != "COM":
             raise ValueError(f"Unexpected mission or program category: {name}")
         if meta.get("roman.meta.model_type") != "MosaicSourceCatalogModel":
@@ -134,15 +150,33 @@ def project(cache, output):
         if len(parents) != len(set(parents)):
             raise ValueError(f"Repeated parent exposure in {name}")
         if filt not in config["filters"]:
-            raise ValueError("Unfrozen filter")
+            raise ValueError(f"Unfrozen filter: {name}: {filt}")
         for field in ("aper04_flux", "aper04_flux_err", "aper08_flux", "aper08_flux_err"):
-            if table.schema.field(field).metadata.get(b"unit") != b"nJy":
-                raise ValueError(f"Unexpected flux unit: {field}")
+            if (schema.field(field).metadata or {}).get(b"unit") != b"nJy":
+                raise ValueError(f"Unexpected flux unit: {name}: {field}")
+        try:
+            nx = int(meta["roman.meta.wcsinfo.image_shape.1"])
+            ny = int(meta["roman.meta.wcsinfo.image_shape.0"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid image shape metadata: {name}") from exc
+        try:
+            table = pq.read_table(path, columns=[field for field in FIELDS if field not in missing])
+        except Exception as exc:
+            raise ValueError(f"Cannot read selected source columns: {name} ({type(exc).__name__})") from exc
         frame = table.to_pandas()
+        # Unknown quality must never be confused with an observed zero bitmask.
+        # PSF columns are unused diagnostics in this aperture-based screen.
+        for field in missing:
+            frame[field] = -1 if field in QUALITY_FLAGS else np.nan
+        known_quality = np.ones(len(frame), dtype=bool)
+        for field in QUALITY_FLAGS:
+            values = pd.to_numeric(frame[field], errors="coerce")
+            known = np.isfinite(values) & (values >= 0)
+            frame[field] = values.where(known, -1)
+            known_quality &= known.to_numpy(dtype=bool)
+        frame["quality_metadata_complete"] = known_quality
         finite = np.isfinite(frame.ra) & np.isfinite(frame.dec)
         frame = frame.loc[finite].copy()
-        nx = int(meta["roman.meta.wcsinfo.image_shape.1"])
-        ny = int(meta["roman.meta.wcsinfo.image_shape.0"])
         frame["edge_pixels"] = np.minimum.reduce([frame.x_centroid, frame.y_centroid,
                                                   nx - 1 - frame.x_centroid, ny - 1 - frame.y_centroid])
         frame["product"] = name
@@ -157,6 +191,10 @@ def project(cache, output):
         groups.setdefault((filt, visit), []).append(staged)
         products.append({"product": name, "archive_sha256": receipt["sha256"],
                          "rows": table.num_rows, "finite_positions": int(finite.sum()),
+                         "missing_columns": missing,
+                         "missing_quality_columns": [field for field in missing if field in QUALITY_FLAGS],
+                         "unknown_quality_rows": int((~known_quality).sum()),
+                         "finite_position_unknown_quality_rows": int((~frame.quality_metadata_complete).sum()),
                          "filter": filt, "visit": visit, "time_first": first,
                          "time_last": meta["roman.meta.coadd_info.time_last"],
                          "pipeline": meta.get("roman.meta.calibration_software_version"),
@@ -192,7 +230,8 @@ def project(cache, output):
     staging.rmdir()
     write_json(ROOT / "cosmos_projection_manifest.json", {"products": products, "visits": visits,
                "config_sha256": digest(ROOT / "cosmos_config.json"),
-               "screen_code_sha256": digest(Path(__file__)), "input_product_count": len(products)})
+               "screen_code_sha256": digest(Path(__file__)), "input_product_count": len(products),
+               "schema_policy": "Absent/null quality flags are unknown (-1), never zero; unknown-quality rows are ineligible. Missing unused PSF diagnostics are NaN. Required measurement columns must exist."})
 
 
 def associate(frames, radius):
@@ -308,6 +347,14 @@ def screen(out):
             reasons[(~mask) & clean] = why
             clean &= mask
 
+        for f in aligned:
+            known_quality = np.ones(len(f), dtype=bool)
+            for field in QUALITY_FLAGS:
+                values = pd.to_numeric(f[field], errors="coerce").to_numpy()
+                known_quality &= np.isfinite(values) & (values >= 0)
+            if "quality_metadata_complete" in f:
+                known_quality &= f.quality_metadata_complete.fillna(False).eq(True).to_numpy(dtype=bool)
+            require(known_quality, "missing_quality_metadata")
         for j, f in enumerate(aligned):
             flux, err = f.aper04_flux.to_numpy(), f.aper04_flux_err.to_numpy()
             require(np.isfinite(flux) & np.isfinite(err) & (flux > 0) & (err > 0), "nonpositive_or_nonfinite_flux")
