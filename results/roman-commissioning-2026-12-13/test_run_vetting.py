@@ -163,6 +163,31 @@ class VettingRunnerTests(unittest.TestCase):
         self.assertTrue(all(json.loads(path.read_text())["response_read_limit_bytes"] == runner.QUERY_LIMIT
                             for path in receipts))
 
+    def test_endpoint_is_pinned_in_provenance_and_candidate_configuration(self):
+        input_path = self.root / "candidates.csv"
+        input_path.write_text("candidate_id,ra_deg,dec_deg\n")
+        vet = fixtures.load_script()
+        vet.CORE = tuple(sorted(runner.CATALOGS))
+        vet.vc.CONE_TABLES = {key: ("synthetic/" + key, "id,ra,dec") for key in vet.CORE}
+        vet.vc.retrieve = Mock(side_effect=AssertionError("Network forbidden"))
+        vet.vc._tic_catalog = Mock(side_effect=AssertionError("Bulk catalogs forbidden"))
+        vet.urlopen = Mock(side_effect=AssertionError("Network forbidden"))
+        original_endpoint = vet.vc.VIZIER
+        output, run = self.root / "packet", self.root / "run"
+        with patch.object(runner, "load_vet", return_value=vet), \
+                patch.object(vet, "git_revision", return_value="synthetic"):
+            self.assertEqual(runner.run(input_path, run, output, runner.VIZIER_CDS), 0)
+        provenance = json.loads((output / "provenance.json").read_text())
+        configuration = json.loads((run / "evidence" / "configuration.json").read_text())
+        self.assertEqual(provenance["vizier_url"], runner.VIZIER_CDS)
+        self.assertEqual(configuration["vizier_url"], runner.VIZIER_CDS)
+        self.assertEqual(vet.vc.VIZIER, original_endpoint)
+        vet.vc.VIZIER = runner.VIZIER_CFA
+        args = types.SimpleNamespace(input=run / "evidence" / "input_candidates.csv", start=0, limit=None, workers=3)
+        with self.assertRaisesRegex(ValueError, "Changed inputs/code/selection"):
+            vet.candidate_run(args, run / "evidence", vet.TransportRecorder(run / "evidence", 20))
+        vet.vc.search.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

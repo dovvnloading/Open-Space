@@ -31,6 +31,9 @@ TOTAL_LIMIT = 25 * QUERY_LIMIT
 MAX_CANDIDATES = 25
 MAX_PROPOSALS = 200
 CATALOGS = {"vsx", "gaia_summary", "gaia_classification"}
+VIZIER_CFA = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+VIZIER_CDS = "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"
+VIZIER_URLS = (VIZIER_CFA, VIZIER_CDS)
 PROPOSAL_FIELDS = ["candidate_id", "catalog", "catalog_status", "source_id", "name",
                    "ra_deg", "dec_deg", "separation_arcsec", "class", "class_score",
                    "period_days", "association_status", "text_truncated", "evidence_file"]
@@ -227,18 +230,20 @@ def publish(evidence, destination, provenance, status):
         (destination / name).write_bytes(body)
 
 
-def run(input_path, run_dir, publish_dir):
+def run(input_path, run_dir, publish_dir, vizier_url=VIZIER_CFA):
     if run_dir.exists() or publish_dir.exists():
         raise ValueError("Use new run and publication directories; prior query evidence is immutable")
     evidence = run_dir / "evidence"
     evidence.mkdir(parents=True)
     publish_dir.mkdir(parents=True)
-    status = {"state": "running", "stage": "preflight", "started_utc": now(),
+    status = {"state": "running", "stage": "preflight", "started_utc": now(), "vizier_url": vizier_url,
               "novelty_status": "not_established", "associations_accepted": 0}
     save(publish_dir / "status.json", status)
     budget = None
     provenance = None
     try:
+        if vizier_url not in VIZIER_URLS:
+            raise ValueError("Only the explicit CfA and CDS VizieR endpoints are supported")
         vet = load_vet()
         if set(vet.CORE) != CATALOGS:
             raise ValueError("Catalog scope changed from the three frozen cone catalogs")
@@ -252,13 +257,14 @@ def run(input_path, run_dir, publish_dir):
                                       "vet_catalogs.py": sha(Path(vet.__file__)),
                                       "variable_catalog.py": sha(Path(vet.vc.__file__))},
                       "radius_arcsec": vet.RADIUS_ARCSEC, "catalogs": sorted(CATALOGS),
+                      "vizier_url": vizier_url,
                       "max_response_read_bytes": QUERY_LIMIT, "total_response_budget_bytes": TOTAL_LIMIT,
                       "workers": 3, "timeout_seconds": 20, "bulk_catalogs_disabled": True,
                       "limitation": vet.LIMITATION}
         save(publish_dir / "provenance.json", provenance)
         budget = QueryBudget(vet.urlopen)
         recorder = recorder_type(vet)(evidence, timeout=20)
-        original = (vet.vc.retrieve, vet.urlopen, vet.MAX_BYTES, vet.vc._tic_catalog)
+        original = (vet.vc.retrieve, vet.urlopen, vet.MAX_BYTES, vet.vc._tic_catalog, vet.vc.VIZIER)
 
         def no_bulk_catalog(*args, **kwargs):
             raise ValueError("Bulk TIC-indexed catalogs are disabled in this bounded run")
@@ -266,6 +272,7 @@ def run(input_path, run_dir, publish_dir):
         args = types.SimpleNamespace(input=evidence / "input_candidates.csv", start=0, limit=None, workers=3)
         try:
             vet.vc.retrieve, vet.urlopen = recorder.retrieve, budget.open
+            vet.vc.VIZIER = vizier_url
             # The existing recorder reads MAX_BYTES+1 and rejects that last byte.
             # Setting this one byte below 1 MiB caps the entire read at 1 MiB.
             vet.MAX_BYTES = QUERY_LIMIT - 1
@@ -275,7 +282,7 @@ def run(input_path, run_dir, publish_dir):
             with (evidence / "execution.log").open("w") as log, redirect_stdout(log):
                 result = vet.candidate_run(args, evidence, recorder)
         finally:
-            vet.vc.retrieve, vet.urlopen, vet.MAX_BYTES, vet.vc._tic_catalog = original
+            vet.vc.retrieve, vet.urlopen, vet.MAX_BYTES, vet.vc._tic_catalog, vet.vc.VIZIER = original
         provenance.update(response_bytes_read=budget.read_bytes, response_reserved_upper_bound_bytes=budget.reserved,
                           requests_started=budget.requests,
                           configuration_sha256=sha(evidence / "configuration.json"),
@@ -307,5 +314,6 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--publish-dir", type=Path, required=True)
+    parser.add_argument("--vizier-url", choices=VIZIER_URLS, default=VIZIER_CFA)
     args = parser.parse_args()
-    raise SystemExit(run(args.input.resolve(), args.run_dir.resolve(), args.publish_dir.resolve()))
+    raise SystemExit(run(args.input.resolve(), args.run_dir.resolve(), args.publish_dir.resolve(), args.vizier_url))

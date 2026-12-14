@@ -311,6 +311,7 @@ def candidate_run(args, output, recorder):
         "limit": args.limit,
         "selected_candidates": len(selected),
         "radius_arcsec": RADIUS_ARCSEC,
+        "vizier_url": vc.VIZIER,
         "catalogs": vc.CONE_TABLES,
         "catalog_row_limit": vc.MAX_ROWS,
         "script_sha256": digest(Path(__file__).read_bytes()),

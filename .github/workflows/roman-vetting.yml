@@ -53,6 +53,8 @@ jobs:
           plan = json.loads(plan_path.read_bytes())
           if plan['source_run_id'] != 49299739145 or plan['source_artifact'] != 'roman-lmc-compact':
               raise SystemExit('Follow-up artifact differs from the frozen source run')
+          if plan.get('mirror') != 'https://vizier.cds.unistra.fr/viz-bin/asu-tsv':
+              raise SystemExit('Follow-up mirror differs from the explicit CDS retry')
           path = Path('candidate-input/candidates.csv')
           if path.is_symlink() or path.stat().st_size > 256 * 1024:
               raise SystemExit('Candidate input exceeds the bounded file contract')
@@ -74,7 +76,8 @@ jobs:
         run: |
           python results/roman-commissioning-2026-12-13/run_vetting.py \
             --input candidate-input/candidates.csv \
-            --run-dir "$ROMAN_RUN_DIR" --publish-dir "$ROMAN_PACKET_DIR"
+            --run-dir "$ROMAN_RUN_DIR" --publish-dir "$ROMAN_PACKET_DIR" \
+            --vizier-url https://vizier.cds.unistra.fr/viz-bin/asu-tsv
       - name: Preserve full bounded query evidence
         if: always()
         uses: actions/upload-artifact@v4
