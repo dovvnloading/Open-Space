@@ -6,7 +6,7 @@ def steady(S,L):
     r=pd.DataFrame(dict(span=g.t.max()-g.t.min(),rra=g.ra.std()*3600,rdec=g.dec.std()*3600,md=g.dec.mean())); r['rra']*=np.cos(np.radians(r.md)); S=S.merge(r.drop(columns='md').reset_index(),on=['tile','o'],how='left')
     return S[(S.span>=2)&(S.rra<=1.3)&(S.rdec<=1.3)]
 def select(C,inj=False):
-    C=C[(C.inj>=0) if inj else (C.inj<0)].copy(); A,L=C.kind.eq('A'),C.kind.eq('L')
+    C=(C if 'inj' not in C else C[(C.inj>=0) if inj else (C.inj<0)]).copy(); A,L=C.kind.eq('A'),C.kind.eq('L')
     df=np.where(A,C.f_hi-C.f_lo,C.f_hi)
     r1=(C.n_hi>=8)&(C.n_hi>=.5*C.cov_hi)&(C.c_hi<=.8)
     r23=(A&(C.ratio>=1.4)&(df>=500)&(C.sig>=6))|(L&(C.f_hi>=1000)&(C.f_hi/C.err_hi>=8)&(C.cov_lo>=6)&(C.n_lo<=.25*C.cov_lo))

@@ -50,6 +50,18 @@ Tile 191 was run early on another machine as a cross-check. It showed 74 sources
 
 **Tile 191 therefore joins tile 141 as development.** 96 tiles remain blind.
 
+### Amendment 3 (2026-12-31, written after the all-sky output was read; not blind)
+
+These choices were made while looking at the shortlist. They tighten the selection and never add a source that failed an earlier rule, except where stated.
+
+- **First-exposure test for every shortlisted source.** Rule 5c works on linked detections, and some ghosts passed it. Forced photometry in detectors 4, 5 and 6 must give a first-exposure flux between 0.70 and 1.40 times the flux of the later exposures.
+- **Control criterion.** The protocol asked for eight wrong-place controls without a threshold. A source now passes when the median absolute change at the eight positions is at most 25% of its own change in detectors 5 and 6. The positions are fixed on the sky. A first version fixed them on the detector, which was wrong because the field rotates between passes.
+- **Flux scale.** Forced fluxes are divided by the median ratio to catalogue fluxes of 36 quiet stars near the sources, one factor per detector.
+- **Detector 3** (1.63–2.43 μm) was added to the final photometry to measure dust temperature.
+- **Three fading sources** were followed up although rule 6 asks for brightening. They stand well above their own ten-year level in the first pass, so the flare began between NEOWISE and SPHEREx.
+- **ATLAS25ewd** was kept as an extra known event. It has nine NEOWISE visits, fewer than rule 7 requires.
+- The pipeline never read the SPHEREx `FLAGS` plane. The independent reviewer did.
+
 ## Falsification and accounting
 
 - **Injections.** Each tile carries 600 artificial sources on blank sky and 600 on AllWISE hosts, in the third pass only (flux 0.4–8 mJy, log-uniform). Recovery is reported against flux.

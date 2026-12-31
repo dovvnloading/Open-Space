@@ -15,6 +15,7 @@ def get(k,a,b):
         try:
             r=S().get(B+k,headers={'Range':f'bytes={a}-{b-1}'},timeout=60)
             if r.status_code in(200,206) and len(r.content)==b-a: return r.content
+            if r.status_code==404: break
         except Exception: pass
         time.sleep(1.5*2**t)
     raise IOError(k)

@@ -23,7 +23,7 @@ The Observatory provides a visual route into the archive and its evidence. Its [
 
 ## How to read the results
 
-**Catalog snapshot: 13 December 2026.** The catalog below has 250 entries: 107 measurements, 46 candidates, 20 predictions, 27 corrections, and 50 null results.
+**Catalog snapshot: 31 December 2026.** The catalog below has 252 entries: 107 measurements, 47 candidates, 20 predictions, 28 corrections, and 50 null results.
 
 These counts describe labeled research statements. One investigation can support more than one statement, and several statements can concern the same object. Pilots, acquisition failures and unfinished plans without a label remain accessible but are excluded from these totals. A result's report is the authority for its sample, controls, dependencies and limitations.
 
@@ -59,6 +59,7 @@ These examples show the range of contributions and the limits that matter when i
 | **A star that may escape the Milky Way** | DESI and Gaia imply a Galactic speed near **697 km/s** for Gaia DR3 1717410430709663616. [Evidence](results/dr1-dr19-unbound-stars/README.md) | Another independent velocity epoch is needed to test binary motion. Escape also depends on the adopted Galactic potential. |
 | **A candidate isolated black-hole lens** | OGLE-2026-BLG-0058 has a long microlensing event and small fitted parallax. [Evidence](results/ogle-dark-lenses/README.md) | Astrometry is needed to constrain the angular scale and lens mass. The mass near 11 solar masses is model-dependent; [revised observing forecasts](docs/followup-2026-11-23/ogle.md) favor spring 2027. |
 | **Seven nuclear infrared flares** | A screen of **43,916 nearby galaxies** retained seven strict NEOWISE candidates with no earlier report found in the searched sources. [Evidence](results/neowise-nuclear-flares/README.md) | Spectroscopy, localization and calibrated follow-up must distinguish disruption of a star, an obscured supernova and active-nucleus variability. |
+| **Nineteen galaxies that lit up after 2024** | SPHEREx shows them at **1.7 to 5.3 times** their level of the previous ten years. The search covered half the sky, and no earlier report was found in the searched sources. [Evidence](results/spherex-infrared-flares-2025-2026/README.md) | An optical or infrared spectrum of each, while it is still bright, would distinguish a disrupted star, a hidden supernova and an awakening nucleus. |
 | **Asteroid observations linked across 19 years** | Positions filed as 2007 VE138 and 2026 VV15 fit one orbit; another proposed linkage spans nine years. [Evidence](results/nea-pair-search/README.md) | Official identification rests with the Minor Planet Center. An added acceleration term loses to gravity alone on the later chronological holdout. |
 | **Late radio sources near two supernovae** | Radio images show late emission near SN 2019njv and SN 2019bao. [Evidence](results/archival-radio-supernovae/README.md) | Host variability remains an alternative for SN 2019njv; SN 2019bao needs another significant radio epoch. |
 
@@ -542,7 +543,7 @@ An **eclipsing binary** is a pair of stars that pass in front of each other. A *
 ### Neutron stars, black holes and cosmic explosions
 
 <details>
-<summary>Explore 59 labeled entries and supporting records</summary>
+<summary>Explore 61 labeled entries and supporting records</summary>
 
 **Cosmic rays**
 
@@ -611,6 +612,8 @@ An **eclipsing binary** is a pair of stars that pass in front of each other. A *
 - **A recurring optical source beside an X-ray source that faded tenfold.** Gaia24dbq. *Candidate* · [Details](results/gaia24dbq/README.md)
 - **A galaxy core dimmed for years before a star was torn apart.** The host of the tidal disruption event AT 2023ugy faded in infrared and visible light before the 2023 outburst. The cause of the fading is open. *Measured* · [Details](results/at2023ugy-preflare-fading/README.md)
 - **Seven nuclear infrared-flare candidates with no prior report found in the searched sources.** A NEOWISE screen of 43,916 nearby galaxies retained seven strict candidates. CGCG 539-025 brightened about sevenfold; UGC 2653 remains an infrared outlier with tentative radio brightening. Disruption of a star by a black hole, an obscured supernova and active-nucleus variability remain competing explanations. *Candidate* · [Details](results/neowise-nuclear-flares/README.md) · [Follow-up and calibration limits](docs/followup-2026-11-23/transients.md)
+- **Nineteen galaxies lit up in the infrared after ten quiet years, with no report found in the searched sources.** A search of 28.6 million SPHEREx sources over half the sky compared exposures from May 2025 to November 2026. Sixteen galaxies were brightening and three fading, at 1.7 to 5.3 times their old level. A blind reviewer confirmed the changes from the raw images. A disrupted star, a hidden supernova and a nucleus switching on remain competing explanations. *Candidate* · [Details](results/spherex-infrared-flares-2025-2026/README.md)
+- **The dust around a torn-apart star is ten times fainter than published.** A December 2026 paper inferred a 560 K dust shell around tidal disruption event TDE 2025aarm from a spectrum that ends at 2.5 μm. SPHEREx images from 15 to 20 days earlier measure 2.2 mJy at 4.7 μm where that shell implies 22.5 mJy; the dust seen is near 960 K and kept brightening for at least nine months. *Correction* · [Details](results/spherex-infrared-flares-2025-2026/README.md#tde-2025aarm)
 - **A second brightening at the core of galaxy CGCG 476-019.** *Measured* · [Details](results/cgcg-476-019-nuclear-rebrightening/README.md)
 - **An X-ray source in M51 kept its clock but skipped an eclipse.** Two rises of M51 ULX-1 fit a 6.3-day cycle, but the source stayed bright when an eclipse was expected. *Measured* · [Details](results/m51-ulx-eclipse-aliases/README.md)
 - **An X-ray flare in M83 with a red counterpart, likely a foreground star.** *Candidate* · [Details](results/m83-x039-flare/README.md)
