@@ -50,3 +50,7 @@ Deleting each published constituent flash in turn, and removing the dimmest 10, 
 ## What would refute a surviving lead
 
 A gap in cold cloud under the path; a second instrument with adequate sensitivity that shows two separate starts; an extent that depends on one marginal link; or a VHF mapping array that shows unconnected channels.
+
+## Amendments
+
+**1, 31 December 2026, 15:10 UTC, before any 2025–2026 result was available.** A development flash (31 October 2018) showed an impossible 13-second silence. The cause is a 16-bit overflow in early GOES-16 files: a flash that starts more than 5 s before its file has its first groups written 25 s late. The reader now detects the signature (the published flash ends before it starts) and removes the 25 s. The count of affected flashes is stored for every hour. The first scan was cancelled and restarted with this fix. No threshold changed.

@@ -48,6 +48,14 @@ def parse(b,t0,events=True):
     if events:
         d['egid']=f['event_parent_group_id'][()].astype('u4').astype('i8'); d['et']=pt+_u(f['event_time_offset'])
         d['elat']=_u(f['event_lat']); d['elon']=_u(f['event_lon'])
+    # Early GOES-16 files overflow the 16-bit offset when a flash starts more than 5 s before its file, so
+    # its first groups read 65536 ticks (25 s) late. The signature is a flash that ends before it starts.
+    w=d['ft1']<d['ft0']; d['nwrap']=int(w.sum())
+    if w.any():
+        W=65536*float(np.ravel(f['group_time_offset'].attrs['scale_factor'])[0]); so=np.argsort(d['fid'],kind='stable')
+        fi=so[np.clip(np.searchsorted(d['fid'][so],d['gfid']),0,len(so)-1)]; late=w[fi]&(d['fid'][fi]==d['gfid'])&(d['gt']>d['ft1'][fi]+0.01); d['gt'][late]-=W; d['ft0'][w]-=W
+        if events:
+            sg=np.argsort(d['gid'],kind='stable'); gi=sg[np.clip(np.searchsorted(d['gid'][sg],d['egid']),0,len(sg)-1)]; d['et'][late[gi]&(d['gid'][gi]==d['egid'])]-=W
     f.close(); return d
 def merge(ds):
     """concatenate files; flashes/groups get global indices. gf: group->flash idx, eg: event->group idx"""

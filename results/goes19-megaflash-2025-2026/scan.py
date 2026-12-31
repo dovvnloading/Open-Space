@@ -25,7 +25,7 @@ def hour(sat,t0,keys,ex):
         if b is None: ds.append(None); continue
         try: ds.append(parse(b,t0))
         except Exception as e: ds.append(None); bad.append(k)
-    m=merge(ds); return m,bad,sum(len(b) for b in bs if b)
+    m=merge(ds); m['nwrap']=sum(d['nwrap'] for d in ds if d); return m,bad,sum(len(b) for b in bs if b)
 def day(sat,d,out):
     T=dt.datetime.strptime(d,'%Y%j'); fn=f'{out}/G{sat}_{d}.json'
     if os.path.exists(fn): return
@@ -35,12 +35,12 @@ def day(sat,d,out):
         for h in range(24):
             sel=[k for k,s in zip(allk,stt) if h*3600-60<=s<h*3600+3660]
             n0=sum(1 for s in stt if h*3600<=s<h*3600+3600)
-            if not sel: hrs.append([h,0,0,0,0,0,0,0]); continue
+            if not sel: hrs.append([h,0,0,0,0,0,0,0,0]); continue
             t0=T+dt.timedelta(hours=h); m,bad,nb=hour(sat,t0,sel,ex)
-            if len(m['fqf'])==0: hrs.append([h,n0,len(bad),nb,0,0,0,0]); continue
+            if len(m['fqf'])==0: hrs.append([h,n0,len(bad),nb,0,0,0,0,0]); continue
             ls,ll=labels(m)
             inh=(m['ft0']>=0)&(m['ft0']<3600)
-            hrs.append([h,n0,len(bad),nb,int(inh.sum()),int((m['fqf'][inh]>=3).sum()),int(((m['gt']>=0)&(m['gt']<3600)).sum()),int(((m['et']>=0)&(m['et']<3600)).sum())])
+            hrs.append([h,n0,len(bad),nb,int(inh.sum()),int((m['fqf'][inh]>=3).sum()),int(((m['gt']>=0)&(m['gt']<3600)).sum()),int(((m['et']>=0)&(m['et']<3600)).sum()),m['nwrap']])
             L=comps(m,ll,t0)
             for c in comps(m,ls,t0):
                 if not(0<=c['t0']<3600): continue
