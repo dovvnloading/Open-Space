@@ -35,6 +35,13 @@ A confirmed change is a **new flare candidate** when:
 
 Changes that fail 6–8 are listed by type, not discarded.
 
+### Amendment 1 (2026-12-31, before any output of the all-sky run existed or was read)
+
+The development tile shows two ways for the "absent in the faint pass" branch to fool rules 1–5: slow asteroids near their stationary points, linked by chance within a few hours, and stars whose linked group was split between passes. Added:
+
+- **1b.** the brighter-pass detections span at least 2 days, and their positions scatter by at most 1.3″ rms per axis;
+- **5b.** photometry forced at the fixed position in every detector 5 exposure of both passes, compared at matched wavelength, must again give a ratio ≥ 1.4 and a difference ≥ 5σ.
+
 ## Falsification and accounting
 
 - **Injections.** Each tile carries 600 artificial sources on blank sky and 600 on AllWISE hosts, in the third pass only (flux 0.4–8 mJy, log-uniform). Recovery is reported against flux.
