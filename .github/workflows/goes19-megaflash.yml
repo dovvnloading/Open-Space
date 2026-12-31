@@ -1,0 +1,57 @@
+name: GOES-19 megaflash search
+
+on:
+  push:
+    branches: [research/goes19-megaflash-20261231]
+    paths:
+      - 'results/goes19-megaflash-2025-2026/scan_request.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goes19-megaflash-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  D: results/goes19-megaflash-2025-2026
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: results/goes19-megaflash-2025-2026
+      - id: p
+        run: python3 -c "import json;r=json.load(open('$D/scan_request.json'));print('m='+json.dumps([dict(j,block=b) for j in r['jobs'] for b in range(j['blocks'])]))" >> "$GITHUB_OUTPUT"
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        j: ${{ fromJSON(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: results/goes19-megaflash-2025-2026
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r $D/requirements.txt
+      - name: Scan frozen days
+        run: python $D/run_block.py ${{ matrix.j.sat }} ${{ matrix.j.first }} ${{ matrix.j.last }} ${{ matrix.j.block }} ${{ matrix.j.blocks }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glm-G${{ matrix.j.sat }}-${{ matrix.j.first }}-${{ matrix.j.block }}
+          path: out
+          retention-days: 30
