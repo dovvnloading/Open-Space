@@ -20,9 +20,9 @@
     },
     {
       "id": "published-dust-4p7um",
-      "printed": "at 22.5 mJy",
-      "statement": "Flux at 4.694 um of a 560 K blackbody of 10**43.03 erg/s at the adopted distance, mJy, from the Planck law and the closed-form integral.",
-      "compute": "(2 * h_planck * (c / lam) ** 3 / c ** 2 / (exp(h_planck * c / (lam * k_B * 560)) - 1)) * pi / (2 * pi ** 5 * k_B ** 4 / (15 * h_planck ** 3 * c ** 2) * 560 ** 4) * 10 ** 36.03 / (4 * pi * (json('tde2025aarm.json', '/distance_Mpc') * 1e6 * pc) ** 2) * 1e29",
+      "printed": "implies 22.8 mJy",
+      "statement": "Observed flux at 4.694 um of a 560 K blackbody of 10**43.03 erg/s at the adopted distance and redshift, mJy, from the Planck law and the closed-form integral.",
+      "compute": "1.01368 * (2 * h_planck * (c / lam) ** 3 / c ** 2 / (exp(h_planck * c / (lam * k_B * 560)) - 1)) * pi / (2 * pi ** 5 * k_B ** 4 / (15 * h_planck ** 3 * c ** 2) * 560 ** 4) * 10 ** 36.03 / (4 * pi * (json('tde2025aarm.json', '/distance_Mpc') * 1e6 * pc) ** 2) * 1e29",
       "let": {
         "lam": "json('tde2025aarm.json', '/passes/0/d6/wavelength_um') * 1e-6 / 1.01368"
       }
@@ -36,14 +36,8 @@
     {
       "id": "luminosity-ratio",
       "expect": 13,
-      "statement": "Published over measured dust luminosity, about 13.",
+      "statement": "Published over measured luminosity in the first pass, about 13, for a plain blackbody.",
       "compute": "round(10 ** json('tde2025aarm.json', '/published/log10_L_erg_s') / json('tde2025aarm.json', '/passes/0/L_erg_s'))"
-    },
-    {
-      "id": "gap-dex",
-      "printed": "gap is 1.1",
-      "statement": "Gap between the two luminosities in dex.",
-      "compute": "json('tde2025aarm.json', '/published/log10_L_erg_s') - log10(json('tde2025aarm.json', '/passes/0/L_erg_s'))"
     },
     {
       "id": "aarm-visits",
@@ -115,13 +109,7 @@
       "id": "passing-31",
       "printed": "| 31 |",
       "statement": "Brightening sources that pass the first-exposure and control tests, without the extra known event.",
-      "compute": "count((flares['pass'] == 'True') & (flares['cls'] != 'fading') & (flares['cls'] != 'extra'))"
-    },
-    {
-      "id": "unreported-19",
-      "expect": 19,
-      "statement": "Unreported flares.",
-      "compute": "count(src['reported'] == 'no')"
+      "compute": "count((flares['pass'] == 'True') & (flares['cls'] != 'fading') & (flares['cls'] != 'extra') & (flares['name'] != 'ESO 021401-4549.9'))"
     },
     {
       "id": "unreported-rising",
@@ -134,12 +122,6 @@
       "printed": "| 5.27 |",
       "statement": "J2124-5729: peak SPHEREx flux over the ten-year level.",
       "compute": "first(flares[flares['name'] == 'WISEA J212453.35-572942.7']['peak_over_wise'])"
-    },
-    {
-      "id": "eso-246-4",
-      "printed": "| 3.54 |",
-      "statement": "ESO 246-4: peak SPHEREx flux over the ten-year level.",
-      "compute": "first(flares[flares['name'] == 'ESO 021401-4549.9']['peak_over_wise'])"
     },
     {
       "id": "faders-after-tests",
@@ -196,6 +178,51 @@
       "compute": "1.4826 * median(abs(s5 - median(s5)))",
       "let": {
         "s5": "stars[stars['det'] == 5]['ratio']"
+      }
+    },
+    {
+      "id": "unreported-18",
+      "expect": 18,
+      "statement": "Flares with no report found.",
+      "compute": "count(src['reported'] == 'no')"
+    },
+    {
+      "id": "days-before-spectrum",
+      "expect": true,
+      "statement": "The 4.7 um images end 16 to 17 days before the published spectrum and the 3.1 um images 5 to 6.",
+      "compute": "(json('tde2025aarm.json', '/published/spectrum_mjd') - json('tde2025aarm.json', '/passes/0/d6/mjd_last') >= 16) & (json('tde2025aarm.json', '/published/spectrum_mjd') - json('tde2025aarm.json', '/passes/0/d4/mjd_last') >= 5)"
+    },
+    {
+      "id": "brighter-by-factor-five",
+      "expect": 5,
+      "statement": "Luminosity in the second pass over the first, rounded.",
+      "compute": "round(json('tde2025aarm.json', '/passes/1/L_erg_s') / json('tde2025aarm.json', '/passes/0/L_erg_s'))"
+    },
+    {
+      "id": "latest-is-brightest",
+      "expect": 13,
+      "statement": "Brightening flares whose latest pass is their brightest.",
+      "compute": "count((flares['cls'] == 'new') & (flares['last_over_wise'] == flares['peak_over_wise']))"
+    },
+    {
+      "id": "smallest-within-spherex",
+      "expect": true,
+      "statement": "Every unreported flare changed by at least 1.4 times between SPHEREx passes.",
+      "compute": "(min(flares[flares['cls'] == 'new']['peak_over_faintest']) >= 1.4) & (min(flares[flares['name'] == 'WISEA J160139.18+383402.7']['peak_over_faintest']) >= 1.4) & (min(flares[flares['name'] == 'WISEA J224509.55-030115.6']['peak_over_faintest']) >= 1.4)"
+    },
+    {
+      "id": "quiet-offset",
+      "printed": "median of 1.18",
+      "statement": "Faintest pass over the NEOWISE level for the nine galaxies rejected as artefacts.",
+      "compute": "median(flares[flares['cls'] == 'rejected']['faintest_over_wise'])"
+    },
+    {
+      "id": "faders-above-old-level",
+      "expect": 5,
+      "statement": "Fading sources passing the final tests that peak at least 1.4 times above NEOWISE.",
+      "compute": "count((fade['pass'] == 'True') & (fade['peak_over_wise'] >= 1.4))",
+      "let": {
+        "fade": "table('fading-controls.csv')"
       }
     }
   ]

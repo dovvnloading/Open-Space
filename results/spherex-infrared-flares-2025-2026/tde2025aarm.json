@@ -5,14 +5,16 @@
   "source": "arXiv:2612.02412",
   "T_K": 560,
   "log10_L_erg_s": 43.03,
-  "phase_days": 96
+  "log10_L_error": 0.13,
+  "phase_days_rest": 96,
+  "spectrum_mjd": 61105.5
  },
  "passes": [
   {
    "d3": {
     "wavelength_um": 2.077,
     "excess_mJy": 0.527,
-    "error_mJy": 0.161,
+    "error_mJy": 0.321,
     "published_model_mJy": 0.24,
     "mjd_first": 61084.5,
     "mjd_last": 61089.3,
@@ -24,8 +26,8 @@
    "d4": {
     "wavelength_um": 3.076,
     "excess_mJy": 1.359,
-    "error_mJy": 0.084,
-    "published_model_mJy": 4.3,
+    "error_mJy": 0.168,
+    "published_model_mJy": 4.36,
     "mjd_first": 61091.0,
     "mjd_last": 61100.3,
     "days_after_peak": [
@@ -36,8 +38,8 @@
    "d5": {
     "wavelength_um": 4.143,
     "excess_mJy": 2.02,
-    "error_mJy": 0.071,
-    "published_model_mJy": 15.62,
+    "error_mJy": 0.142,
+    "published_model_mJy": 15.83,
     "mjd_first": 61088.5,
     "mjd_last": 61093.2,
     "days_after_peak": [
@@ -48,8 +50,8 @@
    "d6": {
     "wavelength_um": 4.694,
     "excess_mJy": 2.209,
-    "error_mJy": 0.075,
-    "published_model_mJy": 22.52,
+    "error_mJy": 0.151,
+    "published_model_mJy": 22.82,
     "mjd_first": 61084.5,
     "mjd_last": 61089.3,
     "days_after_peak": [
@@ -57,17 +59,31 @@
      81
     ]
    },
-   "T_K": 959,
-   "T_lo": 907,
-   "T_hi": 1010,
-   "L_erg_s": 8.49e+41,
-   "chi2": 0.52
+   "with_grain_emissivity": {
+    "1": {
+     "T_K": 760,
+     "L_erg_s": 7.47e+41
+    },
+    "1.5": {
+     "T_K": 689,
+     "L_erg_s": 7.11e+41
+    },
+    "2": {
+     "T_K": 632,
+     "L_erg_s": 6.81e+41
+    }
+   },
+   "T_K": 952,
+   "T_lo": 870,
+   "T_hi": 1041,
+   "L_erg_s": 8.48e+41,
+   "chi2": 0.16
   },
   {
    "d3": {
     "wavelength_um": 2.096,
     "excess_mJy": 2.738,
-    "error_mJy": 0.147,
+    "error_mJy": 0.294,
     "published_model_mJy": 0.26,
     "mjd_first": 61278.7,
     "mjd_last": 61285.8,
@@ -79,8 +95,8 @@
    "d4": {
     "wavelength_um": 3.067,
     "excess_mJy": 7.939,
-    "error_mJy": 0.129,
-    "published_model_mJy": 4.24,
+    "error_mJy": 0.257,
+    "published_model_mJy": 4.3,
     "mjd_first": 61271.2,
     "mjd_last": 61285.8,
     "days_after_peak": [
@@ -91,8 +107,8 @@
    "d5": {
     "wavelength_um": 4.134,
     "excess_mJy": 10.632,
-    "error_mJy": 0.116,
-    "published_model_mJy": 15.51,
+    "error_mJy": 0.232,
+    "published_model_mJy": 15.72,
     "mjd_first": 61274.9,
     "mjd_last": 61289.1,
     "days_after_peak": [
@@ -103,8 +119,8 @@
    "d6": {
     "wavelength_um": 4.742,
     "excess_mJy": 11.624,
-    "error_mJy": 0.105,
-    "published_model_mJy": 23.1,
+    "error_mJy": 0.211,
+    "published_model_mJy": 23.41,
     "mjd_first": 61278.7,
     "mjd_last": 61285.8,
     "days_after_peak": [
@@ -112,11 +128,25 @@
      277
     ]
    },
-   "T_K": 1000,
-   "T_lo": 981,
-   "T_hi": 1023,
+   "with_grain_emissivity": {
+    "1": {
+     "T_K": 813,
+     "L_erg_s": 4.13e+42
+    },
+    "1.5": {
+     "T_K": 743,
+     "L_erg_s": 3.97e+42
+    },
+    "2": {
+     "T_K": 684,
+     "L_erg_s": 3.83e+42
+    }
+   },
+   "T_K": 1003,
+   "T_lo": 973,
+   "T_hi": 1033,
    "L_erg_s": 4.62e+42,
-   "chi2": 0.44
+   "chi2": 0.36
   }
  ]
 }

@@ -58,7 +58,8 @@ These choices were made while looking at the shortlist. They tighten the selecti
 - **Control criterion.** The protocol asked for eight wrong-place controls without a threshold. A source now passes when the median absolute change at the eight positions is at most 25% of its own change in detectors 5 and 6. The positions are fixed on the sky. A first version fixed them on the detector, which was wrong because the field rotates between passes.
 - **Flux scale.** Forced fluxes are divided by the median ratio to catalogue fluxes of 36 quiet stars near the sources, one factor per detector.
 - **Detector 3** (1.63–2.43 μm) was added to the final photometry to measure dust temperature.
-- **Three fading sources** were followed up although rule 6 asks for brightening. They stand well above their own ten-year level in the first pass, so the flare began between NEOWISE and SPHEREx.
+- **Fading sources** were followed up after the results were read. Rule 6 allows a source whose brightest SPHEREx pass exceeds its NEOWISE level by 1.4 times, whichever way it moves between passes. Five of the 11 fading sources that pass the final tests do so. The README says what became of each.
+- **Outliers and errors**, added in the review before merging. Exposures more than half the pass median and 6 robust sigma away from it are dropped. Formal errors are doubled, because quiet pairs of passes scatter about twice as much.
 - **ATLAS25ewd** was kept as an extra known event. It has nine NEOWISE visits, fewer than rule 7 requires.
 - The pipeline never read the SPHEREx `FLAGS` plane. The independent reviewer did.
 

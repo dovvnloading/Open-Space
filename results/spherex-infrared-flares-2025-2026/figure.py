@@ -10,11 +10,11 @@ def aarm():
     n='WISEA J043212.40-052239.7'; f,(a,b)=plt.subplots(1,2,figsize=(12,4.8),gridspec_kw=dict(width_ratios=[1.15,1],wspace=.22)); w,q=W[W.name==n],Q[(Q.name==n)&(Q.det==5)]
     a.plot(yr(w.mjd),w41(w)/1e3,'o',ms=6,color='#8a8a8a',label='NEOWISE, interpolated to 4.1 µm'); a.errorbar(yr((q.mjd0+q.mjd1)/2),q.flux_uJy/1e3,yerr=q.err_uJy/1e3,fmt='o-',ms=8,lw=2,color=BLUE,label='SPHEREx, 3.8–4.4 µm'); a.axvline(yr(60949.2),color=INK,lw=1,ls=(0,(4,3))); a.text(yr(60949.2)-.12,14.6,'Flare discovered\n1 Oct 2025',ha='right',va='top',color=INK); a.set_ylim(0,18.5); a.set_xlabel('Year'); a.set_ylabel('Flux, mJy'); a.legend(frameon=False,loc='upper left'); a.set_title('The nucleus was steady for ten years, then tripled',loc='left',fontsize=11.5)
     l=np.linspace(1.9,5.1,200); m=4*np.pi*A.dl(.01368)**2
-    b.plot(l,1e36*10**.03/m*np.pi*A.bb(l/1.01368,560.)/(5.670374419e-8*560.**4)*1e29,lw=2,color=ORANGE); b.text(3.42,14.2,'Published dust:\n560 K, from a 2.5 µm\nspectrum on day +96',ha='right',va='center')
+    b.plot(l,1.01368*1e36*10**.03/m*np.pi*A.bb(l/1.01368,560.)/(5.670374419e-8*560.**4)*1e29,lw=2,color=ORANGE); b.text(3.42,14.2,'Published dust model:\n560 K, from a 2.5 µm\nspectrum on day +96',ha='right',va='center')
     for p,o,t,xy in ((J['passes'][0],BLUE,'Days +76 to +92',(5.05,4.1)),(J['passes'][1],'#0f4a96','Days +263 to +281',(5.05,7.9))):
         x=[p[f'd{d}']['wavelength_um'] for d in (3,4,5,6)]; y=[p[f'd{d}']['excess_mJy'] for d in (3,4,5,6)]; e=[np.hypot(p[f'd{d}']['error_mJy'],.05*p[f'd{d}']['excess_mJy']) for d in (3,4,5,6)]
         s=np.array([A.bb(v,p['T_K']) for v in l]); u=np.array([A.bb(v,p['T_K']) for v in x]); b.plot(l,s*(np.array(y)*u/np.array(e)**2).sum()/(u**2/np.array(e)**2).sum(),lw=2,color=o); b.errorbar(x,y,yerr=e,fmt='o',ms=8,color=o,mec='white',mew=1.2); b.text(*xy,f"{t}\n{p['T_K']} K",ha='right',va='center')
-    b.set_ylim(0,26); b.set_xlim(1.9,5.1); b.set_xlabel('Wavelength, µm'); b.set_ylabel('Flare light above the pre-flare level, mJy'); b.set_title('The measured glow is a tenth of the published dust',loc='left',fontsize=11.5)
+    b.set_ylim(0,26); b.set_xlim(1.9,5.1); b.set_xlabel('Wavelength, µm'); b.set_ylabel('Flare light above the pre-flare level, mJy'); b.set_title('SPHEREx sees a tenth of the predicted light',loc='left',fontsize=11.5)
     f.savefig(D+'tde2025aarm.png',dpi=130,bbox_inches='tight',facecolor='white')
 def grid():
     N=[n for n in S.index if S.reported[n]=='no' and S.cls[n]!='agn' and S.cls[n]!='rejected']; N=sorted(N,key=lambda n:-F.peak_over_wise[n]); f,ax=plt.subplots(5,4,figsize=(12,12.5),sharex=True,gridspec_kw=dict(hspace=.42,wspace=.18))
