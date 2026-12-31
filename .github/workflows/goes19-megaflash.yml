@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: goes19-megaflash-${{ github.ref }}
-  cancel-in-progress: false
-
 env:
   D: results/goes19-megaflash-2025-2026
 
@@ -55,3 +51,27 @@ jobs:
           name: glm-G${{ matrix.j.sat }}-${{ matrix.j.first }}-${{ matrix.j.block }}
           path: out
           retention-days: 30
+  collect:
+    needs: [plan, scan]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/goes19-megaflash-20261231
+          filter: blob:none
+          sparse-checkout: results/goes19-megaflash-2025-2026
+      - uses: actions/download-artifact@v4
+        with:
+          path: in
+      - name: Commit the compact tables to the research branch
+        run: |
+          python3 $D/collect.py in $D/scan ${{ fromJSON(needs.plan.outputs.m)[0].sat }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D/scan
+          git commit -m "GLM scan tables from run ${{ github.run_id }}"
+          for i in 1 2 3 4 5; do git push && break; git pull --rebase; sleep 5; done

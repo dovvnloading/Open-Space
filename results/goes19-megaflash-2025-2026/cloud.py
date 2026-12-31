@@ -16,8 +16,15 @@ def sample(bt,x,y,lat,lon,lon0,win=3):
     X,Y=fixed(lat,lon,lon0); i=np.round((X-x[0])/(x[1]-x[0])).astype(int); j=np.round((Y-y[0])/(y[1]-y[0])).astype(int)
     o=np.full(len(i),np.nan); ok=(i>win)&(i<len(x)-win-1)&(j>win)&(j<len(y)-win-1)
     for q in np.where(ok)[0]:
-        w=bt[j[q]-win:j[q]+win+1,i[q]-win:i[q]+win+1]; o[q]=np.nanmedian(w)
+        w=bt[j[q]-win:j[q]+win+1,i[q]-win:i[q]+win+1]; o[q]=np.nan if np.isnan(w).all() else np.nanmedian(w)
     return o
+_C={}
+def screen(sat,t0,lat,lon):
+    """fraction of 0.01-degree group cells over cloud colder than 235 K, and the image used"""
+    slot=(sat,int(t0.timestamp()//600))
+    if slot not in _C: _C.clear(); _C[slot]=abi(sat,t0)
+    k,h,x,y,bt,lon0=_C[slot]; u=np.unique(np.round(np.c_[lat,lon],2),axis=0); s=sample(bt,x,y,u[:,0],u[:,1],lon0)
+    return dict(f235=round(float((s<235).mean()),4),btmax=None if np.isnan(s).all() else round(float(np.nanmax(s)),1),cells=len(u),abi=k.split('/')[-1])
 if __name__=='__main__':
     sat=int(sys.argv[1]); d=np.load(sys.argv[2]); t0=dt.datetime.fromisoformat(sys.argv[3]); k,h,x,y,bt,lon0=abi(sat,t0)
     u=np.unique(np.round(np.c_[d['lat'],d['lon']],2),axis=0); s=sample(bt,x,y,u[:,0],u[:,1],lon0); q=lambda a:round(float(np.nanquantile(s,a)),1)

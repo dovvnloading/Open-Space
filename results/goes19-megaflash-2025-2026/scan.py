@@ -1,6 +1,6 @@
 """python scan.py SAT YYYYDDD OUTDIR  - one UTC day; writes components >=100 km or >=5 s"""
 import sys,time,json,datetime as dt,numpy as np,concurrent.futures as cf,os
-from glmlib import *; from fastcl import labels
+from glmlib import *; from fastcl import labels; from cloud import screen
 MINKM=100.; MINS=5.
 def comps(m,lab,t0):
     """summaries of components with fast bbox pre-cut"""
@@ -30,7 +30,7 @@ def day(sat,d,out):
     T=dt.datetime.strptime(d,'%Y%j'); fn=f'{out}/G{sat}_{d}.json'
     if os.path.exists(fn): return
     a=time.time(); pre=lst(sat,f'GLM-L2-LCFA/{T-dt.timedelta(hours=1):%Y/%j/%H}/')[-3:]; ks=lst(sat,f'GLM-L2-LCFA/{T:%Y/%j}/'); post=lst(sat,f'GLM-L2-LCFA/{T+dt.timedelta(days=1):%Y/%j}/00/')[:3]
-    allk=pre+ks+post; stt=np.array([(start(k)-T).total_seconds() for k in allk]); rows=[];hrs=[];keep={}
+    allk=pre+ks+post; stt=np.array([(start(k)-T).total_seconds() for k in allk]); rows=[];hrs=[]
     with cf.ThreadPoolExecutor(10) as ex:
         for h in range(24):
             sel=[k for k,s in zip(allk,stt) if h*3600-60<=s<h*3600+3660]
@@ -47,10 +47,10 @@ def day(sat,d,out):
                 q=c.pop('q'); fl=np.unique(m['gf'][q]); lb=c.pop('lab'); lk=[x for x in L if x['lab']==int(ll[fl[0]])]
                 c['nf']=int(len(fl)); c['nterm']=int((m['fqf'][fl]>=3).sum()); c['loose_km']=lk[0]['km'] if lk else None; c['loose_dur']=lk[0]['dur'] if lk else None
                 c['h']=h; c['gqbad']=int((m['gqf'][q]!=0).sum())
-                if c['dur']<=30 and (c['km']>=350 or (c['dur']>=12 and c['km']>=100)):  # points kept for the cloud screen; solar storms run far longer
-                    key=f'{h:02d}_{c["t0"]:.3f}'; keep[key]=np.c_[m['gt'][q],m['glat'][q],m['glon'][q],m['gen'][q],m['gar'][q],m['gf'][q]]
+                if c['dur']<=30 and (c['km']>=400 or (c['dur']>=12 and c['km']>=100)):  # cloud screen; solar storms run far longer
+                    try: c['cloud']=screen(sat,t0+dt.timedelta(seconds=c['t0']),m['glat'][q],m['glon'][q])
+                    except Exception as e: c['cloud']=dict(error=repr(e)[:200])
                 rows.append(c)
-    if keep: np.savez_compressed(f'{out}/G{sat}_{d}.npz',**keep)
     json.dump(dict(sat=sat,day=d,secs=time.time()-a,hours=hrs,comps=rows),open(fn+'.tmp','w')); os.replace(fn+'.tmp',fn)
     b=max([c['km'] for c in rows] or [0]); print(d,'n',len(rows),'max %.0f km'%b,'maxdur %.1f'%max([c['dur'] for c in rows] or [0]),'%.0fs'%(time.time()-a),flush=True)
 if __name__=='__main__':

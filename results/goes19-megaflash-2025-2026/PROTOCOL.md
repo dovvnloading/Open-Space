@@ -54,3 +54,5 @@ A gap in cold cloud under the path; a second instrument with adequate sensitivit
 ## Amendments
 
 **1, 31 December 2026, 15:10 UTC, before any 2025–2026 result was available.** A development flash (31 October 2018) showed an impossible 13-second silence. The cause is a 16-bit overflow in early GOES-16 files: a flash that starts more than 5 s before its file has its first groups written 25 s late. The reader now detects the signature (the published flash ends before it starts) and removes the 25 s. The count of affected flashes is stored for every hour. The first scan was cancelled and restarted with this fix. No threshold changed.
+
+**2, 31 December 2026, 15:12 UTC, still before any 2025–2026 result was read.** The cloud screen now runs inside the scan for every component of at least 400 km, and for those of at least 12 s and 100 km, when no longer than 30 s. This replaces the 1,500-row cap. Two partial scans were cancelled for engineering reasons (time repair, output size); their stored outputs were not opened. No threshold changed.
