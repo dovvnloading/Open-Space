@@ -42,6 +42,14 @@ The development tile shows two ways for the "absent in the faint pass" branch to
 - **1b.** the brighter-pass detections span at least 2 days, and their positions scatter by at most 1.3″ rms per axis;
 - **5b.** photometry forced at the fixed position in every detector 5 exposure of both passes, compared at matched wavelength, must again give a ratio ≥ 1.4 and a difference ≥ 5σ.
 
+### Amendment 2 (2026-12-31, after measuring tile 191 separately and before any output of the all-sky run was read)
+
+Tile 191 was run early on another machine as a cross-check. It showed 74 sources with no AllWISE counterpart, bright in one pass and absent in the others. In the exposures themselves the cause is plain: each is missing from the first exposure of every pointing sequence and present in all later ones. That is detector persistence. A bright star leaves a residual on its old pixels, and because SPHEREx steps by a fixed amount between consecutive exposures, the residual lands at one fixed sky offset in every later exposure. A real source is in the first exposure as well. Added:
+
+- **5c.** a source is rejected as a **ghost** when fewer than 40% of its pointing sequences (at least two, each containing a first exposure) are complete, that is, detected in every exposure covering it ([`persistence.py`](persistence.py)). Sources with fewer than two such sequences are marked untested and must pass the same test on forced photometry.
+
+**Tile 191 therefore joins tile 141 as development.** 96 tiles remain blind.
+
 ## Falsification and accounting
 
 - **Injections.** Each tile carries 600 artificial sources on blank sky and 600 on AllWISE hosts, in the third pass only (flux 0.4–8 mJy, log-uniform). Recovery is reported against flux.
