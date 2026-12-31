@@ -47,7 +47,7 @@ def day(sat,d,out):
                 q=c.pop('q'); fl=np.unique(m['gf'][q]); lb=c.pop('lab'); lk=[x for x in L if x['lab']==int(ll[fl[0]])]
                 c['nf']=int(len(fl)); c['nterm']=int((m['fqf'][fl]>=3).sum()); c['loose_km']=lk[0]['km'] if lk else None; c['loose_dur']=lk[0]['dur'] if lk else None
                 c['h']=h; c['gqbad']=int((m['gqf'][q]!=0).sum())
-                if c['km']>=350 or c['dur']>=12:
+                if c['dur']<=30 and (c['km']>=350 or (c['dur']>=12 and c['km']>=100)):  # points kept for the cloud screen; solar storms run far longer
                     key=f'{h:02d}_{c["t0"]:.3f}'; keep[key]=np.c_[m['gt'][q],m['glat'][q],m['glon'][q],m['gen'][q],m['gar'][q],m['gf'][q]]
                 rows.append(c)
     if keep: np.savez_compressed(f'{out}/G{sat}_{d}.npz',**keep)
