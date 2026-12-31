@@ -1,0 +1,47 @@
+# Which galaxies lit up in the infrared after NEOWISE stopped watching?
+
+Protocol, frozen 2026-12-31 before any tile other than the development tile was measured.
+
+NEOWISE ended in August 2024. It was the only all-sky monitor near 4 μm, the light in which dust-hidden tidal disruption events and newly fed galactic nuclei show. SPHEREx has since imaged the whole sky three times (May 2025 to November 2026). Its last public batch (release QR3, files dated 16 December 2026) completes the third pass. **Question: which sources away from the Milky Way's plane, galaxy nuclei above all, changed strongly near 4.1 μm between SPHEREx passes, after a decade of quiet in NEOWISE?** This continues the repository's 2014–2024 [NEOWISE nuclear-flare search](../neowise-nuclear-flares/README.md).
+
+## Data
+
+- SPHEREx Level-2 single exposures, detector 5 (3.82–4.42 μm), releases DR1 and QR3, bucket `nasa-irsa-spherex`. Every exposure touching a tile is used.
+- Sky: the 98 nested HEALPix nside = 4 tiles with at least 95% of their area at |b| > 18° and at least 95% at ecliptic latitude below 70°. About 21,000 square degrees. The plane has already been searched by others and the ecliptic poles have a different cadence.
+- **Tile 141 (RA 56°, Dec −19°) is the development tile.** Thresholds were chosen on it. Anything found in it is labelled as development and not counted as a blind find.
+- Reference: AllWISE (2010). History: NEOWISE single exposures, years 1–11 (2013–2024). Confirmation: SPHEREx detectors 4 (2.42–3.82 μm) and 6 (4.42–5.00 μm), separate arrays that see each position in other exposures than detector 5 does.
+
+## Measurement
+
+`tile.py` subtracts a local background, finds peaks above 5σ in each exposure, fits a pixel-integrated Gaussian, links detections within 4″, and takes the median flux per pass (a pass ends at a gap of 40 days). No exposure is stacked. A moving object leaves different positions in successive exposures and is not linked.
+
+## Selection (frozen)
+
+A source is a **change** when, between its brightest and faintest pass:
+
+1. brighter pass: at least 8 detections, in at least half of the exposures that cover it, median fit residual `c` ≤ 0.8;
+2. flux ratio ≥ 1.4 and difference ≥ 500 μJy;
+3. difference ≥ 6σ, with 3% of the flux added in quadrature. For a source absent in the faint pass (at most a quarter of ≥ 6 covering exposures detect it), brighter-pass flux ≥ 1,000 μJy at ≥ 8σ;
+4. neighbours in AllWISE (4.6 μm): none above half the flux difference at 3–15″, none above 50 mJy within 60″, none above 1 Jy within 180″;
+5. an AllWISE source within 2.5″, or none within 10″ (a new source).
+
+A change is **confirmed** when detector 4 or 6 shows a change of the same sign at ≥ 3σ and the other does not contradict it at ≥ 3σ.
+
+A confirmed change is a **new flare candidate** when:
+
+6. it brightened: the faintest pass precedes the brightest, or the brightest SPHEREx pass exceeds the 2010 and NEOWISE level by the factor in rule 2 after correction to the same wavelength;
+7. NEOWISE was quiet: at least 12 usable visits, robust scatter of visit medians at 4.6 μm ≤ 0.10 mag, no visit more than 0.3 mag from the median (visits fainter than W2 = 14.5 are judged against their own errors);
+8. it is not a star: no Gaia DR3 parallax or proper motion above 5σ within 2″, unless the AllWISE or 2MASS source is extended.
+
+Changes that fail 6–8 are listed by type, not discarded.
+
+## Falsification and accounting
+
+- **Injections.** Each tile carries 600 artificial sources on blank sky and 600 on AllWISE hosts, in the third pass only (flux 0.4–8 mJy, log-uniform). Recovery is reported against flux.
+- **Fading controls.** The detector and rules are symmetric in time. Artefacts have no preferred direction, so the number of sources that *faded* from a level above their own NEOWISE history measures the contamination.
+- **Wrong-place controls.** Each confirmed flare is re-measured at 8 positions 30″ away in the same exposures.
+- **Known objects.** Recovery of catalogued flaring blazars and variable stars is a positive control. Every survivor is searched in SIMBAD, NED, the Transient Name Server, VSX, the Skydex ledger and arXiv before any claim of novelty; services that cannot be reached are named.
+- **Independent attack.** A separate reviewer gets the evidence without the conclusion and tries to break each survivor.
+- The search counts every source and pass pair examined. A tile that fails is reported as missing, not as empty.
+
+A flare is a **Candidate** by the repository's labels. Infrared photometry alone cannot separate a disrupted star from a hidden supernova or a nucleus switching on. If nothing survives, the result is a null with its measured sensitivity.
