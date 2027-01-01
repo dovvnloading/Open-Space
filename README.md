@@ -23,7 +23,7 @@ The Observatory provides a visual route into the archive and its evidence. Its [
 
 ## How to read the results
 
-**Catalog snapshot: 31 December 2026.** The catalog below has 252 entries: 108 measurements, 47 candidates, 20 predictions, 27 corrections, and 50 null results.
+**Catalog snapshot: 1 January 2027.** The catalog below has 254 entries: 108 measurements, 48 candidates, 20 predictions, 27 corrections, and 51 null results.
 
 These counts describe labeled research statements. One investigation can support more than one statement, and several statements can concern the same object. Pilots, acquisition failures and unfinished plans without a label remain accessible but are excluded from these totals. A result's report is the authority for its sample, controls, dependencies and limitations.
 
@@ -60,6 +60,7 @@ These examples show the range of contributions and the limits that matter when i
 | **A candidate isolated black-hole lens** | OGLE-2026-BLG-0058 has a long microlensing event and small fitted parallax. [Evidence](results/ogle-dark-lenses/README.md) | Astrometry is needed to constrain the angular scale and lens mass. The mass near 11 solar masses is model-dependent; [revised observing forecasts](docs/followup-2026-11-23/ogle.md) favor spring 2027. |
 | **Seven nuclear infrared flares** | A screen of **43,916 nearby galaxies** retained seven strict NEOWISE candidates with no earlier report found in the searched sources. [Evidence](results/neowise-nuclear-flares/README.md) | Spectroscopy, localization and calibrated follow-up must distinguish disruption of a star, an obscured supernova and active-nucleus variability. |
 | **Eighteen galaxies that flared after 2024** | Their brightest SPHEREx fluxes are **1.7 to 5.3 times** the level of the previous ten years. The search covered half the sky, and no earlier report was found in the searched sources. [Evidence](results/spherex-infrared-flares-2025-2026/README.md) | A spectrum and further epochs would distinguish a disrupted star, a hidden supernova, an awakening nucleus and ordinary variability of a faint active nucleus. |
+| **A hot super-Earth candidate around a nearby red dwarf** | TIC 32032816 dims every **8.14 days** in 33 of 34 TESS sectors, as a planet 1.6 times Earth's width would make it. It came from a search of 13,584 red dwarfs that found no new livable planet. [Evidence](results/temperate-red-dwarf-planets-2026/README.md) | A sharp image would test for an unseen companion star. A spectrum would measure or limit the mass. |
 | **Asteroid observations linked across 19 years** | Positions filed as 2007 VE138 and 2026 VV15 fit one orbit; another proposed linkage spans nine years. [Evidence](results/nea-pair-search/README.md) | Official identification rests with the Minor Planet Center. An added acceleration term loses to gravity alone on the later chronological holdout. |
 | **Late radio sources near two supernovae** | Radio images show late emission near SN 2019njv and SN 2019bao. [Evidence](results/archival-radio-supernovae/README.md) | Host variability remains an alternative for SN 2019njv; SN 2019bao needs another significant radio epoch. |
 
@@ -287,7 +288,7 @@ The full catalog is retained below. Expand a topic to read its summaries and fol
 | [The Moon and Mars](#the-moon-and-mars) | 13 |
 | [Asteroids and comets](#asteroids-and-comets) | 16 |
 | [Planets, moons and rings in our Solar System](#planets-moons-and-rings-in-our-solar-system) | 19 |
-| [Planets around other stars](#planets-around-other-stars) | 15 |
+| [Planets around other stars](#planets-around-other-stars) | 18 |
 | [Stars, binaries and multiple-star systems](#stars-binaries-and-multiple-star-systems) | 57 |
 | [White dwarfs](#white-dwarfs) | 12 |
 | [Neutron stars, black holes and cosmic explosions](#neutron-stars-black-holes-and-cosmic-explosions) | 59 |
@@ -416,8 +417,10 @@ An **eclipsing binary** is a pair of stars that pass in front of each other. A *
 ### Planets around other stars
 
 <details>
-<summary>Explore 16 labeled entries and supporting records</summary>
+<summary>Explore 18 labeled entries and supporting records</summary>
 
+- **No new livable planet among 13,584 nearby red dwarfs.** A frozen search of every TESS full-frame image up to November 2026 recovered 85 of 86 listed signals and confirmed by separate measurement five livable-zone candidates that others reported first. The best unreported one was a false alarm: ground-based images show a faint neighbour eclipsing at the same times. The search recovers about 42% of well-aligned planets 1.5 to 2 times Earth's width at half to all of Earth's light, and few Earth-sized ones. *Null result* · [Details](results/temperate-red-dwarf-planets-2026/README.md)
+- **A hot super-Earth candidate around the red dwarf TIC 32032816.** Dips every 8.14 days, 12.5σ over 34 TESS sectors, fit a planet 1.6 times as wide as Earth under three times Earth's light. A reviewer without the conclusion called it solid. No earlier report was found in the searched sources, and an unseen companion star is not excluded. *Candidate* · [Details](results/temperate-red-dwarf-planets-2026/README.md#new-candidates)
 - **No previously unreported planet candidate survived review of 672 TESS targets.** Four fixed samples yielded 54 threshold triggers. Known planets and previously reported candidates were recovered; continuous stellar variability, eclipse signatures and unresolved physical alternatives prevented a new planet claim. Only 218 targets had both sectors measured; 454 stopped at a necessary discovery gate, so the result is not a complete two-sector survey or an occurrence limit. The strongest unfamiliar eclipse signal has a repeatable secondary and remains physically unclassified. Lean checks the gate logic and original 416-target accounting; Python recomputes the cumulative counts. Neither establishes planetary nature. *Null result* (bounded search) · [Search record](results/exoplanet-search-20261213/README.md) · [Early-sector page](results/tess-r152-20261213/README.md) · [Recent ranks 0–127](results/tess-s108-s109-20261213/README.md) · [Ranks 128–383](results/tess-s108-s109-r128-20261213/README.md) · [Ranks 384–639 and pixel follow-up](results/tess-s108-s109-r384-20261213/README.md)
 
 - **No new planet or brown dwarf found in 18 years of public HARPS velocities.** A blind search of 1,775 target series in the HARPS-RVBank archive (2003–2022) fitted 2,192 signals; every one that passed the internal checks matched a published period, failed an external check or remained unresolved. The strongest open signal, 72.5 days at HD 17970, cannot yet be told apart from a harmonic of a yearly term. Injected test planets show the search finds 43% of 30-day orbits at 10 m/s. *Null result* · [Details](results/harps-rvbank-survey/README.md)

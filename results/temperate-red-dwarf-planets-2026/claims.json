@@ -1,0 +1,206 @@
+{
+  "schema": "open-space/claims/1",
+  "let": {
+    "sig": "table('signals.csv')",
+    "fit": "table('fits.csv')",
+    "pn": "table('phase_noise.csv')",
+    "vet": "table('vetted.csv')",
+    "comp": "table('completeness.csv')",
+    "rec": "table('recall.csv')",
+    "z": "table('ztf_385652257.csv')",
+    "pos": "table('position_yardstick.csv')",
+    "ctl": "table('controls.csv')",
+    "spoc": "table('spoc_check.csv')"
+  },
+  "claims": [
+    {
+      "id": "stars",
+      "printed": "measured **13,584",
+      "statement": "Stars searched.",
+      "compute": "json('summary.json','/stars_searched')"
+    },
+    {
+      "id": "known",
+      "printed": "recovered 85 of",
+      "statement": "Listed signals recovered.",
+      "compute": "json('summary.json','/known_found')"
+    },
+    {
+      "id": "known-of",
+      "printed": "of 86 signals",
+      "statement": "Listed signals in the sample.",
+      "compute": "len(rec)"
+    },
+    {
+      "id": "confirmed",
+      "printed": "all 57 of",
+      "statement": "Confirmed planets recovered.",
+      "compute": "json('summary.json','/confirmed_found')"
+    },
+    {
+      "id": "rp-32032816",
+      "printed": "1.56 ±",
+      "statement": "Radius of the TIC 32032816 candidate, Earth radii.",
+      "compute": "fit['rp'][[r for r in range(len(fit)) if fit['TIC'][r] == 32032816 and abs(fit['P'][r] - 8.14) < 0.1][0]]"
+    },
+    {
+      "id": "S-32032816",
+      "printed": "3.0 ±",
+      "statement": "Insolation of the TIC 32032816 candidate, Earth units.",
+      "compute": "fit['S'][[r for r in range(len(fit)) if fit['TIC'][r] == 32032816 and abs(fit['P'][r] - 8.14) < 0.1][0]]"
+    },
+    {
+      "id": "sigma-32032816",
+      "printed": "12.5σ |",
+      "statement": "Strength of the TIC 32032816 dips at the fitted orbit.",
+      "compute": "pn[(pn['ID'] == 32032816) & (pn['sign'] == 1)]['sigma'][0]"
+    },
+    {
+      "id": "rp-17067132",
+      "printed": "1.43 ±",
+      "statement": "Radius of the TIC 17067132 candidate, Earth radii.",
+      "compute": "fit['rp'][[r for r in range(len(fit)) if fit['TIC'][r] == 17067132 and abs(fit['P'][r] - 4.43) < 0.1][0]]"
+    },
+    {
+      "id": "S-17067132",
+      "printed": "5.4 ±",
+      "statement": "Insolation of the TIC 17067132 candidate, Earth units.",
+      "compute": "fit['S'][[r for r in range(len(fit)) if fit['TIC'][r] == 17067132 and abs(fit['P'][r] - 4.43) < 0.1][0]]"
+    },
+    {
+      "id": "sigma-17067132",
+      "printed": "8.7σ |",
+      "statement": "Strength of the TIC 17067132 dips at the fitted orbit.",
+      "compute": "pn[(pn['ID'] == 17067132) & (pn['sign'] == 1)]['sigma'][0]"
+    },
+    {
+      "id": "rp-237098220",
+      "printed": "1.46 ±",
+      "statement": "Radius of the TIC 237098220 candidate, Earth radii.",
+      "compute": "fit['rp'][[r for r in range(len(fit)) if fit['TIC'][r] == 237098220 and abs(fit['P'][r] - 7.1) < 0.1][0]]"
+    },
+    {
+      "id": "S-237098220",
+      "printed": "4.7 ±",
+      "statement": "Insolation of the TIC 237098220 candidate, Earth units.",
+      "compute": "fit['S'][[r for r in range(len(fit)) if fit['TIC'][r] == 237098220 and abs(fit['P'][r] - 7.1) < 0.1][0]]"
+    },
+    {
+      "id": "sigma-237098220",
+      "printed": "| 8.5σ",
+      "statement": "Strength of the TIC 237098220 dips at the fitted orbit.",
+      "compute": "pn[(pn['ID'] == 237098220) & (pn['sign'] == 1)]['sigma'][0]"
+    },
+    {
+      "id": "best-recovered-radius",
+      "printed": "1.35 ±",
+      "statement": "Radius of the 6.70 day signal of TIC 308267017.",
+      "compute": "fit['rp'][[r for r in range(len(fit)) if fit['TIC'][r] == 308267017 and abs(fit['P'][r] - 6.7) < 0.1][0]]"
+    },
+    {
+      "id": "best-recovered-light",
+      "printed": "1.02 ±",
+      "statement": "Insolation of the 6.70 day signal of TIC 308267017.",
+      "compute": "fit['S'][[r for r in range(len(fit)) if fit['TIC'][r] == 308267017 and abs(fit['P'][r] - 6.7) < 0.1][0]]"
+    },
+    {
+      "id": "signals",
+      "printed": "all 113 signals",
+      "statement": "Signals with an outcome.",
+      "compute": "len(sig)"
+    },
+    {
+      "id": "outcome-reported",
+      "printed": "reported before by someone else | 42",
+      "statement": "Signals with outcome reported.",
+      "compute": "len(sig[sig['outcome'] == 'reported'])"
+    },
+    {
+      "id": "outcome-another-star",
+      "printed": "another star | 37",
+      "statement": "Signals with outcome another star.",
+      "compute": "len(sig[sig['outcome'] == 'another star'])"
+    },
+    {
+      "id": "outcome-candidate",
+      "printed": "new candidate | 3",
+      "statement": "Signals with outcome candidate.",
+      "compute": "len(sig[sig['outcome'] == 'candidate'])"
+    },
+    {
+      "id": "outcome-lead",
+      "printed": "lead | 5",
+      "statement": "Signals with outcome lead.",
+      "compute": "len(sig[sig['outcome'] == 'lead'])"
+    },
+    {
+      "id": "inverted-pass",
+      "printed": "dips, 59 upside",
+      "statement": "Upside-down signals with ten or more dips that pass every gate.",
+      "compute": "len(vet[(vet['sign'] == -1) & (vet['passed'] == 1) & (vet['n'] >= 10)])"
+    },
+    {
+      "id": "inverted-few",
+      "printed": "ones 489 to",
+      "statement": "Upside-down signals with fewer than ten dips that pass every gate.",
+      "compute": "len(vet[(vet['sign'] == -1) & (vet['passed'] == 1) & (vet['n'] < 10)])"
+    },
+    {
+      "id": "inverted-clean",
+      "expect": 16,
+      "statement": "Distinct upside-down signals that also pass the other-phase test.",
+      "compute": "len(pn[(pn['sign'] == -1) & (pn['other_max'] < 4) & (pn['other_std'] < 1.3)])"
+    },
+    {
+      "id": "inverted-top",
+      "printed": "reach 8.3σ",
+      "statement": "Strongest of them whose sectors agree (chi-square per degree of freedom below 3).",
+      "compute": "max(pn[(pn['sign'] == -1) & (pn['other_max'] < 4) & (pn['other_std'] < 1.3)][pn[(pn['sign'] == -1) & (pn['other_max'] < 4) & (pn['other_std'] < 1.3)]['sector_chi2'] < 3]['sigma'])"
+    },
+    {
+      "id": "ztf-in",
+      "expect": 5,
+      "statement": "ZTF exposures of TIC 749697953 within 0.8 h of mid-dip.",
+      "compute": "len(z[(z['sep_arcsec'] > 4.5) & (z['sep_arcsec'] < 5.5)][abs(z[(z['sep_arcsec'] > 4.5) & (z['sep_arcsec'] < 5.5)]['hours']) < 0.8])"
+    },
+    {
+      "id": "ztf-dimming",
+      "printed": "by **80 ±",
+      "statement": "Weighted dimming of that star in those exposures, parts per thousand, against the median level of each light curve.",
+      "compute": "1000 * (1 - wmean(i['flux'], 1 / i['err'] ** 2))",
+      "let": {
+        "i": "z[(z['sep_arcsec'] > 4.5) & (z['sep_arcsec'] < 5.5)][abs(z[(z['sep_arcsec'] > 4.5) & (z['sep_arcsec'] < 5.5)]['hours']) < 0.8]"
+      }
+    },
+    {
+      "id": "completeness-1.5-0.5",
+      "printed": "| 41.9%",
+      "statement": "Recovered share of synthetic planets of 1.5 to 2 Earth radii in the insolation bin from 0.5, percent.",
+      "compute": "100 * comp[(comp['rp_lo'] == 1.5) & (comp['S_lo'] == 0.5)]['recovered'][0] / comp[(comp['rp_lo'] == 1.5) & (comp['S_lo'] == 0.5)]['n'][0]"
+    },
+    {
+      "id": "completeness-1-0.5",
+      "printed": "| 9.1%",
+      "statement": "Recovered share of synthetic planets of 1 to 1.25 Earth radii in the insolation bin from 0.5, percent.",
+      "compute": "100 * comp[(comp['rp_lo'] == 1) & (comp['S_lo'] == 0.5)]['recovered'][0] / comp[(comp['rp_lo'] == 1) & (comp['S_lo'] == 0.5)]['n'][0]"
+    },
+    {
+      "id": "completeness-2-0.25",
+      "printed": "| 43.0%",
+      "statement": "Recovered share of synthetic planets of 2 to 2.5 Earth radii in the insolation bin from 0.25, percent.",
+      "compute": "100 * comp[(comp['rp_lo'] == 2) & (comp['S_lo'] == 0.25)]['recovered'][0] / comp[(comp['rp_lo'] == 2) & (comp['S_lo'] == 0.25)]['n'][0]"
+    },
+    {
+      "id": "controls",
+      "expect": 40,
+      "statement": "Same-detector control measurements.",
+      "compute": "len(ctl)"
+    },
+    {
+      "id": "controls-max",
+      "expect": 0,
+      "statement": "Controls reaching 3 sigma.",
+      "compute": "len(ctl[ctl['sigma'] >= 3])"
+    }
+  ]
+}
