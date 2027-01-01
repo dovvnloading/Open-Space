@@ -1,0 +1,68 @@
+name: Temperate red-dwarf planet vetting
+
+on:
+  push:
+    branches: [research/temperate-red-dwarf-planets-20270101]
+    paths:
+      - 'results/temperate-red-dwarf-planets-2026/vet_request.json'
+
+permissions:
+  contents: read
+
+env:
+  D: results/temperate-red-dwarf-planets-2026
+
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: results/temperate-red-dwarf-planets-2026
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r $D/requirements.txt
+      - name: Read frame times and WCS from every image cube
+        run: HZ=$PWD python $D/tails.py
+      - name: Apply the ten frozen gates
+        run: mkdir -p out && HZ=$PWD python $D/vet.py $D/search.jsonl.gz out/vetted-${{ matrix.shard }}.csv 7.0 ${{ matrix.shard }} 18
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vetted-${{ matrix.shard }}
+          path: out
+          retention-days: 14
+  collect:
+    needs: vet
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/temperate-red-dwarf-planets-20270101
+          filter: blob:none
+          sparse-checkout: results/temperate-red-dwarf-planets-2026
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vetted-*
+          merge-multiple: true
+          path: in
+      - name: Commit the vetting table to the research branch
+        run: |
+          python3 -c "import csv,glob,sys;R=[r for f in glob.glob('in/*.csv') for r in csv.DictReader(open(f))];K=list(dict.fromkeys(k for r in R for k in r));R.sort(key=lambda r:(int(r['ID']),-int(r['sign']),int(r['it'])));w=csv.DictWriter(open('$D/vetted.csv','w',newline=''),K,lineterminator='\n');w.writeheader();w.writerows(R);print(len(R))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D/vetted.csv
+          git commit -m "Red-dwarf transit vetting table from run ${{ github.run_id }}"
+          for i in 1 2 3 4 5; do git push && break; git pull --rebase; sleep 5; done
