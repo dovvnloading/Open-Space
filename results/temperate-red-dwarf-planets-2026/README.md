@@ -6,7 +6,7 @@ Red dwarfs are where a planet in the livable zone is easiest to see: it is close
 
 What did survive:
 
-- **One strong new candidate, too hot to be livable: TIC 32032816.** A world about 1.6 times as wide as Earth crosses its star every 8.14 days and receives three times Earth's light. *Candidate.* Two weaker ones are listed with it.
+- **One strong new candidate, too hot to be livable: TIC 32032816.** A world about 1.6 times as wide as Earth crosses its star every 8.14 days and receives three times Earth's light. A [closer look](tic-32032816/README.md) rates it a likely planet, not yet confirmed. *Candidate.* Two weaker ones are listed with it.
 - **Five reported livable-zone signals seen again with separate code.** The most Earth-like is **TIC 308267017**, 1.4 times as wide as Earth with the same light as Earth, 32 parsecs away. Others reported it first. *Independent recovery.*
 
 A transit gives a size and a temperature estimate. It does not show air, water or life, and none of these objects has a measured mass.
@@ -25,7 +25,7 @@ No earlier report was found for these three. All receive more light than Venus d
 
 **What could still kill them**
 
-- **TIC 32032816.** An unseen companion star inside the same image. The two catalogued stars within 14 arcseconds would need eclipses of about 29% and 68%, and both sit more than 4σ from where the light goes missing. A sharp image and a spectrum would settle most of the rest.
+- **TIC 32032816.** An unseen companion star inside the same image. The chance that the dips are no planet in that system at all is below 1%. The chance that it is a planet of an unseen companion instead is about 8%. [Closer look](tic-32032816/README.md). The two catalogued stars within 14 arcseconds would need eclipses of about 29% and 68%, and both sit more than 4σ from where the light goes missing. A sharp image and a spectrum would settle most of the rest.
 - **TIC 17067132.** Chance. It rests on 16 dips in four sectors, and its strength is barely above the strongest consistent false signal described below.
 - **TIC 237098220.** TIC 1102497057, 3 arcseconds away when catalogued and 4 magnitudes fainter, could fake the signal with a 5% eclipse. TESS cannot separate the two. One transit with a ground-based telescope would.
 
@@ -92,9 +92,9 @@ These are planets already lined up to cross their star, which most are not. An E
 - **Shuffled sectors** ([scramble.csv](scramble.csv)): moving each sector by a random time gave 15 signals above 7σ in 500 stars, nearly all with three or four dips.
 - **Blind review** ([verdicts](review/verdicts.json), [cases](review/cases.csv), [code](review/review.py)): a separate AI reviewer got 16 signals, real and rejected mixed, without our conclusions. It wrote its own detrending. It called five of them false, including TIC 385652257, one weak and TIC 32032816 solid. It shares our image reader, so an error there would not be caught.
 
-**Earlier reports** were searched on 31 December 2026 and 1 January 2027: NASA Exoplanet Archive, ExoFOP target pages and their observing notes, fifteen public search repositories, Skydex, Zenodo and arXiv through web search. ExoFOP's notes mattered: four of our survivors had been posted there in December by Z. Kaya without appearing in its candidate tables. TIC 32032816 and TIC 17067132 appear in other groups' raw detection lists at the same periods, without being named as candidates.
+**Earlier reports** were searched on 31 December 2026 and 1 January 2027: NASA Exoplanet Archive, ExoFOP target pages and their observing notes, fifteen public search repositories, the 30 stars of arXiv:2612.26493, Skydex, Zenodo and arXiv through web search. ExoFOP's notes mattered: four of our survivors had been posted there in December by Z. Kaya without appearing in its candidate tables. TIC 32032816 and TIC 17067132 appear in other groups' raw detection lists at the same periods, without being named as candidates.
 
-**Not checked.** Gaia DR4 light curves, which the archive does not allow automated tools to fetch. The full table of the RAVEN search, which covers TIC 17067132 and TOI-6008. The star list of arXiv:2612.26493. Any of these could hold an earlier report.
+**Not checked.** Gaia DR4 light curves, which the archive does not allow automated tools to fetch. The full table of the RAVEN search, which covers TIC 17067132 and TOI-6008. Any of these could hold an earlier report.
 
 ## Reproduce
 
@@ -104,6 +104,6 @@ python analyze.py
 python figure.py
 ```
 
-These two run offline from the files here. The search itself reads about 156,000 star-sectors from the public AWS copy of TESS and ran on GitHub Actions ([scan](../../.github/workflows/temperate-red-dwarf-planets.yml), [vetting](../../.github/workflows/temperate-red-dwarf-vetting.yml)). `vet.py`, `phase_noise.py`, `characterize.py`, `position_yardstick.py`, `spoc_check.py`, `controls.py` and `ztf_neighbour.py` each state their inputs in the first lines.
+These two run offline from the files here. The search itself reads about 156,000 star-sectors from the public AWS copy of TESS and ran on GitHub Actions ([scan](../../.github/workflows/temperate-red-dwarf-planets.yml), [vetting](../../.github/workflows/temperate-red-dwarf-vetting.yml)). `vet.py`, `phase_noise.py`, `characterize.py`, `position_yardstick.py`, `spoc_check.py`, `controls.py` and `ztf_neighbour.py` each state their inputs in the first lines. The checks made only for TIC 32032816 are in [their own folder](tic-32032816/README.md).
 
 Data: TESS full-frame images and 2-minute light curves (MAST), TESS Input Catalog 8.2, Gaia DR3, ZTF DR23. Stellar sizes and masses follow Mann et al. 2015 and 2019.

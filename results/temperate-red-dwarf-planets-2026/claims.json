@@ -201,6 +201,24 @@
       "expect": 0,
       "statement": "Controls reaching 3 sigma.",
       "compute": "len(ctl[ctl['sigma'] >= 3])"
+    },
+    {
+      "id": "companion-32032816",
+      "printed": "is about 8%",
+      "statement": "Chance that TIC 32032816 is not a planet of the catalogued star, percent; nearly all of it is a planet of an unseen companion.",
+      "compute": "100 * json('tic-32032816/falsepos.json','/0/runs/adopted/not_a_planet_of_this_star')"
+    },
+    {
+      "id": "fpp-32032816-below-1-percent",
+      "expect": 1,
+      "statement": "With every pessimistic assumption at once, the chance that TIC 32032816 is not a planet in its system stays below 1 percent.",
+      "compute": "1 * (json('tic-32032816/falsepos.json','/0/runs/all three/not_a_planet_in_this_system') < 0.01)"
+    },
+    {
+      "id": "dips-32032816",
+      "expect": 91,
+      "statement": "Dips of TIC 32032816 measured in the closer look.",
+      "compute": "json('tic-32032816/dips.json','/all/n')"
     }
   ]
 }
