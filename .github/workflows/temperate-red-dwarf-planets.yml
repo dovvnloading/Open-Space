@@ -1,0 +1,95 @@
+name: Temperate red-dwarf planet search
+
+on:
+  push:
+    branches: [research/temperate-red-dwarf-planets-20270101]
+    paths:
+      - 'results/temperate-red-dwarf-planets-2026/scan_request.json'
+
+permissions:
+  contents: read
+
+env:
+  D: results/temperate-red-dwarf-planets-2026
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      shards: ${{ steps.t.outputs.shards }}
+      n: ${{ steps.t.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: results/temperate-red-dwarf-planets-2026
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r $D/requirements.txt
+      - name: Read frame times and WCS from every image cube
+        run: HZ=$PWD python $D/tails.py && ls tails | wc -l
+      - id: t
+        run: python -c "import json;n=json.load(open('$D/scan_request.json'))['shards'];print('shards='+json.dumps(list(range(n))));print('n=%d'%n)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tess-cube-index
+          path: tails
+          retention-days: 14
+  scan:
+    needs: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: ${{ fromJSON(needs.index.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: results/temperate-red-dwarf-planets-2026
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r $D/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: tess-cube-index
+          path: tails
+      - name: Search the frozen sample
+        run: HZ=$PWD python $D/scan.py ${{ matrix.shard }} ${{ needs.index.outputs.n }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out
+          retention-days: 14
+  collect:
+    needs: [index, scan]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/temperate-red-dwarf-planets-20270101
+          filter: blob:none
+          sparse-checkout: results/temperate-red-dwarf-planets-2026
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: in
+      - name: Commit the search output to the research branch
+        run: |
+          python3 $D/collect.py in $D/search.jsonl.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D/search.jsonl.gz
+          git commit -m "Red-dwarf transit search output from run ${{ github.run_id }}"
+          for i in 1 2 3 4 5; do git push && break; git pull --rebase; sleep 5; done
