@@ -1,5 +1,5 @@
 """Apply the ten frozen gates to every peak with statistic >= 7 (real and upside-down).
-python vet.py search.jsonl.gz vetted.csv [minstat]   (env HZ = folder holding tails/)"""
+python vet.py search.jsonl.gz vetted.csv [minstat [shard nshard]]   (env HZ = folder holding tails/)"""
 import sys,os,json,gzip,time
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMBA_NUM_THREADS'): os.environ[k]='1'
 import numpy as np,pandas as pd,phot,srch
@@ -91,7 +91,9 @@ def jobs(f,thr):
         if c and c[0]['stat']>=thr: J.append((d.loc[r['ID']],c[0],s))
   return J
 if __name__=='__main__':
-  J=jobs(sys.argv[1],float(sys.argv[3]) if len(sys.argv)>3 else 7.0); print(len(J),'peaks',flush=True); G(); t=time.time(); R=[]
+  J=jobs(sys.argv[1],float(sys.argv[3]) if len(sys.argv)>3 else 7.0)
+  if len(sys.argv)>5: J=J[int(sys.argv[4])::int(sys.argv[5])]
+  print(len(J),'peaks',flush=True); G(); t=time.time(); R=[]
   with ProcessPoolExecutor(4) as ex:
     for i,r in enumerate(ex.map(vet,J)):
       R.append(r)
