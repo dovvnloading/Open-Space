@@ -12,7 +12,7 @@ def table(k,m=140):
   zz=np.linspace(0,1+k+.01,m); a=np.clip((RR[None]**2+zz[:,None]**2-k*k)/np.maximum(2*RR[None]*zz[:,None],1e-9),-1,1); f=np.arccos(a)/np.pi; f=np.where(RR[None]+zz[:,None]<=k,1.,f); return zz,f@II
 def model(h,P,k,b,aR,w):
   """h hours from mid-dip, w exposure in hours"""
-  zz,f=table(k); th=2*np.pi*(h+np.linspace(-.5,.5,5)[:,None]*w)/24/P; return np.interp(np.hypot(aR*np.sin(th),b*np.cos(th)),zz,f,right=0.).mean(0)
+  zz,f=table(k); th=2*np.pi*(h+np.linspace(-.5,.5,5)[:,None]*w)/24/P; z=np.where(np.cos(th)>0,np.hypot(aR*np.sin(th),b*np.cos(th)),9e9); return np.interp(z,zz,f,right=0.).mean(0)
 def mann(K,plx):
   m=K+5*np.log10(plx/100); z=m-7.5; R=1.9515-.3520*m+.01680*m*m; M=10**(-0.642-0.208*z-8.43e-4*z**2+7.87e-3*z**3+1.42e-4*z**4-2.13e-4*z**5); mk=[4.6,5.2,5.7,6.2,6.6,7.1,7.55,7.93,8.36,9.01,9.32,9.69]; te=[3870,3700,3550,3400,3300,3200,3100,3050,2930,2810,2680,2570]; bc=[2.55,2.60,2.64,2.68,2.72,2.77,2.82,2.85,2.90,2.97,3.03,3.10]; L=10**(-.4*(m+np.interp(m,mk,bc)-4.74)); return R,M,L,float(np.interp(m,mk,te)),m
 def fit(r):
