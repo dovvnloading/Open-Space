@@ -1,7 +1,7 @@
 """Second telescope: Zwicky Transient Facility DR23 light curves (1 arcsec pixels) folded on a TESS orbit.
 python ztf.py signals.csv OUT.csv EXPOSURES.csv.gz      needs columns gaia, ra, dec (2016), pmra, pmdec, P, t0 (BTJD), D (hours), depth
 For every ZTF object within 10 arcsec: the mean dimming inside the dip, its error, and the largest of 60 other phases."""
-import sys,time,numpy as np,pandas as pd,fsspec,pyarrow.parquet as pq,astropy.units as u
+import sys,time,numpy as np,pandas as pd,fsspec,pyarrow as pa,pyarrow.parquet as pq,astropy.units as u
 from astropy_healpix import HEALPix
 from astropy.coordinates import SkyCoord
 from concurrent.futures import ThreadPoolExecutor
@@ -22,7 +22,11 @@ def near(ra,dec,rad=10):
       f=pq.ParquetFile(fs.open(g0,block_size=2**20))
       for g in range(f.metadata.num_row_groups):
         rg=f.metadata.row_group(g); st=next((rg.column(i).statistics for i in range(rg.num_columns) if rg.column(i).path_in_schema=='_healpix_29'),None)
-        if st is None or any(a<=st.max and z>st.min for a,z in R): o.append(f.read_row_group(g).to_pandas())
+        if st is None or any(a<=st.max and z>st.min for a,z in R): 
+          t=f.read_row_group(g,columns=['_healpix_29','objectid','filterid','objra','objdec','lightcurve']); h=t['_healpix_29'].to_numpy(); m=np.zeros(len(h),bool)
+          for a,z in R: m|=(h>=a)&(h<z)
+          if m.any(): o.append(t.filter(pa.array(m)).to_pandas())
+          del t
   if not o: return None
   d=pd.concat(o); d['sep']=SkyCoord(d.objra.values*u.deg,d.objdec.values*u.deg).separation(c).arcsec; return d[d.sep<rad].sort_values('sep')
 def points(d,ra,dec):
@@ -54,7 +58,7 @@ def run(r):
   return o,x.drop(columns='grp').assign(gaia=r['gaia'])
 if __name__=='__main__':
   d=pd.read_csv(sys.argv[1]).to_dict('records'); parts(fsspec.filesystem('s3',anon=True)); t=time.time()
-  with ThreadPoolExecutor(8) as ex: R=list(ex.map(run,d))
+  with ThreadPoolExecutor(3) as ex: R=list(ex.map(run,d))
   pd.DataFrame([a for o,_ in R for a in o]).to_csv(sys.argv[2],index=False,float_format='%.6g'); X=[x for _,x in R if x is not None]
   if X and len(sys.argv)>3: pd.concat(X).to_csv(sys.argv[3],index=False,float_format='%.6f')
   print(len(d),'signals',round(time.time()-t),'s')

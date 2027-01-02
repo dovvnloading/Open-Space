@@ -56,10 +56,10 @@ By hand and by script, each outcome recorded for each star:
 
 ## Changes made before any search output was read
 
-The second-selection code was tested on the development stars with a NASA candidate while the search ran (2027-01-02 00:10 UTC, scan output not yet written). Three rules of the second selection were adjusted there, because real planets failed them at high signal-to-noise:
+The second-selection code was tested on the development stars with a NASA candidate while the search ran (2027-01-02 00:05 UTC, no scan output written yet). Three rules of the second selection were adjusted there, because real planets failed them at high signal-to-noise:
 
 - the held-out depth must agree within a factor of 1.6; the extra 3 sigma condition is dropped, since box depths of short transits move by 20 to 40% with timing;
 - chi-square and odd-even use the same 8 sigma cap per event as the search; other phases are counted from two box lengths away from the dip, not 1.3;
 - the scatter of other phases may exceed 2 when it is below a tenth of the statistic.
 
-With these, 22 of the 24 NASA-listed signals in that set that have held-out data pass the held-out test.
+With these, 24 of the 26 NASA-listed signals in that set that have held-out data pass the held-out test.
