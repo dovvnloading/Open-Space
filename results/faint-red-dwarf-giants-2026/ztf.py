@@ -1,25 +1,25 @@
 """Second telescope: Zwicky Transient Facility DR23 light curves (1 arcsec pixels) folded on a TESS orbit.
 python ztf.py signals.csv OUT.csv EXPOSURES.csv.gz [SHARD NSHARD]      needs columns gaia, ra, dec (2016), pmra, pmdec, P, t0 (BTJD), D (hours), depth
 For every ZTF object within 10 arcsec: the mean dimming inside the dip, its error, and the largest of 60 other phases."""
-import sys,time,numpy as np,pandas as pd,fsspec,pyarrow as pa,pyarrow.parquet as pq,astropy.units as u
+import sys,time,numpy as np,pandas as pd,s3,pyarrow as pa,pyarrow.parquet as pq,astropy.units as u
 from astropy_healpix import HEALPix
 from astropy.coordinates import SkyCoord
 from concurrent.futures import ThreadPoolExecutor
 B='ipac-irsa-ztf/contributed/dr23/lc/hats/ztf_dr23_lc-hats/'; HP=HEALPix(2**13,order='nested',frame='icrs'); _p=None
-def parts(fs):
+def parts():
   global _p
-  if _p is None: _p={(int(l.split(',')[0]),int(l.split(',')[2])) for l in fs.cat(B+'partition_info.csv').decode().splitlines()[1:]}
+  if _p is None: _p={(int(l.split(',')[0]),int(l.split(',')[2])) for l in s3.text(B+'partition_info.csv').splitlines()[1:]}
   return _p
 def near(ra,dec,rad=10):
-  fs=fsspec.filesystem('s3',anon=True); ps=parts(fs); c=SkyCoord(ra*u.deg,dec*u.deg); F={}; o=[]
+  ps=parts(); c=SkyCoord(ra*u.deg,dec*u.deg); F={}; o=[]
   for p in HP.cone_search_skycoord(c,rad*u.arcsec):
     for n in range(0,13):
       q=(n,int(p)>>(2*(13-n)))
       if q in ps: F.setdefault(q,[]).append((int(p)<<32,(int(p)+1)<<32)); break
   for (n,x),R in F.items():
     b=B+f'dataset/Norder={n}/Dir={x//10000*10000}/Npix={x}'
-    for g0 in ([b+'.parquet'] if fs.exists(b+'.parquet') else fs.glob(b+'/*.parquet')):
-      f=pq.ParquetFile(fs.open(g0,block_size=2**20))
+    for g0 in s3.files(b):
+      f=pq.ParquetFile(s3.opened(g0))
       for g in range(f.metadata.num_row_groups):
         rg=f.metadata.row_group(g); st=next((rg.column(i).statistics for i in range(rg.num_columns) if rg.column(i).path_in_schema=='_healpix_29'),None)
         if st is None or any(a<=st.max and z>st.min for a,z in R): 
@@ -57,7 +57,7 @@ def run(r):
     o.append(dict(gaia=r['gaia'],P=r['P'],sep=round(z.sep.median(),1),filter=fl,mag=round(z.mag.median(),2),exposures=len(z),in_dip=n,dimming=a,err=e,sigma=a/e if n else 0.,other_max=max(s,default=0.),other_sd=float(np.std(s)) if s else 0.,expected=r['depth']))
   return o,x.drop(columns='grp').assign(gaia=r['gaia'])
 if __name__=='__main__':
-  d=pd.read_csv(sys.argv[1]); d=(d.iloc[int(sys.argv[4])::int(sys.argv[5])] if len(sys.argv)>5 else d).to_dict('records'); parts(fsspec.filesystem('s3',anon=True)); t=time.time()
+  d=pd.read_csv(sys.argv[1]); d=(d.iloc[int(sys.argv[4])::int(sys.argv[5])] if len(sys.argv)>5 else d).to_dict('records'); parts(); t=time.time()
   with ThreadPoolExecutor(3) as ex: R=list(ex.map(run,d))
   pd.DataFrame([a for o,_ in R for a in o]).to_csv(sys.argv[2],index=False,float_format='%.6g'); X=[x for _,x in R if x is not None]
   if X and len(sys.argv)>3: pd.concat(X).to_csv(sys.argv[3],index=False,float_format='%.6f')

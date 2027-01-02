@@ -1,5 +1,5 @@
 """TESS Input Catalog rows and Gaia DR3 neighbours for a list of positions.  python tic.py signals.csv OUT.csv NEIGHBOURS.csv"""
-import sys,numpy as np,pandas as pd,fsspec,pyarrow.parquet as pq,astropy.units as u
+import sys,numpy as np,pandas as pd,s3,pyarrow.parquet as pq,astropy.units as u
 from astropy_healpix import HEALPix
 from astropy.coordinates import SkyCoord
 from concurrent.futures import ThreadPoolExecutor
@@ -9,7 +9,7 @@ _p={}
 def near(cat,ra,dec,rad):
   B,C=CATS[cat]; fs=fsspec.filesystem('s3',anon=True)
   if cat not in _p:
-    l=fs.cat(B+'partition_info.csv').decode().splitlines(); h=l[0].split(','); a,b=h.index('Norder'),h.index('Npix'); _p[cat]={(int(float(x.split(',')[a])),int(float(x.split(',')[b]))) for x in l[1:]}
+    l=s3.text(B+'partition_info.csv').splitlines(); h=l[0].split(','); a,b=h.index('Norder'),h.index('Npix'); _p[cat]={(int(float(x.split(',')[a])),int(float(x.split(',')[b]))) for x in l[1:]}
   c=SkyCoord(ra*u.deg,dec*u.deg); F={}; o=[]
   for p in HP.cone_search_skycoord(c,rad*u.arcsec):
     for n in range(0,12):
@@ -17,8 +17,8 @@ def near(cat,ra,dec,rad):
       if q in _p[cat]: F.setdefault(q,[]).append((int(p)<<36,(int(p)+1)<<36)); break
   for (n,x),R in F.items():
     b=B+f'dataset/Norder={n}/Dir={x//10000*10000}/Npix={x}'
-    for g0 in ([b+'.parquet'] if fs.exists(b+'.parquet') else fs.glob(b+'/*.parquet')):
-      f=pq.ParquetFile(fs.open(g0,block_size=2**20))
+    for g0 in s3.files(b):
+      f=pq.ParquetFile(s3.opened(g0))
       for g in range(f.metadata.num_row_groups):
         rg=f.metadata.row_group(g); st=next((rg.column(i).statistics for i in range(rg.num_columns) if rg.column(i).path_in_schema=='_healpix_29'),None)
         if st is None or any(a<=st.max and z>st.min for a,z in R):
