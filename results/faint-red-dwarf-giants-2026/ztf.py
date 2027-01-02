@@ -1,5 +1,5 @@
 """Second telescope: Zwicky Transient Facility DR23 light curves (1 arcsec pixels) folded on a TESS orbit.
-python ztf.py signals.csv OUT.csv EXPOSURES.csv.gz      needs columns gaia, ra, dec (2016), pmra, pmdec, P, t0 (BTJD), D (hours), depth
+python ztf.py signals.csv OUT.csv EXPOSURES.csv.gz [SHARD NSHARD]      needs columns gaia, ra, dec (2016), pmra, pmdec, P, t0 (BTJD), D (hours), depth
 For every ZTF object within 10 arcsec: the mean dimming inside the dip, its error, and the largest of 60 other phases."""
 import sys,time,numpy as np,pandas as pd,fsspec,pyarrow as pa,pyarrow.parquet as pq,astropy.units as u
 from astropy_healpix import HEALPix
@@ -57,7 +57,7 @@ def run(r):
     o.append(dict(gaia=r['gaia'],P=r['P'],sep=round(z.sep.median(),1),filter=fl,mag=round(z.mag.median(),2),exposures=len(z),in_dip=n,dimming=a,err=e,sigma=a/e if n else 0.,other_max=max(s,default=0.),other_sd=float(np.std(s)) if s else 0.,expected=r['depth']))
   return o,x.drop(columns='grp').assign(gaia=r['gaia'])
 if __name__=='__main__':
-  d=pd.read_csv(sys.argv[1]).to_dict('records'); parts(fsspec.filesystem('s3',anon=True)); t=time.time()
+  d=pd.read_csv(sys.argv[1]); d=(d.iloc[int(sys.argv[4])::int(sys.argv[5])] if len(sys.argv)>5 else d).to_dict('records'); parts(fsspec.filesystem('s3',anon=True)); t=time.time()
   with ThreadPoolExecutor(3) as ex: R=list(ex.map(run,d))
   pd.DataFrame([a for o,_ in R for a in o]).to_csv(sys.argv[2],index=False,float_format='%.6g'); X=[x for _,x in R if x is not None]
   if X and len(sys.argv)>3: pd.concat(X).to_csv(sys.argv[3],index=False,float_format='%.6f')
