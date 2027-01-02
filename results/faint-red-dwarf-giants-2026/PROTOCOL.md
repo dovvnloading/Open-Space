@@ -37,7 +37,7 @@ Real and upside-down peaks alike pass when:
 
 Everything that passes is measured again from the raw image cubes with this repository's own code (`phot.py`, used in `temperate-red-dwarf-planets-2026`), in every sector from 14 to 111.
 
-- **Held-out test.** The orbit is refined on sectors up to 55 only. Sectors 56 and later are then opened. The dip must be there, inside the window the orbit's error allows, at 4 sigma or more, above all of 100 other phases treated the same way, and with a depth within a factor of 1.6 and 3 sigma. A star without sectors after 55 is reported as *not tested* and cannot be rated above lead.
+- **Held-out test.** The orbit is refined on sectors up to 55 only. Sectors 56 and later are then opened. The dip must be there, inside the window the orbit's error allows, at 4 sigma or more, above all of 100 other phases treated the same way, and with a depth within a factor of 1.6. A star without sectors after 55 is reported as *not tested* and cannot be rated above lead.
 - **All sectors together:** the same chi-square, odd-even and other-phase rules, and the source of the missing light within 1 pixel (21 arcseconds) of the star or within 3 sigma of it.
 
 Upside-down peaks go through the same steps. Their number is the false-alarm estimate.
@@ -53,3 +53,13 @@ By hand and by script, each outcome recorded for each star:
 5. **Blind review** by a reviewer who does not know our conclusions, with decoys mixed in.
 
 **Ratings.** *Strong candidate*: passes all, including the held-out test and the second telescope. *Candidate*: passes all that could be tested, with the held-out test passed. *Lead*: anything less. A radius cannot separate a giant planet from a brown dwarf, and nothing here measures a mass. No survivor will be called a confirmed planet.
+
+## Changes made before any search output was read
+
+The second-selection code was tested on the development stars with a NASA candidate while the search ran (2027-01-02 00:10 UTC, scan output not yet written). Three rules of the second selection were adjusted there, because real planets failed them at high signal-to-noise:
+
+- the held-out depth must agree within a factor of 1.6; the extra 3 sigma condition is dropped, since box depths of short transits move by 20 to 40% with timing;
+- chi-square and odd-even use the same 8 sigma cap per event as the search; other phases are counted from two box lengths away from the dip, not 1.3;
+- the scatter of other phases may exceed 2 when it is below a tenth of the statistic.
+
+With these, 22 of the 24 NASA-listed signals in that set that have held-out data pass the held-out test.

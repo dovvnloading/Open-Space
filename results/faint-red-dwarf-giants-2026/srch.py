@@ -95,7 +95,7 @@ def boxes(t,x,w,g,D):
     for k in range(a,b): sw+=w[k]; sx-=w[k]*x[k]
     if sw>0: d[i]=sx/sw; v[i]=sw
   return d,v
-def ses(secs,D):
+def ses(secs,D,cap=5.0):
   """secs: list of (tb,xb,eb,rot). Returns grid index (int, STEP units), depth, ivar (red-noise scaled)"""
   G=[];DD=[];V=[]
   for tb,xb,eb,_ in secs:
@@ -109,7 +109,7 @@ def ses(secs,D):
     for u in np.unique(q):
       m=(q==u)
       if m.sum()>20: loc[m]=max(b,0.5*(np.percentile(np.abs(s[m]),68.3))+0.5*b)
-    v=v/loc**2; s=d*np.sqrt(v); cap=5.0; d=np.clip(s,-cap,cap)/np.sqrt(v)
+    v=v/loc**2; s=d*np.sqrt(v); d=np.clip(s,-cap,cap)/np.sqrt(v)
     G.append(g);DD.append(d);V.append(v)
   if not G: return None
   return np.concatenate(G),np.concatenate(DD),np.concatenate(V)
