@@ -7,7 +7,7 @@ HP=HEALPix(2**11,order='nested',frame='icrs')
 CATS=dict(tic=('stpubdata/tess/public/hats/tic/tic/',['ID','GAIA','ra','dec','Tmag','Jmag','Hmag','Kmag','e_Kmag','w1mag','TWOMASS']),gaia=('stpubdata/gaia/gaia_dr3/public/hats/gaia/',['source_id','ra','dec','parallax','parallax_error','phot_g_mean_mag','bp_rp','ruwe','pmra','pmdec','radial_velocity_error','phot_variable_flag']))
 _p={}
 def near(cat,ra,dec,rad):
-  B,C=CATS[cat]; fs=fsspec.filesystem('s3',anon=True)
+  B,C=CATS[cat]
   if cat not in _p:
     l=s3.text(B+'partition_info.csv').splitlines(); h=l[0].split(','); a,b=h.index('Norder'),h.index('Npix'); _p[cat]={(int(float(x.split(',')[a])),int(float(x.split(',')[b]))) for x in l[1:]}
   c=SkyCoord(ra*u.deg,dec*u.deg); F={}; o=[]
