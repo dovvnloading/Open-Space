@@ -1,0 +1,354 @@
+{
+  "schema": "open-space/claims/1",
+  "let": {
+    "sig": "table('signals.csv')",
+    "cand": "table('candidates.csv')",
+    "rec": "table('recall.csv')",
+    "comp": "table('completeness.csv')",
+    "sd": "table('second_dip.csv')"
+  },
+  "claims": [
+    {
+      "id": "stars",
+      "printed": "**458,041 red",
+      "statement": "Stars with light curves that were searched.",
+      "compute": "json('summary.json','/stars_with_data')"
+    },
+    {
+      "id": "star-sectors",
+      "printed": "read 1,899,860",
+      "statement": "Star-sectors searched.",
+      "compute": "json('summary.json','/star_sectors')"
+    },
+    {
+      "id": "first-real",
+      "printed": "| 2,873 |",
+      "statement": "Real signals passing the first selection.",
+      "compute": "json('summary.json','/first_real')"
+    },
+    {
+      "id": "first-inv",
+      "printed": "| 870 |",
+      "statement": "Upside-down signals passing the first selection.",
+      "compute": "json('summary.json','/first_upside_down')"
+    },
+    {
+      "id": "second-real",
+      "printed": "| 252 |",
+      "statement": "Real signals passing the second selection.",
+      "compute": "len([x for x in sig['sign'] if x == 1])"
+    },
+    {
+      "id": "inv-max",
+      "printed": "more than 5.0σ",
+      "statement": "Strongest upside-down survivor in our own photometry.",
+      "compute": "json('summary.json','/upside_down_max_sigma')"
+    },
+    {
+      "id": "cand-min",
+      "printed": "has 10.4σ",
+      "statement": "Weakest of the fourteen candidates.",
+      "compute": "min(cand['sigma'])"
+    },
+    {
+      "id": "survivors",
+      "printed": "all 255 survivors",
+      "statement": "Signals with an outcome.",
+      "compute": "len(sig)"
+    },
+    {
+      "id": "reported",
+      "printed": "else | 41 |",
+      "statement": "Signals reported before.",
+      "compute": "len([x for x in sig['outcome'] if x == 'reported before'])"
+    },
+    {
+      "id": "toi",
+      "printed": "Of 44 listed",
+      "statement": "NASA-listed signals on stars with data.",
+      "compute": "len(rec)"
+    },
+    {
+      "id": "toi-first",
+      "printed": "and 28 passed",
+      "statement": "NASA-listed signals passing the first selection.",
+      "compute": "json('summary.json','/toi_first')"
+    },
+    {
+      "id": "toi-found",
+      "printed": "search saw 36",
+      "statement": "NASA-listed signals seen by the search.",
+      "compute": "json('summary.json','/toi_found')"
+    },
+    {
+      "id": "planted",
+      "printed": "57,388 synthetic",
+      "statement": "Planted planets.",
+      "compute": "sum(comp['planted'])"
+    },
+    {
+      "id": "period-355868304",
+      "printed": "9.24231 ±",
+      "statement": "Orbit of TIC 355868304, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 355868304][0]]"
+    },
+    {
+      "id": "width-355868304",
+      "printed": "1.11 ±",
+      "statement": "Width of TIC 355868304, Jupiters.",
+      "compute": "cand['radius_jup'][[i for i in range(len(cand)) if cand['TIC'][i] == 355868304][0]]"
+    },
+    {
+      "id": "light-355868304",
+      "printed": "| 7.3 |",
+      "statement": "Light of TIC 355868304, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 355868304][0]]"
+    },
+    {
+      "id": "period-288674653",
+      "printed": "10.57705 ±",
+      "statement": "Orbit of TIC 288674653, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 288674653][0]]"
+    },
+    {
+      "id": "width-288674653",
+      "printed": "0.96 ±",
+      "statement": "Width of TIC 288674653, Jupiters.",
+      "compute": "cand['radius_jup'][[i for i in range(len(cand)) if cand['TIC'][i] == 288674653][0]]"
+    },
+    {
+      "id": "light-288674653",
+      "printed": "| 9.6 |",
+      "statement": "Light of TIC 288674653, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 288674653][0]]"
+    },
+    {
+      "id": "period-468874215",
+      "printed": "3.949834 ±",
+      "statement": "Orbit of TIC 468874215, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 468874215][0]]"
+    },
+    {
+      "id": "width-468874215",
+      "printed": "1.10 ±",
+      "statement": "Width of TIC 468874215, Jupiters.",
+      "compute": "cand['radius_jup'][[i for i in range(len(cand)) if cand['TIC'][i] == 468874215][0]]"
+    },
+    {
+      "id": "light-468874215",
+      "printed": "| 15.7 |",
+      "statement": "Light of TIC 468874215, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 468874215][0]]"
+    },
+    {
+      "id": "period-418301338",
+      "printed": "4.397694 ±",
+      "statement": "Orbit of TIC 418301338, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 418301338][0]]"
+    },
+    {
+      "id": "width-418301338",
+      "printed": "0.99 ±",
+      "statement": "Width of TIC 418301338, Jupiters.",
+      "compute": "cand['radius_jup'][[i for i in range(len(cand)) if cand['TIC'][i] == 418301338][0]]"
+    },
+    {
+      "id": "light-418301338",
+      "printed": "| 18.1 |",
+      "statement": "Light of TIC 418301338, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 418301338][0]]"
+    },
+    {
+      "id": "period-257060490",
+      "printed": "0.984993 ±",
+      "statement": "Orbit of TIC 257060490, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 257060490][0]]"
+    },
+    {
+      "id": "width-257060490",
+      "printed": "0.96 ±",
+      "statement": "Width of TIC 257060490, Jupiters.",
+      "compute": "cand['radius_jup'][[i for i in range(len(cand)) if cand['TIC'][i] == 257060490][0]]"
+    },
+    {
+      "id": "light-257060490",
+      "printed": "| 51.9 |",
+      "statement": "Light of TIC 257060490, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 257060490][0]]"
+    },
+    {
+      "id": "period-387899332",
+      "printed": "2.298088 ±",
+      "statement": "Orbit of TIC 387899332, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 387899332][0]]"
+    },
+    {
+      "id": "width-387899332",
+      "printed": "1.15 ±",
+      "statement": "Width of TIC 387899332, Jupiters.",
+      "compute": "cand['radius_jup'][[i for i in range(len(cand)) if cand['TIC'][i] == 387899332][0]]"
+    },
+    {
+      "id": "light-387899332",
+      "printed": "| 89.9 |",
+      "statement": "Light of TIC 387899332, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 387899332][0]]"
+    },
+    {
+      "id": "period-153977535",
+      "printed": "1.566395 ±",
+      "statement": "Orbit of TIC 153977535, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 153977535][0]]"
+    },
+    {
+      "id": "width-153977535",
+      "printed": "5.5 ±",
+      "statement": "Width of TIC 153977535, Earths.",
+      "compute": "cand['radius_earth'][[i for i in range(len(cand)) if cand['TIC'][i] == 153977535][0]]"
+    },
+    {
+      "id": "light-153977535",
+      "printed": "| 129.6 |",
+      "statement": "Light of TIC 153977535, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 153977535][0]]"
+    },
+    {
+      "id": "period-155987247",
+      "printed": "9.84779 ±",
+      "statement": "Orbit of TIC 155987247, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 155987247][0]]"
+    },
+    {
+      "id": "width-155987247",
+      "printed": "1.22 ±",
+      "statement": "Width of TIC 155987247, Jupiters.",
+      "compute": "cand['radius_jup'][[i for i in range(len(cand)) if cand['TIC'][i] == 155987247][0]]"
+    },
+    {
+      "id": "light-155987247",
+      "printed": "| 2.4 |",
+      "statement": "Light of TIC 155987247, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 155987247][0]]"
+    },
+    {
+      "id": "period-399788250",
+      "printed": "12.25739 ±",
+      "statement": "Orbit of TIC 399788250, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 399788250][0]]"
+    },
+    {
+      "id": "width-399788250",
+      "printed": "3.7 ±",
+      "statement": "Width of TIC 399788250, Earths.",
+      "compute": "cand['radius_earth'][[i for i in range(len(cand)) if cand['TIC'][i] == 399788250][0]]"
+    },
+    {
+      "id": "light-399788250",
+      "printed": "| 6.7 |",
+      "statement": "Light of TIC 399788250, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 399788250][0]]"
+    },
+    {
+      "id": "period-335964312",
+      "printed": "3.705076 ±",
+      "statement": "Orbit of TIC 335964312, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 335964312][0]]"
+    },
+    {
+      "id": "width-335964312",
+      "printed": "3.9 ±",
+      "statement": "Width of TIC 335964312, Earths.",
+      "compute": "cand['radius_earth'][[i for i in range(len(cand)) if cand['TIC'][i] == 335964312][0]]"
+    },
+    {
+      "id": "light-335964312",
+      "printed": "| 7.9 |",
+      "statement": "Light of TIC 335964312, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 335964312][0]]"
+    },
+    {
+      "id": "period-142749337",
+      "printed": "5.56990 ±",
+      "statement": "Orbit of TIC 142749337, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 142749337][0]]"
+    },
+    {
+      "id": "width-142749337",
+      "printed": "5.6 ±",
+      "statement": "Width of TIC 142749337, Earths.",
+      "compute": "cand['radius_earth'][[i for i in range(len(cand)) if cand['TIC'][i] == 142749337][0]]"
+    },
+    {
+      "id": "light-142749337",
+      "printed": "| 9.2 |",
+      "statement": "Light of TIC 142749337, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 142749337][0]]"
+    },
+    {
+      "id": "period-156494322",
+      "printed": "7.07260 ±",
+      "statement": "Orbit of TIC 156494322, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 156494322][0]]"
+    },
+    {
+      "id": "width-156494322",
+      "printed": "4.3 ±",
+      "statement": "Width of TIC 156494322, Earths.",
+      "compute": "cand['radius_earth'][[i for i in range(len(cand)) if cand['TIC'][i] == 156494322][0]]"
+    },
+    {
+      "id": "light-156494322",
+      "printed": "| 17.1 |",
+      "statement": "Light of TIC 156494322, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 156494322][0]]"
+    },
+    {
+      "id": "period-219495914",
+      "printed": "3.840776 ±",
+      "statement": "Orbit of TIC 219495914, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 219495914][0]]"
+    },
+    {
+      "id": "width-219495914",
+      "printed": "4.0 ±",
+      "statement": "Width of TIC 219495914, Earths.",
+      "compute": "cand['radius_earth'][[i for i in range(len(cand)) if cand['TIC'][i] == 219495914][0]]"
+    },
+    {
+      "id": "light-219495914",
+      "printed": "| 18.0 |",
+      "statement": "Light of TIC 219495914, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 219495914][0]]"
+    },
+    {
+      "id": "period-258875279",
+      "printed": "1.557780 ±",
+      "statement": "Orbit of TIC 258875279, days.",
+      "compute": "cand['period'][[i for i in range(len(cand)) if cand['TIC'][i] == 258875279][0]]"
+    },
+    {
+      "id": "width-258875279",
+      "printed": "4.9 ±",
+      "statement": "Width of TIC 258875279, Earths.",
+      "compute": "cand['radius_earth'][[i for i in range(len(cand)) if cand['TIC'][i] == 258875279][0]]"
+    },
+    {
+      "id": "light-258875279",
+      "printed": "| 134.3 |",
+      "statement": "Light of TIC 258875279, Earth units.",
+      "compute": "cand['light'][[i for i in range(len(cand)) if cand['TIC'][i] == 258875279][0]]"
+    },
+    {
+      "id": "shines",
+      "printed": "at 4.9σ",
+      "statement": "Second dip of TIC 289512022.",
+      "compute": "sd['f_sigma'][[i for i in range(len(sd)) if sd['TIC'][i] == 289512022][0]]"
+    },
+    {
+      "id": "shines-rise",
+      "printed": "else is 3.1σ",
+      "statement": "Strongest rise elsewhere in the orbit of TIC 289512022.",
+      "compute": "sd['f_strongest_rise'][[i for i in range(len(sd)) if sd['TIC'][i] == 289512022][0]]"
+    }
+  ]
+}

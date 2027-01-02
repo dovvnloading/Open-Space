@@ -1,4 +1,6 @@
-# No new livable planet among 13,584 nearby red dwarfs, and one new hot one worth a telescope
+# No new livable planet among 13,584 nearby red dwarfs, and one hot one worth a telescope
+
+> **Correction, 2 January 2027.** We first called TIC 32032816 a new candidate. It is not. [Lastovka et al. 2026](https://arxiv.org/abs/2610.28518) listed the same signal two months earlier, in October 2026. Our measurement is an independent recovery. The numbers below are unchanged.
 
 Red dwarfs are where a planet in the livable zone is easiest to see: it is close in, it crosses often, and it blocks a large part of a small star. We measured **13,584 nearby red dwarfs** in every TESS full-frame image up to sector 111 (November 2026) and searched them for small planets with orbits of 1.2 to 45 days. The rules were [frozen](PROTOCOL.md) before the first star was read.
 
@@ -6,16 +8,16 @@ Red dwarfs are where a planet in the livable zone is easiest to see: it is close
 
 What did survive:
 
-- **One strong new candidate, too hot to be livable: TIC 32032816.** A world about 1.6 times as wide as Earth crosses its star every 8.14 days and receives three times Earth's light. A [closer look](tic-32032816/README.md) rates it a likely planet, not yet confirmed. *Candidate.* Two weaker ones are listed with it.
+- **One strong candidate, too hot to be livable: TIC 32032816.** A world about 1.6 times as wide as Earth crosses its star every 8.14 days and receives three times Earth's light. A [closer look](tic-32032816/README.md) rates it a likely planet, not yet confirmed. Lastovka and colleagues reported it first. *Independent recovery.* Two weaker ones, with no earlier report found, are listed with it.
 - **Five reported livable-zone signals seen again with separate code.** The most Earth-like is **TIC 308267017**, 1.4 times as wide as Earth with the same light as Earth, 32 parsecs away. Others reported it first. *Independent recovery.*
 
 A transit gives a size and a temperature estimate. It does not show air, water or life, and none of these objects has a measured mass.
 
 ![Three panels of brightness against hours from the middle of the dip. TIC 32032816 drops by 2.3 parts per thousand for about an hour and a half. TIC 308267017 drops by up to 10 parts per thousand for about an hour. In the third, a star beside TIC 385652257 is about 8 percent fainter in all five ground-based exposures taken during the dips.](signals.png)
 
-## New candidates
+## Candidates
 
-No earlier report was found for these three. All receive more light than Venus does (1.9 times Earth's), so they are not livable by any usual definition. Radius and light come from a transit fit with the star's own density as a prior. [All fits](fits.csv)
+No earlier report was found for TIC 17067132 and TIC 237098220. TIC 32032816 was first listed by [Lastovka et al. 2026](https://arxiv.org/abs/2610.28518). All three receive more light than Venus does (1.9 times Earth's), so they are not livable by any usual definition. Radius and light come from a transit fit with the star's own density as a prior. [All fits](fits.csv)
 
 | Star | Period, days | Mid-dip, BTJD | Radius, Earths | Light, Earths | Distance, pc | Strength | Sectors dimming | Blind reviewer |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -77,13 +79,13 @@ These are planets already lined up to cross their star, which most are not. An E
 
 | Outcome | Signals |
 | --- | ---: |
-| reported before by someone else | 42 |
+| reported before by someone else | 43 |
 | light missing from another star | 37 |
 | stellar variability | 14 |
 | eclipsing binary | 5 |
 | planet already confirmed | 5 |
 | lead | 5 |
-| new candidate | 3 |
+| new candidate | 2 |
 | noise level | 2 |
 
 - **Every other phase** ([phase_noise.csv](phase_noise.csv)): the dip is measured at all other points of the same orbit. This exposed eclipsing pairs with off-centre second eclipses, which the frozen gates had let through.
@@ -92,7 +94,7 @@ These are planets already lined up to cross their star, which most are not. An E
 - **Shuffled sectors** ([scramble.csv](scramble.csv)): moving each sector by a random time gave 15 signals above 7σ in 500 stars, nearly all with three or four dips.
 - **Blind review** ([verdicts](review/verdicts.json), [cases](review/cases.csv), [code](review/review.py)): a separate AI reviewer got 16 signals, real and rejected mixed, without our conclusions. It wrote its own detrending. It called five of them false, including TIC 385652257, one weak and TIC 32032816 solid. It shares our image reader, so an error there would not be caught.
 
-**Earlier reports** were searched on 31 December 2026 and 1 January 2027: NASA Exoplanet Archive, ExoFOP target pages and their observing notes, fifteen public search repositories, the 30 stars of arXiv:2612.26493, Skydex, Zenodo and arXiv through web search. ExoFOP's notes mattered: four of our survivors had been posted there in December by Z. Kaya without appearing in its candidate tables. TIC 32032816 and TIC 17067132 appear in other groups' raw detection lists at the same periods, without being named as candidates.
+**Earlier reports** were searched on 31 December 2026 and 1 January 2027: NASA Exoplanet Archive, ExoFOP target pages and their observing notes, fifteen public search repositories, the 30 stars of arXiv:2612.26493, Skydex, Zenodo and arXiv through web search. ExoFOP's notes mattered: four of our survivors had been posted there in December by Z. Kaya without appearing in its candidate tables. TIC 32032816 and TIC 17067132 appear in other groups' raw detection lists at the same periods, without being named as candidates. This search missed the candidate table of [Lastovka et al. 2026](https://arxiv.org/abs/2610.28518), found a day later. It lists TIC 32032816 with a period printed as 8.0000 days and a mid-dip at BTJD 1361.207, which is a whole number of 8.14028-day orbits (208) before ours, a radius of 1.42 Earths and a false-alarm chance of 10%.
 
 **Not checked.** Gaia DR4 light curves, which the archive does not allow automated tools to fetch. The full table of the RAVEN search, which covers TIC 17067132 and TOI-6008. Any of these could hold an earlier report.
 

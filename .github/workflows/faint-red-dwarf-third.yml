@@ -1,0 +1,102 @@
+name: Faint red-dwarf third selection
+
+on:
+  push:
+    branches: [research/faint-red-dwarf-giants-20270101]
+    paths:
+      - 'results/faint-red-dwarf-giants-2026/third_request.json'
+
+permissions:
+  contents: read
+
+env:
+  D: results/faint-red-dwarf-giants-2026
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      shards: ${{ steps.t.outputs.shards }}
+      n: ${{ steps.t.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: results/faint-red-dwarf-giants-2026
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r $D/requirements.txt
+      - name: Read frame times and WCS from every image cube
+        run: HZ=$PWD python $D/tails.py && ls tails | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tess-cube-index
+          path: tails
+          retention-days: 14
+      - id: t
+        run: python3 -c "import json;n=json.load(open('$D/third_request.json'))['shards'];print('shards='+json.dumps(list(range(n))));print('n=%d'%n)" >> "$GITHUB_OUTPUT"
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: results/faint-red-dwarf-giants-2026
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r $D/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: tess-cube-index
+          path: tails
+      - name: Fit each transit and fold ZTF exposures on it
+        run: |
+          mkdir -p out
+          python $D/ztf.py $D/third.csv out/ztf-${{ matrix.shard }}.csv out/exp-${{ matrix.shard }}.csv.gz ${{ matrix.shard }} ${{ needs.plan.outputs.n }}
+          HZ=$PWD python $D/characterize.py $D/third.csv out/fit-${{ matrix.shard }}.csv out/fold-${{ matrix.shard }}.csv ${{ matrix.shard }} ${{ needs.plan.outputs.n }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: third-${{ matrix.shard }}
+          path: out
+          retention-days: 14
+  collect:
+    needs: [plan, scan]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/faint-red-dwarf-giants-20270101
+          filter: blob:none
+          sparse-checkout: results/faint-red-dwarf-giants-2026
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r $D/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: third-*
+          merge-multiple: true
+          path: in
+      - name: Commit the search output to the research branch
+        run: |
+          python $D/merge3.py in $D
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D/ztf.csv $D/ztf_exposures.csv.gz $D/fits.csv $D/folded.csv.gz
+          git commit -m "Faint red-dwarf third selection from run ${{ github.run_id }}"
+          for i in 1 2 3 4 5; do git push && break; git pull --rebase; sleep 5; done

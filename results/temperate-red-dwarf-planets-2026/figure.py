@@ -10,7 +10,7 @@ if 'fold' in sys.argv:
   pd.DataFrame(o).to_csv(H+'folded.csv',index=False,float_format='%.5g')
 d=pd.read_csv(H+'folded.csv'); z=pd.read_csv(H+'ztf_385652257.csv'); plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'text.color':INK,'axes.labelcolor':MUT,'xtick.color':MUT,'ytick.color':MUT,'axes.edgecolor':'#d0d0d0'})
 fig,a=plt.subplots(1,3,figsize=(13,4.3),dpi=130); fig.patch.set_facecolor('white')
-for p,i,ti in((a[0],32032816,'New hot candidate\nTIC 32032816, every 8.14 days'),(a[1],308267017,'Recovered, Earth-like light\nTIC 308267017, every 6.70 days')):
+for p,i,ti in((a[0],32032816,'Hot candidate\nTIC 32032816, every 8.14 days'),(a[1],308267017,'Recovered, Earth-like light\nTIC 308267017, every 6.70 days')):
   g=d[d.TIC==i]; p.axhline(0,c='#d0d0d0',lw=1); p.errorbar(g.hours,g.change_ppt,g.err_ppt,fmt='o',ms=6,c=BLUE,elinewidth=1.3,mec='white',mew=.6); p.set_title(ti,loc='left',fontsize=11,color=INK); p.set_ylabel('Change in brightness, parts per thousand')
 p=a[2]; n=z[z.sep_arcsec.between(4.5,5.5)&(z.hours.abs()<12)]; p.axhline(0,c='#d0d0d0',lw=1); i=n.hours.abs()<.8; o=n[n.hours.abs()>1.5].groupby('object').flux.mean(); y=1e3*(n.flux/n.object.map(o)-1)
 p.errorbar(n.hours[~i],y[~i],1e3*n.err[~i],fmt='o',ms=5,c='#b5b5b5',elinewidth=.8); p.errorbar(n.hours[i],y[i],1e3*n.err[i],fmt='o',ms=8,c=ORG,elinewidth=1.3,mec='white',mew=.6); p.annotate('all five exposures taken\nduring the dips are faint',(0.3,-95),(2.2,-128),fontsize=9,color=INK); p.set_ylim(-145,95); p.set_title('False alarm caught from the ground\nStar beside TIC 385652257, every 9.88 days',loc='left',fontsize=11,color=INK); p.set_ylabel('Change in brightness, parts per thousand')

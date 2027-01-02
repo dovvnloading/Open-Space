@@ -51,7 +51,9 @@ The same reviewer judged this signal, TOI-237 b and the rejected one without bei
 
 ## Who saw it first
 
-We found no earlier claim of a planet here. Two public searches had the same dips in their raw output:
+**Lastovka, Barclay, Wilson and Gilbert did**, in October 2026 ([arXiv:2610.28518](https://arxiv.org/abs/2610.28518)). Their candidate table lists this star with a radius of 1.42 Earths and a false-alarm chance of 10%. It prints the period as 8.0000 days, but its mid-dip, BTJD 1361.207, falls a whole number of 8.14028-day orbits (208) before ours, so it is the same signal. We missed this at first and said there was no earlier claim. *Corrected 2 January 2027.*
+
+Two public searches also had the same dips in their raw output:
 
 - **Tessa** (GitHub user Rishi943), run dated 3 November 2026: 8.14037 days. Its automatic check marked it a fail for being too weak.
 - **Transit Trials** (Derek Gathright), report dated 25 November 2026: 8.14004 days, in a list of unreviewed peaks. It was not shortlisted.
